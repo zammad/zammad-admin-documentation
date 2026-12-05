@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Zammad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-31 15:40+0200\n"
-"PO-Revision-Date: 2026-11-24 07:39+0000\n"
+"PO-Revision-Date: 2026-12-03 13:12+0000\n"
 "Last-Translator: Igor Costa <igor_sfx@yahoo.com.br>\n"
 "Language-Team: Portuguese (Brazil) <https://translations.zammad.org/projects/"
 "documentations/admin-documentation-pre-release/pt_BR/>\n"
@@ -2704,7 +2704,7 @@ msgstr ""
 "personalizados, consulte :doc:`como adicioná-los ao Zammad </settings/"
 "security/ssl-certificates>`."
 
-#: ../includes/ssl-verification-warning.rst:4
+#: ../includes/ssl-verification-warning.rst:2
 msgid ""
 "Please be aware that **turning off SSL verification is a security risk**. It "
 "should only be used temporarily or for testing purposes. If turned off, "
@@ -2991,6 +2991,7 @@ msgstr ""
 "O Zammad detectará e habilitará o suporte a SSL/STARTTLS automaticamente."
 
 #: ../channels/email/accounts/account-setup.rst:251
+#: ../channels/email/accounts/email-notification.rst:42
 msgid "Verification"
 msgstr "Verificação"
 
@@ -3026,6 +3027,32 @@ msgstr ""
 "mensagens internas e externas - depois que isso for verificado, o processo "
 "de configuração está completo! 🎉"
 
+#: ../channels/email/accounts/account-setup.rst:269
+msgid ""
+"An email account has to be able to send to external recipients. If your "
+"server refuses the test email to the external address, the verification "
+"fails. This also applies to servers which answer with \"Recipient address "
+"rejected\" or \"Sender address rejected: Domain not found\": these replies "
+"passed the verification before Zammad 7.4, see the `breaking changes of "
+"Zammad 7.4 <https://github.com/zammad/zammad/blob/develop/"
+"BREAKING_CHANGES.md#74>`_."
+msgstr ""
+"Uma conta de email precisa conseguir enviar para destinatários externos. Se "
+"o seu servidor recusar o email de teste para o endereço externo, a "
+"verificação falha. Isso também vale para servidores que respondem com "
+"\"Recipient address rejected\" ou \"Sender address rejected: Domain not "
+"found\": essas respostas passavam na verificação antes do Zammad 7.4; veja "
+"as `mudanças incompatíveis do Zammad 7.4 <https://github.com/zammad/zammad/"
+"blob/develop/BREAKING_CHANGES.md#74>`_."
+
+#: ../channels/email/accounts/account-setup.rst:276
+msgid ""
+"Only the :ref:`notification channel <email-notification-internal-only>` can "
+"be set up with a server which only delivers to internal recipients."
+msgstr ""
+"Apenas o :ref:`canal de notificação <email-notification-internal-only>` pode "
+"ser configurado com um servidor que só entrega para destinatários internos."
+
 #: ../channels/email/accounts/account-setup-group-hint.include.rst:1
 msgid ""
 "If you did not assign the email address to the group, make sure to check now "
@@ -3040,7 +3067,7 @@ msgstr ""
 msgid "Otherwise, the agents in this group will not be able to send e-mails."
 msgstr "Caso contrário, os agentes deste grupo não conseguirão enviar emails."
 
-#: ../channels/email/accounts/account-setup.rst:272
+#: ../channels/email/accounts/account-setup.rst:282
 #: ../channels/google/basic-setup.rst:173
 #: ../channels/microsoft365/accounts/account-setup.rst:161
 #: ../channels/whatsapp/setup.rst:131
@@ -3051,7 +3078,7 @@ msgstr "Caso contrário, os agentes deste grupo não conseguirão enviar emails.
 msgid "Troubleshooting"
 msgstr "Solução de problemas"
 
-#: ../channels/email/accounts/account-setup.rst:274
+#: ../channels/email/accounts/account-setup.rst:284
 msgid ""
 ":ref:`Is a custom incoming mail folder to blame? <email-experts-folder>`"
 msgstr ""
@@ -3104,11 +3131,112 @@ msgstr ""
 "em :doc:`Canais > Email > Configurações > Remetente de notificações <../"
 "settings>`."
 
-#: ../channels/email/accounts/email-notification.rst:41
+#: ../channels/email/accounts/email-notification.rst:44
+msgid ""
+"Before the configuration is saved, Zammad sends a test email through your "
+"server to ``verify-external-smtp-sending@discard.zammad.org``, which "
+"discards the test email right away. The configuration is saved only if your "
+"server accepts this email. If the server can't be reached, the login fails "
+"or the email is refused, you see the reply of your server and nothing is "
+"saved."
+msgstr ""
+"Antes de salvar a configuração, o Zammad envia um email de teste pelo seu "
+"servidor para ``verify-external-smtp-sending@discard.zammad.org``, que "
+"descarta o email de teste na hora. A configuração só é salva se o seu "
+"servidor aceitar esse email. Se o servidor não puder ser alcançado, se o "
+"login falhar ou se o email for recusado, você vê a resposta do seu servidor "
+"e nada é salvo."
+
+#: ../channels/email/accounts/email-notification.rst:53
+msgid "Internal-Only Email Servers"
+msgstr "Servidores de email apenas internos"
+
+#: ../channels/email/accounts/email-notification.rst:55
+msgid ""
+"Some email servers only deliver to recipients inside your organization, for "
+"example Microsoft 365 High Volume Email (HVE) accounts or a relay which is "
+"restricted to your own domains. Such a server refuses the test email to the "
+"external address, although host, port and login are correct."
+msgstr ""
+"Alguns servidores de email só entregam para destinatários dentro da sua "
+"organização, por exemplo contas Microsoft 365 High Volume Email (HVE) ou um "
+"relay restrito aos seus próprios domínios. Um servidor assim recusa o email "
+"de teste para o endereço externo, mesmo que host, porta e login estejam "
+"corretos."
+
+#: ../channels/email/accounts/email-notification.rst:60
+msgid ""
+"If your server was reached and the login worked, but the test email was "
+"refused, Zammad shows the reply of your server and asks: **Does this email "
+"server only deliver to internal recipients?**"
+msgstr ""
+"Se o seu servidor foi alcançado e o login funcionou, mas o email de teste "
+"foi recusado, o Zammad mostra a resposta do seu servidor e pergunta: **Does "
+"this email server only deliver to internal recipients?**"
+
+#: ../channels/email/accounts/email-notification.rst:64
+msgid ""
+"Answer with **Yes** to verify the server with a recipient of your choice. "
+"The field **Custom verification email** appears, pre-filled with your own "
+"email address. You can change it to any address your server delivers to. The "
+"test email is sent to this address instead. The address is used for this "
+"check only and is not stored."
+msgstr ""
+"Responda **Yes** para verificar o servidor com um destinatário de sua "
+"escolha. O campo **Custom verification email** aparece, preenchido com o seu "
+"próprio endereço de email. Você pode trocá-lo por qualquer endereço para o "
+"qual o seu servidor entregue. O email de teste é enviado para esse endereço. "
+"O endereço é usado apenas nessa verificação e não é armazenado."
+
+#: ../channels/email/accounts/email-notification.rst:70
+msgid ""
+"The configuration is saved only if your server accepts the email to this "
+"address. If it is refused as well, you see the reply of your server again "
+"and nothing is saved. There is no way to save a notification channel without "
+"an accepted test email."
+msgstr ""
+"A configuração só é salva se o seu servidor aceitar o email para esse "
+"endereço. Se ele também for recusado, você vê de novo a resposta do seu "
+"servidor e nada é salvo. Não há como salvar um canal de notificação sem um "
+"email de teste aceito."
+
+#: ../channels/email/accounts/email-notification.rst:75
+msgid ""
+"A notification channel verified this way is saved as internal-only. The "
+"**Email Notification** panel shows this as **Internal email server: yes**. A "
+"server which passed the usual check has no such line."
+msgstr ""
+"Um canal de notificação verificado dessa forma é salvo como apenas interno. "
+"O painel **Email Notification** mostra isso como **Internal email server: "
+"yes**. Um servidor que passou na verificação normal não tem essa linha."
+
+#: ../channels/email/accounts/email-notification.rst:79
+msgid ""
+"An internal-only email server may fail to deliver password reset, new device "
+"and similar system emails to recipients outside your organization, for "
+"example to customers who log in to Zammad. Zammad neither sends these emails "
+"through another server nor holds them back: if your server refuses a "
+"recipient, the email is not delivered."
+msgstr ""
+"Um servidor de email apenas interno pode não conseguir entregar emails de "
+"redefinição de senha, de novo dispositivo e outros emails do sistema a "
+"destinatários de fora da sua organização, por exemplo a clientes que fazem "
+"login no Zammad. O Zammad não envia esses emails por outro servidor nem os "
+"retém: se o seu servidor recusar um destinatário, o email não é entregue."
+
+#: ../channels/email/accounts/email-notification.rst:85
+msgid ""
+"Only use an internal-only email server if everybody who needs these emails "
+"has an address your server delivers to."
+msgstr ""
+"Só use um servidor de email apenas interno se todos que precisam desses "
+"emails tiverem um endereço para o qual o seu servidor entregue."
+
+#: ../channels/email/accounts/email-notification.rst:88
 msgid "🤔 **This looks familiar... Where have I seen it before?**"
 msgstr "🤔 **Isso parece familiar... Onde eu já vi isso antes?**"
 
-#: ../channels/email/accounts/email-notification.rst:43
+#: ../channels/email/accounts/email-notification.rst:90
 msgid "This configuration step was part of the Getting Started wizard:"
 msgstr "Esta etapa de configuração fazia parte do assistente de introdução:"
 
@@ -3118,6 +3246,14 @@ msgid ""
 "notifications"
 msgstr ""
 "O assistente de introdução perguntando como se deseja enviar as notificações"
+
+#: ../channels/email/accounts/email-notification.rst:97
+msgid ""
+"The wizard verifies your server in the same way and asks the same question "
+"for an internal-only email server."
+msgstr ""
+"O assistente verifica o seu servidor da mesma forma e faz a mesma pergunta "
+"para um servidor de email apenas interno."
 
 #: ../channels/email/accounts/managing-accounts.rst:2
 msgid "Managing Accounts"
@@ -4189,9 +4325,9 @@ msgstr ""
 "lista de atributos. Ela combina os cabeçalhos ``Importance``, ``Priority``, "
 "``X-Priority`` e ``X-MSMail-Priority`` em um único valor, então um filtro "
 "por nível de urgência cobre remetentes que usam qualquer um deles. Você não "
-"precisa de filtros separados para cada cabeçalho. Veja a seção "
-":ref:`Urgência do email <email-urgency>` da página de condições de objeto "
-"para o mapeamento dos cabeçalhos."
+"precisa de filtros separados para cada cabeçalho. Veja a "
+"seção :ref:`Urgência do email <email-urgency>` da página de condições de "
+"objeto para o mapeamento dos cabeçalhos."
 
 #: ../channels/email/filters.rst:130
 msgid "Group Assignment Based on Sender Domain"
@@ -7733,7 +7869,7 @@ msgstr ""
 "Conecta uma conta do Microsoft 365 (anteriormente \"Office 365\") ao Zammad "
 "via API Graph."
 
-#: ../includes/m365-imap-graph.rst:4
+#: ../includes/m365-imap-graph.rst:2
 msgid ""
 "What is the difference between the :doc:`Graph-API- </channels/microsoft365-"
 "graph/index>` and :doc:`IMAP-based M365 channel </channels/microsoft365/"
@@ -7743,12 +7879,12 @@ msgstr ""
 "microsoft365-graph/index>` e o :doc:`canal M365 baseado em IMAP </channels/"
 "microsoft365/index>`?"
 
-#: ../includes/m365-imap-graph.rst:8
+#: ../includes/m365-imap-graph.rst:6
 msgid "The Graph-API variant has some advantages over the IMAP-based channel:"
 msgstr ""
 "A variante Graph-API tem algumas vantagens sobre o canal baseado em IMAP:"
 
-#: ../includes/m365-imap-graph.rst:10
+#: ../includes/m365-imap-graph.rst:8
 msgid ""
 "Shared mailboxes are implemented in a better way. By using them, you can "
 "save some license costs."
@@ -7756,7 +7892,7 @@ msgstr ""
 "As caixas de correio compartilhadas são implementadas de forma melhor. Ao "
 "usá-las, você pode economizar custos de licença."
 
-#: ../includes/m365-imap-graph.rst:12
+#: ../includes/m365-imap-graph.rst:10
 msgid ""
 "The selection of an inbox folder is implemented with a tree-select field in "
 "Zammad. So you can choose a folder from the fetched folder list, which is "
@@ -7766,15 +7902,15 @@ msgstr ""
 "árvore no Zammad. Assim, você pode escolher uma pasta da lista de pastas "
 "obtida, o que é muito menos propenso a erros."
 
-#: ../includes/m365-imap-graph.rst:15
+#: ../includes/m365-imap-graph.rst:13
 msgid "It is the future-proof way of connecting to your M365 environment."
 msgstr "É a forma preparada para o futuro de se conectar ao seu ambiente M365."
 
-#: ../includes/m365-imap-graph.rst:16
+#: ../includes/m365-imap-graph.rst:14
 msgid "It is more secure and scalable and offers a unified endpoint."
 msgstr "É mais segura e escalável e oferece um endpoint unificado."
 
-#: ../includes/m365-imap-graph.rst:18
+#: ../includes/m365-imap-graph.rst:16
 msgid ""
 "However, there is also a known issue for the Graph-based M365 channel which "
 "is caused by Microsoft: it can happen that the ``From:`` header in outgoing "
@@ -25827,14 +25963,14 @@ msgstr ""
 "initial logon**"
 
 #: ../settings/security/third-party.rst:50
-msgid "No User Creation on Logon"
-msgstr "Sem criação de usuário no login"
+msgid "Skip User Creation on Logon"
+msgstr "Não criar usuários no logon"
 
 #: ../settings/security/third-party.rst:52
 msgid ""
 "By default, Zammad creates a new user account when a user logs in via a "
 "third-party application for the first time and no matching account exists. "
-"To prevent this, set **No user creation on logon** to ``yes``. Zammad then "
+"To prevent this, set **Skip user creation on logon** to ``yes``. Zammad then "
 "refuses such logins with the message *The user account does not exist. "
 "Please contact your administrator.* To allow logins only for existing "
 "accounts, enable this setting together with **Automatic account link on "
@@ -25843,12 +25979,13 @@ msgid ""
 msgstr ""
 "Por padrão, o Zammad cria uma nova conta de usuário quando alguém faz login "
 "por meio de um aplicativo de terceiros pela primeira vez e não existe uma "
-"conta correspondente. Para evitar isso, defina **No user creation on logon** "
-"como ``yes``. O Zammad então recusa esses logins com a mensagem *The user "
-"account does not exist. Please contact your administrator.* Para permitir "
-"logins apenas para contas já existentes, ative essa configuração junto com "
-"**Automatic account link on initial logon**. Sem ela, o Zammad recusa logins "
-"mesmo que o endereço de email corresponda a uma conta existente."
+"conta correspondente. Para evitar isso, defina **Skip user creation on "
+"logon** como ``yes``. O Zammad então recusa esses logins com a mensagem *The "
+"user account does not exist. Please contact your administrator.* Para "
+"permitir logins apenas para contas já existentes, ative essa configuração "
+"junto com **Automatic account link on initial logon**. Sem ela, o Zammad "
+"recusa logins mesmo que o endereço de email corresponda a uma conta "
+"existente."
 
 #: ../settings/security/third-party.rst:62
 msgid "Login Providers"
@@ -26927,14 +27064,14 @@ msgstr ""
 msgid ""
 "If one of these conditions is not met, Zammad refuses to link the accounts "
 "and the sign-in fails with an error message: either that the email address "
-"is already in use by another user, or, if **No user creation on logon** is "
+"is already in use by another user, or, if **Skip user creation on logon** is "
 "enabled, that the user account does not exist. Affected users can still get "
 "access: they log in to their existing Zammad account by other means and link "
 "their Microsoft account themselves under *Profile > Linked Accounts*."
 msgstr ""
 "Se uma dessas condições não for atendida, o Zammad se recusa a vincular as "
 "contas e o login falha com uma mensagem de erro: ou informando que o "
-"endereço de email já está em uso por outro usuário, ou, se **No user "
+"endereço de email já está em uso por outro usuário, ou, se **Skip user "
 "creation on logon** estiver ativado, que a conta de usuário não existe. Os "
 "usuários afetados ainda podem obter acesso: eles fazem login na sua conta "
 "existente do Zammad por outro meio e vinculam sua conta Microsoft "
