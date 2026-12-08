@@ -36,17 +36,75 @@ to Zammad.
 :doc:`accounts/managing-accounts`
    Edit the configuration of existing accounts in the **Accounts Panel**.
 
-.. note:: 🤔 **How do I use my Microsoft 365 account for outgoing system notifications?**
+.. _microsoft365-system-notifications:
 
-   On **subscription/cloud-hosted instances**, you can't.
-   Notifications will always come from
-   “Notification Master <noreply\@your.zammad.domain>”.
+System Notifications
+--------------------
 
-   On **self-hosted instances**, we still don't recommend it.
-   Using a Microsoft account for automated, outgoing messages is risky:
-   users who exceed Microsoft's
-   `email sending limits <https://docs.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#receiving-and-sending-limits>`_
-   can have their accounts suspended.
+On self-hosted installations, a Microsoft 365 mailbox can also deliver
+Zammad's system notifications, such as ticket assignments, password resets and
+invitations. The sign-in uses the app that is configured for the Microsoft 365
+IMAP channel and creates a delivery method of its own. Zammad neither reads
+nor changes the mailboxes of the channel with it.
 
-   Set up a generic :doc:`email channel </channels/email/index>` instead,
-   then use the :ref:`Email Notification <email-notification>` setting.
+Authenticated SMTP has to be enabled for the mailbox in Microsoft 365. For a
+shared mailbox, the account you sign in with needs the Send As permission for
+it.
+
+- Go to *Channels > Microsoft 365 IMAP Email* and find the
+  **Email Notification** panel below the account list.
+- Click ``Add IMAP notifications``.
+- Choose **User mailbox** or **Shared mailbox**. For a shared mailbox, enter
+  its address.
+- Confirm with ``Sign in with Microsoft``. Microsoft asks for the account and
+  the permissions. Your current delivery method stays in place until the
+  sign-in has succeeded.
+- After the sign-in, Zammad asks for the sender address, see below.
+
+A mailbox has sending limits, and Microsoft can delay or reject notifications
+once a busy system reaches them. Use a different mailbox than the one that
+sends ticket emails to your customers. Notifications sent from a mailbox may
+also be filtered more often. For application mail, Microsoft offers High
+Volume Email and Azure Communication Services Email. High Volume Email
+delivers to recipients inside your tenant only.
+
+Notification-Only Permissions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+An app that is only used for notification delivery needs these delegated
+permissions instead of the full set of an email account channel:
+
+- ``SMTP.Send``
+- ``offline_access``
+- ``openid``
+- ``profile``
+
+An app that also serves an email account channel keeps its full set, see the
+permission list in :doc:`accounts/register-app`. A tenant that already
+consented to the full set sees no additional consent request.
+
+Notification Sender
+^^^^^^^^^^^^^^^^^^^
+
+After the sign-in, Zammad suggests the address of the connected mailbox and
+keeps the display name of the current sender. The address is saved only when
+you confirm the dialog. To send from another address, give the mailbox the
+Send As permission for it in Microsoft 365 first. Otherwise Microsoft rejects
+the notifications.
+
+Reauthenticating
+^^^^^^^^^^^^^^^^
+
+The panel shows the delivery method with its protocol, the user and the shared
+mailbox, if one is set, and the sender address. If the connection fails, for
+example because the consent expired, the mailbox was deleted or Microsoft
+throttled the notifications, the panel shows the error in a red box below the
+delivery method. ``Reauthenticate IMAP notifications`` repeats the sign-in.
+
+To switch back to SMTP or the local MTA, open the **Email Notification** panel
+on the Email page and click ``Edit`` on the entry of that method. The entry
+keeps its configuration while the Microsoft 365 mailbox delivers the
+notifications.
+
+The panel also offers ``Add HVE notifications`` for a High Volume Email account
+of your tenant, see the :doc:`HVE page <hve>`.

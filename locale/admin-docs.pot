@@ -1517,7 +1517,7 @@ msgstr ""
 #: ../channels/email/accounts/account-setup.rst:76
 #: ../channels/email/accounts/account-setup.rst:136
 #: ../channels/email/accounts/account-setup.rst:234
-#: ../channels/email/accounts/email-notification.rst:34
+#: ../channels/email/accounts/email-notification.rst:38
 #: ../manage/webhook/add.rst:66
 #: ../settings/security/password.rst:2
 msgid "Password"
@@ -1526,7 +1526,7 @@ msgstr ""
 #: ../channels/email/accounts/account-setup.rst:76
 #: ../channels/email/accounts/account-setup.rst:136
 #: ../channels/email/accounts/account-setup.rst:232
-#: ../channels/email/accounts/email-notification.rst:34
+#: ../channels/email/accounts/email-notification.rst:38
 msgid "Your account password."
 msgstr ""
 
@@ -1598,7 +1598,7 @@ msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:127
 #: ../channels/email/accounts/account-setup.rst:224
-#: ../channels/email/accounts/email-notification.rst:25
+#: ../channels/email/accounts/email-notification.rst:29
 msgid "Host"
 msgstr ""
 
@@ -1613,7 +1613,7 @@ msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:133
 #: ../channels/email/accounts/account-setup.rst:229
-#: ../channels/email/accounts/email-notification.rst:31
+#: ../channels/email/accounts/email-notification.rst:35
 #: ../misc/object-conditions/basics.rst:27
 #: ../system/sessions.rst:18
 msgid "User"
@@ -1677,7 +1677,7 @@ msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:160
 #: ../channels/email/accounts/account-setup.rst:239
-#: ../channels/email/accounts/email-notification.rst:39
+#: ../channels/email/accounts/email-notification.rst:43
 msgid "Port"
 msgstr ""
 
@@ -1838,12 +1838,12 @@ msgid "Configuration dialog of email channel outbound"
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:221
-#: ../channels/email/accounts/email-notification.rst:22
+#: ../channels/email/accounts/email-notification.rst:26
 msgid "Send mails via"
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:218
-#: ../channels/email/accounts/email-notification.rst:22
+#: ../channels/email/accounts/email-notification.rst:23
 msgid "Choose from **SMTP** and **local MTA** (e.g. Sendmail)."
 msgstr ""
 
@@ -1852,12 +1852,12 @@ msgid "Local MTA (mail transfer agent) configuration is only available on self-h
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:224
-#: ../channels/email/accounts/email-notification.rst:25
+#: ../channels/email/accounts/email-notification.rst:29
 msgid "Your email server's hostname or IP address (e.g. ``smtp.gmail.com``)."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:227
-#: ../channels/email/accounts/email-notification.rst:28
+#: ../channels/email/accounts/email-notification.rst:32
 msgid "Your account login/username."
 msgstr ""
 
@@ -1867,17 +1867,17 @@ msgid "Leave blank to use the same value from incoming account setup."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:237
-#: ../channels/email/accounts/email-notification.rst:37
+#: ../channels/email/accounts/email-notification.rst:41
 msgid "Your email server's port (usually ``587`` or ``465``)."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:239
-#: ../channels/email/accounts/email-notification.rst:39
+#: ../channels/email/accounts/email-notification.rst:43
 msgid "Zammad will detect and enable SSL/STARTTLS support automatically."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:251
-#: ../channels/email/accounts/email-notification.rst:42
+#: ../channels/email/accounts/email-notification.rst:76
 msgid "Verification"
 msgstr ""
 
@@ -1918,7 +1918,7 @@ msgid "Otherwise, the agents in this group will not be able to send e-mails."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:282
-#: ../channels/google/basic-setup.rst:173
+#: ../channels/google/basic-setup.rst:224
 #: ../channels/microsoft365/accounts/account-setup.rst:161
 #: ../channels/whatsapp/setup.rst:131
 #: ../settings/security/third-party/saml.rst:175
@@ -1955,58 +1955,98 @@ msgid "System notifications are automated emails sent by Zammad for critical sys
 msgstr ""
 
 #: ../channels/email/accounts/email-notification.rst:13
-msgid "Use the **Email Notification** panel to configure how Zammad dispatches these notifications."
+msgid "Use the **Email Notification** panel to configure how Zammad dispatches these notifications. Exactly one delivery method is active at a time."
 msgstr ""
 
 #: ../channels/email/accounts/email-notification.rst:None
 msgid "Screenshots shows email notification channel editing"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:30
+#: ../channels/email/accounts/email-notification.rst:25
+msgid "A delivery through a Google or Microsoft 365 account is added on the page of the matching channel, see :ref:`email-notification-provider` below."
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:34
 msgid "The “From:” address on system notifications can be configured under :doc:`Channels > Email > Settings > Notification Sender <../settings>`."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:44
-msgid "Before the configuration is saved, Zammad sends a test email through your server to ``verify-external-smtp-sending@discard.zammad.org``, which discards the test email right away. The configuration is saved only if your server accepts this email. If the server can't be reached, the login fails or the email is refused, you see the reply of your server and nothing is saved."
+#: ../channels/email/accounts/email-notification.rst:48
+msgid "Mail Provider Sign-In"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:53
-msgid "Internal-Only Email Servers"
+#: ../channels/email/accounts/email-notification.rst:50
+msgid "Besides SMTP and the local MTA, Zammad can deliver its system notifications through a Google Workspace or Microsoft 365 mailbox. Such a delivery method signs in at the provider with OAuth and is set up on the page of the matching channel:"
 msgstr ""
 
 #: ../channels/email/accounts/email-notification.rst:55
-msgid "Some email servers only deliver to recipients inside your organization, for example Microsoft 365 High Volume Email (HVE) accounts or a relay which is restricted to your own domains. Such a server refuses the test email to the external address, although host, port and login are correct."
+msgid ":ref:`Google <google-system-notifications>`"
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:56
+msgid ":ref:`Microsoft 365 IMAP <microsoft365-system-notifications>`"
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:57
+msgid ":ref:`Microsoft 365 Graph <microsoft365-graph-system-notifications>`"
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:58
+msgid ":doc:`High Volume Email (HVE) </channels/microsoft365/hve>`"
 msgstr ""
 
 #: ../channels/email/accounts/email-notification.rst:60
+msgid "The panel shows the delivery method that is currently active, on the Email page as well as on the three provider pages. The Email page lists all configured methods, so that is where you switch: open it, click ``Edit`` on the entry of the method and confirm its setup. The entry keeps its configuration while a provider delivers the notifications."
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:66
+msgid "Each page asks for the permission of its channel. The Email page needs ``admin.channel_email``, the three provider pages need ``admin.channel_google``, ``admin.channel_microsoft365`` or ``admin.channel_microsoft_graph``. The panel needs no further permission, so an admin who may open a provider page also sees a delivery method that another channel set up."
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:73
+msgid "On SaaS instances, notifications always come from the system address."
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:78
+msgid "Before the configuration is saved, Zammad sends a test email through your server to ``verify-external-smtp-sending@discard.zammad.org``, which discards the test email right away. The configuration is saved only if your server accepts this email. If the server can't be reached, the login fails or the email is refused, you see the reply of your server and nothing is saved."
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:87
+msgid "Internal-Only Email Servers"
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:89
+msgid "Some email servers only deliver to recipients inside your organization, for example Microsoft 365 High Volume Email (HVE) accounts or a relay which is restricted to your own domains. Such a server refuses the test email to the external address, although host, port and login are correct."
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:94
 msgid "If your server was reached and the login worked, but the test email was refused, Zammad shows the reply of your server and asks: **Does this email server only deliver to internal recipients?**"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:64
+#: ../channels/email/accounts/email-notification.rst:98
 msgid "Answer with **Yes** to verify the server with a recipient of your choice. The field **Custom verification email** appears, pre-filled with your own email address. You can change it to any address your server delivers to. The test email is sent to this address instead. The address is used for this check only and is not stored."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:70
+#: ../channels/email/accounts/email-notification.rst:104
 msgid "The configuration is saved only if your server accepts the email to this address. If it is refused as well, you see the reply of your server again and nothing is saved. There is no way to save a notification channel without an accepted test email."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:75
+#: ../channels/email/accounts/email-notification.rst:109
 msgid "A notification channel verified this way is saved as internal-only. The **Email Notification** panel shows this as **Internal email server: yes**. A server which passed the usual check has no such line."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:79
+#: ../channels/email/accounts/email-notification.rst:113
 msgid "An internal-only email server may fail to deliver password reset, new device and similar system emails to recipients outside your organization, for example to customers who log in to Zammad. Zammad neither sends these emails through another server nor holds them back: if your server refuses a recipient, the email is not delivered."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:85
+#: ../channels/email/accounts/email-notification.rst:119
 msgid "Only use an internal-only email server if everybody who needs these emails has an address your server delivers to."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:88
+#: ../channels/email/accounts/email-notification.rst:122
 msgid "🤔 **This looks familiar... Where have I seen it before?**"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:90
+#: ../channels/email/accounts/email-notification.rst:124
 msgid "This configuration step was part of the Getting Started wizard:"
 msgstr ""
 
@@ -2015,7 +2055,7 @@ msgid "The getting started wizard asking how one wants to send out\n"
 "notifications"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:97
+#: ../channels/email/accounts/email-notification.rst:131
 msgid "The wizard verifies your server in the same way and asks the same question for an internal-only email server."
 msgstr ""
 
@@ -4071,10 +4111,10 @@ msgstr ""
 msgid "List of Settings"
 msgstr ""
 
-#: ../channels/email/settings.rst:23
-#: ../channels/email/settings.rst:23
-#: ../channels/email/settings.rst:23
-#: ../channels/email/settings.rst:23
+#: ../channels/email/settings.rst:27
+#: ../channels/email/settings.rst:27
+#: ../channels/email/settings.rst:27
+#: ../channels/email/settings.rst:27
 msgid "Notification Sender: Default value ``Notification Master <noreply@#{config.fqdn}>``"
 msgstr ""
 
@@ -4092,421 +4132,428 @@ msgstr ""
 msgid "This address is relevant for agent notifications and password reset mails (also affects customers)."
 msgstr ""
 
-#: ../channels/email/settings.rst:53
-#: ../channels/email/settings.rst:53
-#: ../channels/email/settings.rst:53
-#: ../channels/email/settings.rst:53
+#: ../channels/email/settings.rst:25
+#: ../channels/email/settings.rst:25
+#: ../channels/email/settings.rst:25
+#: ../channels/email/settings.rst:25
+msgid "While a Google or Microsoft 365 account delivers the system notifications, a note below the setting names what that provider needs for another sender address, see :ref:`Mail Provider Sign-In <email-notification-provider>`."
+msgstr ""
+
+#: ../channels/email/settings.rst:57
+#: ../channels/email/settings.rst:57
+#: ../channels/email/settings.rst:57
+#: ../channels/email/settings.rst:57
 msgid "Additional follow-up detection: Default value ``Subject & References``"
 msgstr ""
 
-#: ../channels/email/settings.rst:26
-#: ../channels/email/settings.rst:26
-#: ../channels/email/settings.rst:26
-#: ../channels/email/settings.rst:26
+#: ../channels/email/settings.rst:30
+#: ../channels/email/settings.rst:30
+#: ../channels/email/settings.rst:30
+#: ../channels/email/settings.rst:30
 msgid "Adjust how Zammad checks if an incoming email is a follow-up or not. If you disable all checks, Zammad only checks if a matching ticket hook & number is present in the subject."
 msgstr ""
 
-#: ../channels/email/settings.rst:33
-#: ../channels/email/settings.rst:33
-#: ../channels/email/settings.rst:33
-#: ../channels/email/settings.rst:33
+#: ../channels/email/settings.rst:37
+#: ../channels/email/settings.rst:37
+#: ../channels/email/settings.rst:37
+#: ../channels/email/settings.rst:37
 msgid "Subject & References"
 msgstr ""
 
-#: ../channels/email/settings.rst:31
-#: ../channels/email/settings.rst:31
-#: ../channels/email/settings.rst:31
-#: ../channels/email/settings.rst:31
+#: ../channels/email/settings.rst:35
+#: ../channels/email/settings.rst:35
+#: ../channels/email/settings.rst:35
+#: ../channels/email/settings.rst:35
 msgid "Checks subject and message IDs of emails and searches for initial ticket articles with the same subject and message ID. When both are matching, it is considered as a follow-up."
 msgstr ""
 
-#: ../channels/email/settings.rst:37
-#: ../channels/email/settings.rst:37
-#: ../channels/email/settings.rst:37
-#: ../channels/email/settings.rst:37
+#: ../channels/email/settings.rst:41
+#: ../channels/email/settings.rst:41
+#: ../channels/email/settings.rst:41
+#: ../channels/email/settings.rst:41
 msgid "References"
 msgstr ""
 
-#: ../channels/email/settings.rst:36
-#: ../channels/email/settings.rst:36
-#: ../channels/email/settings.rst:36
-#: ../channels/email/settings.rst:36
+#: ../channels/email/settings.rst:40
+#: ../channels/email/settings.rst:40
+#: ../channels/email/settings.rst:40
+#: ../channels/email/settings.rst:40
 msgid "Additionally checks if a message ID from email matches an existing article."
 msgstr ""
 
-#: ../channels/email/settings.rst:42
-#: ../channels/email/settings.rst:42
-#: ../channels/email/settings.rst:42
-#: ../channels/email/settings.rst:42
+#: ../channels/email/settings.rst:46
+#: ../channels/email/settings.rst:46
+#: ../channels/email/settings.rst:46
+#: ../channels/email/settings.rst:46
 msgid "Attachment"
 msgstr ""
 
-#: ../channels/email/settings.rst:40
-#: ../channels/email/settings.rst:40
-#: ../channels/email/settings.rst:40
-#: ../channels/email/settings.rst:40
+#: ../channels/email/settings.rst:44
+#: ../channels/email/settings.rst:44
+#: ../channels/email/settings.rst:44
+#: ../channels/email/settings.rst:44
 msgid "Additionally checks attachments of emails. Useful if you often get emails forwarded as attachments and want to have them in existing tickets, if there is a reference included in an attached email."
 msgstr ""
 
-#: ../channels/email/settings.rst:49
-#: ../channels/email/settings.rst:49
-#: ../channels/email/settings.rst:49
-#: ../channels/email/settings.rst:49
+#: ../channels/email/settings.rst:53
+#: ../channels/email/settings.rst:53
+#: ../channels/email/settings.rst:53
+#: ../channels/email/settings.rst:53
 msgid "Body"
 msgstr ""
 
-#: ../channels/email/settings.rst:45
-#: ../channels/email/settings.rst:45
-#: ../channels/email/settings.rst:45
-#: ../channels/email/settings.rst:45
+#: ../channels/email/settings.rst:49
+#: ../channels/email/settings.rst:49
+#: ../channels/email/settings.rst:49
+#: ../channels/email/settings.rst:49
 msgid "Additionally checks the body of emails. If there is a ticket identifier (ticket hook & number) in the body, it is considered as a follow-up. Useful if you want to add emails to existing tickets which are completely independent but talking about existing tickets including such a ticket reference."
 msgstr ""
 
-#: ../channels/email/settings.rst:51
-#: ../channels/email/settings.rst:51
-#: ../channels/email/settings.rst:51
-#: ../channels/email/settings.rst:51
+#: ../channels/email/settings.rst:55
+#: ../channels/email/settings.rst:55
+#: ../channels/email/settings.rst:55
+#: ../channels/email/settings.rst:55
 msgid "Please note that activating additional checks can lead to false detection. In production environments, you should change this setting very carefully and monitor the behavior afterwards."
 msgstr ""
 
-#: ../channels/email/settings.rst:57
-#: ../channels/email/settings.rst:57
-#: ../channels/email/settings.rst:57
-#: ../channels/email/settings.rst:57
+#: ../channels/email/settings.rst:61
+#: ../channels/email/settings.rst:61
+#: ../channels/email/settings.rst:61
+#: ../channels/email/settings.rst:61
 msgid "Maximum Email Size: Default value ``10 MB``"
 msgstr ""
 
-#: ../channels/email/settings.rst:56
-#: ../channels/email/settings.rst:56
-#: ../channels/email/settings.rst:56
-#: ../channels/email/settings.rst:56
+#: ../channels/email/settings.rst:60
+#: ../channels/email/settings.rst:60
+#: ../channels/email/settings.rst:60
+#: ../channels/email/settings.rst:60
 msgid "Defines the maximum allowed size of an email Zammad fetches. Zammad will not fetch larger emails (*including attachments!*)."
 msgstr ""
 
-#: ../channels/email/settings.rst:73
-#: ../channels/email/settings.rst:73
-#: ../channels/email/settings.rst:73
-#: ../channels/email/settings.rst:73
+#: ../channels/email/settings.rst:77
+#: ../channels/email/settings.rst:77
+#: ../channels/email/settings.rst:77
+#: ../channels/email/settings.rst:77
 msgid "Send postmaster mail if mail too large: Default value ``yes (enabled)``"
 msgstr ""
 
-#: ../channels/email/settings.rst:65
-#: ../channels/email/settings.rst:94
-#: ../channels/email/settings.rst:65
-#: ../channels/email/settings.rst:94
-#: ../channels/email/settings.rst:65
-#: ../channels/email/settings.rst:94
-#: ../channels/email/settings.rst:65
-#: ../channels/email/settings.rst:94
+#: ../channels/email/settings.rst:69
+#: ../channels/email/settings.rst:98
+#: ../channels/email/settings.rst:69
+#: ../channels/email/settings.rst:98
+#: ../channels/email/settings.rst:69
+#: ../channels/email/settings.rst:98
+#: ../channels/email/settings.rst:69
+#: ../channels/email/settings.rst:98
 msgid "Option set to ``yes``"
 msgstr ""
 
-#: ../channels/email/settings.rst:61
-#: ../channels/email/settings.rst:61
-#: ../channels/email/settings.rst:61
-#: ../channels/email/settings.rst:61
+#: ../channels/email/settings.rst:65
+#: ../channels/email/settings.rst:65
+#: ../channels/email/settings.rst:65
+#: ../channels/email/settings.rst:65
 msgid "This setting will cause Zammad to automatically reply to emails that exceed the above email size limit with a postmaster style email. It tells the sender that you have not received their email."
 msgstr ""
 
-#: ../channels/email/settings.rst:65
-#: ../channels/email/settings.rst:65
-#: ../channels/email/settings.rst:65
-#: ../channels/email/settings.rst:65
+#: ../channels/email/settings.rst:69
+#: ../channels/email/settings.rst:69
+#: ../channels/email/settings.rst:69
+#: ../channels/email/settings.rst:69
 msgid "Nevertheless, Zammad will remove the email from the mailbox (if enabled)."
 msgstr ""
 
-#: ../channels/email/settings.rst:73
-#: ../channels/email/settings.rst:97
-#: ../channels/email/settings.rst:73
-#: ../channels/email/settings.rst:97
-#: ../channels/email/settings.rst:73
-#: ../channels/email/settings.rst:97
-#: ../channels/email/settings.rst:73
-#: ../channels/email/settings.rst:97
+#: ../channels/email/settings.rst:77
+#: ../channels/email/settings.rst:101
+#: ../channels/email/settings.rst:77
+#: ../channels/email/settings.rst:101
+#: ../channels/email/settings.rst:77
+#: ../channels/email/settings.rst:101
+#: ../channels/email/settings.rst:77
+#: ../channels/email/settings.rst:101
 msgid "Option set to ``no``"
 msgstr ""
 
-#: ../channels/email/settings.rst:68
-#: ../channels/email/settings.rst:68
-#: ../channels/email/settings.rst:68
-#: ../channels/email/settings.rst:68
+#: ../channels/email/settings.rst:72
+#: ../channels/email/settings.rst:72
+#: ../channels/email/settings.rst:72
+#: ../channels/email/settings.rst:72
 msgid "If the option is set to no, Zammad will not reply to emails that are too big. Your customer will **not notice** that the email was too large! Instead, Zammad will use the monitoring endpoint to alert its administrators that it can't fetch a too large email."
 msgstr ""
 
-#: ../channels/email/settings.rst:73
-#: ../channels/email/settings.rst:73
-#: ../channels/email/settings.rst:73
-#: ../channels/email/settings.rst:73
+#: ../channels/email/settings.rst:77
+#: ../channels/email/settings.rst:77
+#: ../channels/email/settings.rst:77
+#: ../channels/email/settings.rst:77
 msgid "Learn more about :doc:`/system/monitoring`."
 msgstr ""
 
-#: ../channels/email/settings.rst:87
-#: ../channels/email/settings.rst:87
-#: ../channels/email/settings.rst:87
-#: ../channels/email/settings.rst:87
+#: ../channels/email/settings.rst:91
+#: ../channels/email/settings.rst:91
+#: ../channels/email/settings.rst:91
+#: ../channels/email/settings.rst:91
 msgid "Sender based on Reply-To header: Default value ``not set (-)``"
 msgstr ""
 
-#: ../channels/email/settings.rst:76
-#: ../channels/email/settings.rst:76
-#: ../channels/email/settings.rst:76
-#: ../channels/email/settings.rst:76
+#: ../channels/email/settings.rst:80
+#: ../channels/email/settings.rst:80
+#: ../channels/email/settings.rst:80
+#: ../channels/email/settings.rst:80
 msgid "This setting decides how Zammad should recognize its customers from emails that contain a ``Reply-To`` header. This comes in useful if you're working with contact forms that need to use reply to headers."
 msgstr ""
 
-#: ../channels/email/settings.rst:82
-#: ../channels/email/settings.rst:82
-#: ../channels/email/settings.rst:82
-#: ../channels/email/settings.rst:82
+#: ../channels/email/settings.rst:86
+#: ../channels/email/settings.rst:86
+#: ../channels/email/settings.rst:86
+#: ../channels/email/settings.rst:86
 msgid "Option set to ``Take reply-to header as sender/from of email.``"
 msgstr ""
 
-#: ../channels/email/settings.rst:81
-#: ../channels/email/settings.rst:81
-#: ../channels/email/settings.rst:81
-#: ../channels/email/settings.rst:81
+#: ../channels/email/settings.rst:85
+#: ../channels/email/settings.rst:85
+#: ../channels/email/settings.rst:85
+#: ../channels/email/settings.rst:85
 msgid "This setting will overwrite the initial ``FROM`` to the value used in ``Reply-To`` completely."
 msgstr ""
 
-#: ../channels/email/settings.rst:87
-#: ../channels/email/settings.rst:87
-#: ../channels/email/settings.rst:87
-#: ../channels/email/settings.rst:87
+#: ../channels/email/settings.rst:91
+#: ../channels/email/settings.rst:91
+#: ../channels/email/settings.rst:91
+#: ../channels/email/settings.rst:91
 msgid "Option set to ``-`` or ``Take Reply-To header as sender/from of email and use the real name of origin from.``"
 msgstr ""
 
-#: ../channels/email/settings.rst:85
-#: ../channels/email/settings.rst:85
-#: ../channels/email/settings.rst:85
-#: ../channels/email/settings.rst:85
+#: ../channels/email/settings.rst:89
+#: ../channels/email/settings.rst:89
+#: ../channels/email/settings.rst:89
+#: ../channels/email/settings.rst:89
 msgid "This setting will partially overwrite the initial ``FROM``. It uses the email address from the ``Reply-To`` header and uses the given name of the ``FROM`` header, if given."
 msgstr ""
 
-#: ../channels/email/settings.rst:97
-#: ../channels/email/settings.rst:97
-#: ../channels/email/settings.rst:97
-#: ../channels/email/settings.rst:97
+#: ../channels/email/settings.rst:101
+#: ../channels/email/settings.rst:101
+#: ../channels/email/settings.rst:101
+#: ../channels/email/settings.rst:101
 msgid "Customer selection based on sender and receiver list: Default value ``yes``"
 msgstr ""
 
-#: ../channels/email/settings.rst:90
-#: ../channels/email/settings.rst:90
-#: ../channels/email/settings.rst:90
-#: ../channels/email/settings.rst:90
+#: ../channels/email/settings.rst:94
+#: ../channels/email/settings.rst:94
+#: ../channels/email/settings.rst:94
+#: ../channels/email/settings.rst:94
 msgid "This option decides how Zammad should react if an agent sends an email to it."
 msgstr ""
 
-#: ../channels/email/settings.rst:93
-#: ../channels/email/settings.rst:93
-#: ../channels/email/settings.rst:93
-#: ../channels/email/settings.rst:93
+#: ../channels/email/settings.rst:97
+#: ../channels/email/settings.rst:97
+#: ../channels/email/settings.rst:97
+#: ../channels/email/settings.rst:97
 msgid "The first user / email address from the recipient list will be used as the ticket customer."
 msgstr ""
 
-#: ../channels/email/settings.rst:97
-#: ../channels/email/settings.rst:97
-#: ../channels/email/settings.rst:97
-#: ../channels/email/settings.rst:97
+#: ../channels/email/settings.rst:101
+#: ../channels/email/settings.rst:101
+#: ../channels/email/settings.rst:101
+#: ../channels/email/settings.rst:101
 msgid "The agent will be set as ticket customer."
 msgstr ""
 
-#: ../channels/email/settings.rst:107
-#: ../channels/email/settings.rst:107
-#: ../channels/email/settings.rst:107
-#: ../channels/email/settings.rst:107
+#: ../channels/email/settings.rst:111
+#: ../channels/email/settings.rst:111
+#: ../channels/email/settings.rst:111
+#: ../channels/email/settings.rst:111
 msgid "Block Notifications"
 msgstr ""
 
-#: ../channels/email/settings.rst:100
-#: ../channels/email/settings.rst:100
-#: ../channels/email/settings.rst:100
-#: ../channels/email/settings.rst:100
+#: ../channels/email/settings.rst:104
+#: ../channels/email/settings.rst:104
+#: ../channels/email/settings.rst:104
+#: ../channels/email/settings.rst:104
 msgid "With the regex that can be defined here, you can ensure not to send any notifications to specific systems. By default this especially affects typical system addresses which can't receive emails anyway."
 msgstr ""
 
-#: ../channels/email/settings.rst:104
-#: ../channels/email/settings.rst:104
-#: ../channels/email/settings.rst:104
-#: ../channels/email/settings.rst:104
+#: ../channels/email/settings.rst:108
+#: ../channels/email/settings.rst:108
+#: ../channels/email/settings.rst:108
+#: ../channels/email/settings.rst:108
 msgid "The default value is: ``(mailer-daemon|postmaster|abuse|root|noreply|noreply.+?|no-reply|no-reply.+?)@.+?``"
 msgstr ""
 
-#: ../channels/email/settings.rst:134
-#: ../channels/email/settings.rst:134
-#: ../channels/email/settings.rst:134
-#: ../channels/email/settings.rst:134
+#: ../channels/email/settings.rst:138
+#: ../channels/email/settings.rst:138
+#: ../channels/email/settings.rst:138
+#: ../channels/email/settings.rst:138
 msgid "Sender Format: Default value ``Agent Name + FromSeparator + System Address Display Name``"
 msgstr ""
 
-#: ../channels/email/settings.rst:110
-#: ../channels/email/settings.rst:110
-#: ../channels/email/settings.rst:110
-#: ../channels/email/settings.rst:110
+#: ../channels/email/settings.rst:114
+#: ../channels/email/settings.rst:114
+#: ../channels/email/settings.rst:114
+#: ../channels/email/settings.rst:114
 msgid "This configures the display name used in the ``FROM`` header of mails Zammad sends."
 msgstr ""
 
-#: ../channels/email/settings.rst:113
-#: ../channels/email/settings.rst:113
-#: ../channels/email/settings.rst:113
-#: ../channels/email/settings.rst:113
+#: ../channels/email/settings.rst:117
+#: ../channels/email/settings.rst:117
+#: ../channels/email/settings.rst:117
+#: ../channels/email/settings.rst:117
 msgid "This does not affect notification mails (to agents) and password reset mails. Emails that are not sent by agents (e.g. trigger-based notifications) will always fallback to ``System Address Display Name`` if needed."
 msgstr ""
 
-#: ../channels/email/settings.rst:122
-#: ../channels/email/settings.rst:122
-#: ../channels/email/settings.rst:122
-#: ../channels/email/settings.rst:122
+#: ../channels/email/settings.rst:126
+#: ../channels/email/settings.rst:126
+#: ../channels/email/settings.rst:126
+#: ../channels/email/settings.rst:126
 msgid "Option set to ``Agent Name + FromSeparator + System Address Display Name``"
 msgstr ""
 
-#: ../channels/email/settings.rst:119
-#: ../channels/email/settings.rst:119
-#: ../channels/email/settings.rst:119
-#: ../channels/email/settings.rst:119
+#: ../channels/email/settings.rst:123
+#: ../channels/email/settings.rst:123
+#: ../channels/email/settings.rst:123
+#: ../channels/email/settings.rst:123
 msgid "This will cause Zammad to set the ``FROM`` header to agent name and the channel's display name, divided by a separator (configured below)."
 msgstr ""
 
-#: ../channels/email/settings.rst:122
-#: ../channels/email/settings.rst:122
-#: ../channels/email/settings.rst:122
-#: ../channels/email/settings.rst:122
+#: ../channels/email/settings.rst:126
+#: ../channels/email/settings.rst:126
+#: ../channels/email/settings.rst:126
+#: ../channels/email/settings.rst:126
 msgid "Example: ``Christopher Miller via Chrispresso Inc.``."
 msgstr ""
 
-#: ../channels/email/settings.rst:128
-#: ../channels/email/settings.rst:128
-#: ../channels/email/settings.rst:128
-#: ../channels/email/settings.rst:128
+#: ../channels/email/settings.rst:132
+#: ../channels/email/settings.rst:132
+#: ../channels/email/settings.rst:132
+#: ../channels/email/settings.rst:132
 msgid "Option set to ``System Address Display Name``"
 msgstr ""
 
-#: ../channels/email/settings.rst:125
-#: ../channels/email/settings.rst:125
-#: ../channels/email/settings.rst:125
-#: ../channels/email/settings.rst:125
+#: ../channels/email/settings.rst:129
+#: ../channels/email/settings.rst:129
+#: ../channels/email/settings.rst:129
+#: ../channels/email/settings.rst:129
 msgid "This will cause Zammad to always use the display name of the used channel in the ``FROM`` header."
 msgstr ""
 
-#: ../channels/email/settings.rst:128
-#: ../channels/email/settings.rst:128
-#: ../channels/email/settings.rst:128
-#: ../channels/email/settings.rst:128
+#: ../channels/email/settings.rst:132
+#: ../channels/email/settings.rst:132
+#: ../channels/email/settings.rst:132
+#: ../channels/email/settings.rst:132
 msgid "Example: ``Chrispresso Inc.``"
 msgstr ""
 
-#: ../channels/email/settings.rst:134
-#: ../channels/email/settings.rst:134
-#: ../channels/email/settings.rst:134
-#: ../channels/email/settings.rst:134
+#: ../channels/email/settings.rst:138
+#: ../channels/email/settings.rst:138
+#: ../channels/email/settings.rst:138
+#: ../channels/email/settings.rst:138
 msgid "Option set to ``Agent Name``"
 msgstr ""
 
-#: ../channels/email/settings.rst:131
-#: ../channels/email/settings.rst:131
-#: ../channels/email/settings.rst:131
-#: ../channels/email/settings.rst:131
+#: ../channels/email/settings.rst:135
+#: ../channels/email/settings.rst:135
+#: ../channels/email/settings.rst:135
+#: ../channels/email/settings.rst:135
 msgid "Zammad will use the agent's name which is very personal."
 msgstr ""
 
-#: ../channels/email/settings.rst:133
-#: ../channels/email/settings.rst:133
-#: ../channels/email/settings.rst:133
-#: ../channels/email/settings.rst:133
+#: ../channels/email/settings.rst:137
+#: ../channels/email/settings.rst:137
+#: ../channels/email/settings.rst:137
+#: ../channels/email/settings.rst:137
 msgid "If you want to remove the ticket reference from the subject, you can learn more in :doc:`Settings > Ticket </settings/ticket>`."
 msgstr ""
 
-#: ../channels/email/settings.rst:138
-#: ../channels/email/settings.rst:138
-#: ../channels/email/settings.rst:138
-#: ../channels/email/settings.rst:138
+#: ../channels/email/settings.rst:142
+#: ../channels/email/settings.rst:142
+#: ../channels/email/settings.rst:142
+#: ../channels/email/settings.rst:142
 msgid "Sender Format Separator: Default value ``via``"
 msgstr ""
 
-#: ../channels/email/settings.rst:137
-#: ../channels/email/settings.rst:137
-#: ../channels/email/settings.rst:137
-#: ../channels/email/settings.rst:137
+#: ../channels/email/settings.rst:141
+#: ../channels/email/settings.rst:141
+#: ../channels/email/settings.rst:141
+#: ../channels/email/settings.rst:141
 msgid "This can be a string you can freely choose. It divides the agent's name and the display name of the channel whenever needed."
 msgstr ""
 
-#: ../channels/email/settings.rst:144
-#: ../channels/email/settings.rst:144
-#: ../channels/email/settings.rst:144
-#: ../channels/email/settings.rst:144
+#: ../channels/email/settings.rst:148
+#: ../channels/email/settings.rst:148
+#: ../channels/email/settings.rst:148
+#: ../channels/email/settings.rst:148
 msgid "Ticket Subject Forward: Default value ``FWD``"
 msgstr ""
 
-#: ../channels/email/settings.rst:141
-#: ../channels/email/settings.rst:141
-#: ../channels/email/settings.rst:141
-#: ../channels/email/settings.rst:141
+#: ../channels/email/settings.rst:145
+#: ../channels/email/settings.rst:145
+#: ../channels/email/settings.rst:145
+#: ../channels/email/settings.rst:145
 msgid "The above string will be used on the subject if you forward an email from Zammad."
 msgstr ""
 
-#: ../channels/email/settings.rst:144
-#: ../channels/email/settings.rst:150
-#: ../channels/email/settings.rst:144
-#: ../channels/email/settings.rst:150
-#: ../channels/email/settings.rst:144
-#: ../channels/email/settings.rst:150
-#: ../channels/email/settings.rst:144
-#: ../channels/email/settings.rst:150
+#: ../channels/email/settings.rst:148
+#: ../channels/email/settings.rst:154
+#: ../channels/email/settings.rst:148
+#: ../channels/email/settings.rst:154
+#: ../channels/email/settings.rst:148
+#: ../channels/email/settings.rst:154
+#: ../channels/email/settings.rst:148
+#: ../channels/email/settings.rst:154
 msgid "``:`` will be automatically appended to the above string."
 msgstr ""
 
-#: ../channels/email/settings.rst:150
-#: ../channels/email/settings.rst:150
-#: ../channels/email/settings.rst:150
-#: ../channels/email/settings.rst:150
+#: ../channels/email/settings.rst:154
+#: ../channels/email/settings.rst:154
+#: ../channels/email/settings.rst:154
+#: ../channels/email/settings.rst:154
 msgid "Ticket Subject Reply: Default value ``RE``"
 msgstr ""
 
-#: ../channels/email/settings.rst:147
-#: ../channels/email/settings.rst:147
-#: ../channels/email/settings.rst:147
-#: ../channels/email/settings.rst:147
+#: ../channels/email/settings.rst:151
+#: ../channels/email/settings.rst:151
+#: ../channels/email/settings.rst:151
+#: ../channels/email/settings.rst:151
 msgid "The above string will be used on the subject if you reply to an email from Zammad."
 msgstr ""
 
-#: ../channels/email/settings.rst:161
-#: ../channels/email/settings.rst:161
-#: ../channels/email/settings.rst:161
-#: ../channels/email/settings.rst:161
+#: ../channels/email/settings.rst:165
+#: ../channels/email/settings.rst:165
+#: ../channels/email/settings.rst:165
+#: ../channels/email/settings.rst:165
 msgid "Ticket Subject Size: Default value ``110``"
 msgstr ""
 
-#: ../channels/email/settings.rst:153
-#: ../channels/email/settings.rst:153
-#: ../channels/email/settings.rst:153
-#: ../channels/email/settings.rst:153
+#: ../channels/email/settings.rst:157
+#: ../channels/email/settings.rst:157
+#: ../channels/email/settings.rst:157
+#: ../channels/email/settings.rst:157
 msgid "This setting enforces a maximum length for subjects when replying. If the subject you're using for your reply is too long, Zammad will automatically truncate the length and insert ``[...]`` to show it has shortened the subject."
 msgstr ""
 
-#: ../channels/email/settings.rst:158
-#: ../channels/email/settings.rst:158
-#: ../channels/email/settings.rst:158
-#: ../channels/email/settings.rst:158
+#: ../channels/email/settings.rst:162
+#: ../channels/email/settings.rst:162
+#: ../channels/email/settings.rst:162
+#: ../channels/email/settings.rst:162
 msgid "This does *not* limit ticket titles within the UI, just the subjects when replying to an email."
 msgstr ""
 
-#: ../channels/email/settings.rst:161
-#: ../channels/email/settings.rst:161
-#: ../channels/email/settings.rst:161
-#: ../channels/email/settings.rst:161
+#: ../channels/email/settings.rst:165
+#: ../channels/email/settings.rst:165
+#: ../channels/email/settings.rst:165
+#: ../channels/email/settings.rst:165
 msgid "Example: ``RE: Test somew[...] [Ticket#123456]``"
 msgstr ""
 
-#: ../channels/email/settings.rst:164
-#: ../channels/email/settings.rst:164
-#: ../channels/email/settings.rst:164
-#: ../channels/email/settings.rst:164
+#: ../channels/email/settings.rst:168
+#: ../channels/email/settings.rst:168
+#: ../channels/email/settings.rst:168
+#: ../channels/email/settings.rst:168
 msgid "Enhanced Settings"
 msgstr ""
 
-#: ../channels/email/settings.rst:166
-#: ../channels/email/settings.rst:166
-#: ../channels/email/settings.rst:166
-#: ../channels/email/settings.rst:166
+#: ../channels/email/settings.rst:170
+#: ../channels/email/settings.rst:170
+#: ../channels/email/settings.rst:170
+#: ../channels/email/settings.rst:170
 msgid "Some less relevant settings can be changed via rails console if needed. As an example, Zammad allows you to send all outgoing communication to a BCC address for archiving reasons if needed. You can find the needed commands in the system documentation's console section under :docs:`Advanced Customization Settings </admin/console/hidden-settings.html>`."
 msgstr ""
 
@@ -5254,7 +5301,7 @@ msgid "Now, you are technically ready to connect a Gmail mailbox to Zammad. Depe
 msgstr ""
 
 #: ../channels/google/basic-setup.rst:43
-#: ../channels/microsoft365-graph/accounts.rst:124
+#: ../channels/microsoft365-graph/accounts.rst:127
 #: ../system/integrations/exchange.rst:118
 msgid "Add Account"
 msgstr ""
@@ -5345,35 +5392,94 @@ msgstr ""
 msgid "In case something went wrong, Zammad allows you to roll back the migration for up to 7 days. You can do so by using the ``Rollback migration`` button in the account details. For this time period, Zammad will remember your original credentials and restore it if needed. These information will be removed entirely after 7 days."
 msgstr ""
 
+#: ../channels/google/basic-setup.rst:175
+#: ../channels/microsoft365-graph/accounts.rst:207
+#: ../channels/microsoft365/accounts.rst:42
+#: ../misc/system-notifications.rst:2
+#: ../system/integrations/pgp.rst:93
+#: ../system/integrations/smime.rst:117
+msgid "System Notifications"
+msgstr ""
+
 #: ../channels/google/basic-setup.rst:177
-msgid "My OAuth credentials stopped working"
+msgid "On self-hosted installations, a Google Workspace mailbox can also deliver Zammad's system notifications, such as ticket assignments, password resets and invitations. The sign-in uses the OAuth app of the Google channel and creates a delivery method of its own. Zammad neither reads nor changes the mailboxes of the Google channel with it."
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:176
-msgid "Did you recently change your Google password? Google invalidates all your OAuth tokens whenever you change it."
+#: ../channels/google/basic-setup.rst:183
+msgid "The consent screen asks for the same permissions as the account sign-in, because Google accepts the SMTP sign-in only with the full mail scope ``https://mail.google.com/``."
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:191
-msgid "How to use the Gmail account for outgoing system notifications?"
+#: ../channels/google/basic-setup.rst:187
+msgid "Go to *Channels > Google Email* and find the **Email Notification** panel below the account list."
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:180
-msgid "On **subscription/cloud-hosted instances**, you can't do that. Notifications will always come from “Notification Master <noreply\\@your.zammad.domain>”."
-msgstr ""
-
-#: ../channels/google/basic-setup.rst:184
-msgid "On **self-hosted instances**, we still don't recommend it. Using a Gmail account for automated, outgoing messages is risky: users who exceed Google's `email sending limits <https://support.google.com/a/answer/166852>`_ can have their accounts suspended."
+#: ../channels/google/basic-setup.rst:189
+msgid "Click ``Add Google notifications``."
 msgstr ""
 
 #: ../channels/google/basic-setup.rst:190
-msgid "Set up a generic :doc:`email channel </channels/email/index>` instead and use the :ref:`Email Notification <email-notification>` setting."
+msgid "Confirm with ``Sign in with Google``. Google asks for the account and the permissions. Your current delivery method stays in place until the sign-in has succeeded."
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:194
+#: ../channels/google/basic-setup.rst:193
+#: ../channels/microsoft365-graph/accounts.rst:224
+#: ../channels/microsoft365/accounts.rst:62
+msgid "After the sign-in, Zammad asks for the sender address, see below."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:195
+msgid "A mailbox has sending limits, and Google can delay or reject notifications once a busy system reaches them. Use a different mailbox than the one that sends ticket emails to your customers. For application mail, Google offers its Workspace SMTP relay service instead. Notifications sent from a mailbox may also be filtered more often."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:202
+#: ../channels/microsoft365-graph/accounts.rst:249
+#: ../channels/microsoft365/accounts.rst:87
+msgid "Notification Sender"
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:204
+msgid "After the sign-in, Zammad suggests the address of the connected mailbox and keeps the display name of the current sender. The address is saved only when you confirm the dialog. To send from another address, add it as a send-as alias in Google first. Otherwise Google sends the notifications from the mailbox address."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:211
+#: ../channels/microsoft365-graph/accounts.rst:257
+#: ../channels/microsoft365/accounts.rst:96
+msgid "Reauthenticating"
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:213
+msgid "The panel shows the delivery method with its protocol, the mailbox and the sender address. If the connection fails, for example because the consent was revoked, the mailbox was deleted or Google throttled the notifications, the panel shows the error in a red box below the delivery method. ``Reauthenticate Google notifications`` repeats the sign-in."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:219
+msgid "To switch back to SMTP or the local MTA, open the **Email Notification** panel on the Email page and click ``Edit`` on the entry of that method. The entry keeps its configuration while the Google mailbox delivers the notifications."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:228
+msgid "My OAuth credentials stopped working"
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:227
+msgid "Did you recently change your Google password? Google invalidates all your OAuth tokens whenever you change it."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:237
+msgid "How to use the Gmail account for outgoing system notifications?"
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:231
+msgid "On **subscription/cloud-hosted instances**, you can't do that. Notifications will always come from “Notification Master <noreply\\@your.zammad.domain>”."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:235
+msgid "On **self-hosted instances**, connect the mailbox in the **Email Notification** panel of the Google channel, see :ref:`google-system-notifications`."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:240
 msgid "I successfully added my account, but Zammad isn't fetching new emails"
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:194
+#: ../channels/google/basic-setup.rst:240
 msgid "If you specified a :ref:`custom folder/label to fetch from <google-folder>`, are you sure incoming mail is arriving in that folder?"
 msgstr ""
 
@@ -5591,16 +5697,22 @@ msgid "Add the following permissions:"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:78
+#: ../channels/microsoft365-graph/accounts.rst:241
+#: ../channels/microsoft365/accounts.rst:78
 #: ../channels/microsoft365/accounts/register-app.rst:85
 msgid "``offline_access``"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:79
+#: ../channels/microsoft365-graph/accounts.rst:242
+#: ../channels/microsoft365/accounts.rst:79
 #: ../channels/microsoft365/accounts/register-app.rst:83
 msgid "``openid``"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:80
+#: ../channels/microsoft365-graph/accounts.rst:243
+#: ../channels/microsoft365/accounts.rst:80
 #: ../channels/microsoft365/accounts/register-app.rst:84
 msgid "``profile``"
 msgstr ""
@@ -5610,6 +5722,7 @@ msgid "``Mail.ReadWrite``"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:82
+#: ../channels/microsoft365-graph/accounts.rst:239
 msgid "``Mail.Send``"
 msgstr ""
 
@@ -5618,6 +5731,7 @@ msgid "``Mail.ReadWrite.Shared``"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:84
+#: ../channels/microsoft365-graph/accounts.rst:240
 msgid "``Mail.Send.Shared``"
 msgstr ""
 
@@ -5626,36 +5740,40 @@ msgstr ""
 msgid "Save it by clicking the ``Add permissions`` button."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:89
+#: ../channels/microsoft365-graph/accounts.rst:88
+msgid "An app that is only used for notification delivery needs fewer permissions, see :ref:`microsoft365-graph-system-notifications`."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:92
 msgid "Additional Steps for Shared Mailboxes"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:91
+#: ../channels/microsoft365-graph/accounts.rst:94
 msgid "If you want to fetch email from a shared mailbox, you have to perform additional steps:"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:94
+#: ../channels/microsoft365-graph/accounts.rst:97
 msgid "Log in to the `Exchange admin center <https://admin.exchange.microsoft.com>`_."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:95
+#: ../channels/microsoft365-graph/accounts.rst:98
 msgid "Go to *Recipients > Mailboxes*, select the mailbox and click on ``Mailboxes delegation``."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:97
+#: ../channels/microsoft365-graph/accounts.rst:100
 msgid "Under **Send as**, click on ``Edit`` and ``Add members``. Search and select the user from which you want to access the mailbox and ``Save`` it."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:99
+#: ../channels/microsoft365-graph/accounts.rst:102
 msgid "Do the same for **Read and manage (Full Access)**."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:102
+#: ../channels/microsoft365-graph/accounts.rst:105
 msgid "Configure the Channel in Zammad"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:105
-#: ../channels/microsoft365/accounts/register-app.rst:144
+#: ../channels/microsoft365-graph/accounts.rst:108
+#: ../channels/microsoft365/accounts/register-app.rst:147
 msgid "App Configuration"
 msgstr ""
 
@@ -5663,41 +5781,41 @@ msgstr ""
 msgid "Screenshot shows Zammad's app configuration dialog."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:111
-msgid "If you followed this guide, you already should have pasted your app information. If not, here is a short summary:"
-msgstr ""
-
 #: ../channels/microsoft365-graph/accounts.rst:114
-#: ../channels/microsoft365/accounts/register-app.rst:150
-msgid "In Zammad's channel configuration, click on ``Configure App``."
-msgstr ""
-
-#: ../channels/microsoft365-graph/accounts.rst:115
-#: ../channels/microsoft365/accounts/register-app.rst:151
-msgid "Enter your app details:"
+msgid "If you followed this guide, you already should have pasted your app information. If not, here is a short summary:"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:117
 #: ../channels/microsoft365/accounts/register-app.rst:153
-msgid "**Client ID**: *Application (client) ID*"
+msgid "In Zammad's channel configuration, click on ``Configure App``."
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:118
 #: ../channels/microsoft365/accounts/register-app.rst:154
-msgid "**Client Secret**: *Value* (not the \"Secret ID\"!) from client secret"
+msgid "Enter your app details:"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:119
-#: ../channels/microsoft365/accounts/register-app.rst:155
-msgid "**Tenant UUID/Name**: *Directory (tenant) ID* (not required for shared mailboxes)"
+#: ../channels/microsoft365-graph/accounts.rst:120
+#: ../channels/microsoft365/accounts/register-app.rst:156
+msgid "**Client ID**: *Application (client) ID*"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:121
 #: ../channels/microsoft365/accounts/register-app.rst:157
+msgid "**Client Secret**: *Value* (not the \"Secret ID\"!) from client secret"
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:122
+#: ../channels/microsoft365/accounts/register-app.rst:158
+msgid "**Tenant UUID/Name**: *Directory (tenant) ID* (not required for shared mailboxes)"
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:124
+#: ../channels/microsoft365/accounts/register-app.rst:160
 msgid "Click on ``Submit``."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:126
+#: ../channels/microsoft365-graph/accounts.rst:129
 msgid "Now you can add your account to Zammad. Do so by clicking the ``Add account`` button in the top right corner. Select the correct mailbox type. In case you selected **Shared Mailbox**, you have to enter the email address of the shared mailbox. Confirm by clicking the ``Authenticate`` button, enter your credentials and confirm the requested permissions by clicking the ``Accept`` button."
 msgstr ""
 
@@ -5705,89 +5823,122 @@ msgstr ""
 msgid "Screenshot shows Zammad's dialog for account configuration."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:136
+#: ../channels/microsoft365-graph/accounts.rst:139
 msgid "After that, Zammad will ask you to assign a destination group. Select a group which should (initially) handle the incoming tickets of this channel. Additionally, you can decide if assign the email address should be assigned to the selected group for outgoing emails (*Destination group > Sending email address*). Choose between:"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:142
+#: ../channels/microsoft365-graph/accounts.rst:145
 msgid "**Change to ...** to add this email address to the group for outgoing emails. This may overwrite an already assigned email address."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:145
+#: ../channels/microsoft365-graph/accounts.rst:148
 msgid "**Do not change email address** if you don't want assign an email address to the group or change it. If the group has no assigned email address, it stays empty. If the group already has an assigned email address, it stays the same."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:149
+#: ../channels/microsoft365-graph/accounts.rst:152
 msgid "You can also specify a folder from which Zammad should fetch emails from. If you do so, make sure that the emails are routed to this folder somehow. Otherwise, you won't receive tickets. Leave it empty to fetch all emails from the inbox. After that, choose if fetched emails should remain on the server or not."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:155
+#: ../channels/microsoft365-graph/accounts.rst:158
 msgid "Depending if there are already email messages in this account, the archive mode dialog may be shown."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:162
+#: ../channels/microsoft365-graph/accounts.rst:165
 msgid "Now your channel is ready and can be used! If something doesn't work, have a look at the :doc:`common errors section <common-errors>`, where you can find common errors related to the M365 configuration."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:166
-#: ../channels/microsoft365/accounts.rst:39
-msgid "🤔 **How do I use my Microsoft 365 account for outgoing system notifications?**"
-msgstr ""
-
-#: ../channels/microsoft365-graph/accounts.rst:168
-#: ../channels/microsoft365/accounts.rst:41
-msgid "On **subscription/cloud-hosted instances**, you can't. Notifications will always come from “Notification Master <noreply\\@your.zammad.domain>”."
-msgstr ""
-
-#: ../channels/microsoft365-graph/accounts.rst:172
-#: ../channels/microsoft365/accounts.rst:45
-msgid "On **self-hosted instances**, we still don't recommend it. Using a Microsoft account for automated, outgoing messages is risky: users who exceed Microsoft's `email sending limits <https://docs.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#receiving-and-sending-limits>`_ can have their accounts suspended."
-msgstr ""
-
-#: ../channels/microsoft365-graph/accounts.rst:178
-#: ../channels/microsoft365/accounts.rst:51
-msgid "Set up a generic :doc:`email channel </channels/email/index>` instead, then use the :ref:`Email Notification <email-notification>` setting."
-msgstr ""
-
-#: ../channels/microsoft365-graph/accounts.rst:182
+#: ../channels/microsoft365-graph/accounts.rst:170
 msgid "Using Aliases"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:184
+#: ../channels/microsoft365-graph/accounts.rst:172
 msgid "In case you want to use secondary addresses (aliases), make sure to add the aliases to the desired mailbox first. You can find additional information in Microsoft's documentation:"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:188
+#: ../channels/microsoft365-graph/accounts.rst:176
 msgid "https://learn.microsoft.com/en-us/graph/outlook-send-mail-from-other-user"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:189
+#: ../channels/microsoft365-graph/accounts.rst:177
 msgid "https://learn.microsoft.com/en-us/microsoft-365/admin/email/add-another-email-alias-for-a-user"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:191
+#: ../channels/microsoft365-graph/accounts.rst:179
 msgid "To add an alias, click on ``+ Add`` in the **Email Address** section and provide the requested information. It works the same way as for other email based channels. Because of this, have a look at the :doc:`section in the standard email configuration </channels/email/accounts/secondary-addresses>` for more information."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:198
+#: ../channels/microsoft365-graph/accounts.rst:186
 msgid "Re-Authenticate"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:200
+#: ../channels/microsoft365-graph/accounts.rst:188
 msgid "If your token got invalid, you have to replace the token due to other reasons, you want to use a shared mailbox with another user, you can use the ``Re-Authenticate`` button."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:204
+#: ../channels/microsoft365-graph/accounts.rst:192
 msgid "In case you are using an user mailbox, the new user has to match the existing one, otherwise it will result in a user mismatch error. In this case, you should delete the channel and add a new account."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:209
+#: ../channels/microsoft365-graph/accounts.rst:197
 #: ../channels/microsoft365/common-errors.rst:62
 msgid "Request Admin Consent"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:211
+#: ../channels/microsoft365-graph/accounts.rst:199
 msgid "It is possible to request the permissions via admin consent. In this case Zammad will request necessary permissions for you from your admin, and then your admin (if it's not the same user as you) can accept them on Microsoft side. Trigger this process via the ``Request Admin Consent`` button in Zammad."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:209
+msgid "On self-hosted installations, a Microsoft 365 mailbox can also deliver Zammad's system notifications, such as ticket assignments, password resets and invitations. The sign-in uses the app that is configured for the Microsoft 365 Graph channel, creates a delivery method of its own and sends over Microsoft Graph instead of SMTP. Zammad neither reads nor changes the mailboxes of the channel with it."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:216
+msgid "Go to *Channels > Microsoft 365 Graph Email* and find the **Email Notification** panel below the account list."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:218
+msgid "Click ``Add Graph notifications``."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:219
+#: ../channels/microsoft365/accounts.rst:57
+msgid "Choose **User mailbox** or **Shared mailbox**. For a shared mailbox, enter its address."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:221
+#: ../channels/microsoft365/accounts.rst:59
+msgid "Confirm with ``Sign in with Microsoft``. Microsoft asks for the account and the permissions. Your current delivery method stays in place until the sign-in has succeeded."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:226
+#: ../channels/microsoft365/accounts.rst:64
+msgid "A mailbox has sending limits, and Microsoft can delay or reject notifications once a busy system reaches them. Use a different mailbox than the one that sends ticket emails to your customers. Notifications sent from a mailbox may also be filtered more often. For application mail, Microsoft offers High Volume Email and Azure Communication Services Email. High Volume Email delivers to recipients inside your tenant only."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:234
+#: ../channels/microsoft365/accounts.rst:72
+msgid "Notification-Only Permissions"
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:236
+msgid "An app that is only used for notification delivery needs these delegated permissions of Microsoft Graph:"
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:245
+msgid "An app that also serves an email account channel keeps its full set. A tenant that already consented to the full set sees no additional consent request."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:251
+msgid "After the sign-in, Zammad suggests the address of the connected mailbox and keeps the display name of the current sender. The address is saved only when you confirm the dialog. To send from another address, configure it as an alias of the mailbox on the Microsoft 365 side first."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:259
+msgid "The panel shows the delivery method with its protocol, the user and the shared mailbox, if one is set, and the sender address. If the connection fails, for example because the consent expired, the mailbox was deleted or Microsoft throttled the notifications, the panel shows the error in a red box below the delivery method. ``Reauthenticate Graph notifications`` repeats the sign-in."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:265
+#: ../channels/microsoft365/accounts.rst:104
+msgid "To switch back to SMTP or the local MTA, open the **Email Notification** panel on the Email page and click ``Edit`` on the entry of that method. The entry keeps its configuration while the Microsoft 365 mailbox delivers the notifications."
 msgstr ""
 
 #: ../channels/microsoft365-graph/common-errors.rst:2
@@ -5976,6 +6127,47 @@ msgstr ""
 
 #: ../channels/microsoft365/accounts.rst:28
 msgid "Migrate your existing email channels from standard IMAP to the dedicated M365 IMAP channel in Zammad to quickly move your mailboxes. You can roll back if something goes wrong!"
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:44
+msgid "On self-hosted installations, a Microsoft 365 mailbox can also deliver Zammad's system notifications, such as ticket assignments, password resets and invitations. The sign-in uses the app that is configured for the Microsoft 365 IMAP channel and creates a delivery method of its own. Zammad neither reads nor changes the mailboxes of the channel with it."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:50
+msgid "Authenticated SMTP has to be enabled for the mailbox in Microsoft 365. For a shared mailbox, the account you sign in with needs the Send As permission for it."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:54
+msgid "Go to *Channels > Microsoft 365 IMAP Email* and find the **Email Notification** panel below the account list."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:56
+msgid "Click ``Add IMAP notifications``."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:74
+msgid "An app that is only used for notification delivery needs these delegated permissions instead of the full set of an email account channel:"
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:77
+#: ../channels/microsoft365/accounts/register-app.rst:87
+msgid "``SMTP.Send``"
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:82
+msgid "An app that also serves an email account channel keeps its full set, see the permission list in :doc:`accounts/register-app`. A tenant that already consented to the full set sees no additional consent request."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:89
+msgid "After the sign-in, Zammad suggests the address of the connected mailbox and keeps the display name of the current sender. The address is saved only when you confirm the dialog. To send from another address, give the mailbox the Send As permission for it in Microsoft 365 first. Otherwise Microsoft rejects the notifications."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:98
+msgid "The panel shows the delivery method with its protocol, the user and the shared mailbox, if one is set, and the sender address. If the connection fails, for example because the consent expired, the mailbox was deleted or Microsoft throttled the notifications, the panel shows the error in a red box below the delivery method. ``Reauthenticate IMAP notifications`` repeats the sign-in."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:109
+msgid "The panel also offers ``Add HVE notifications`` for a High Volume Email account of your tenant, see the :doc:`HVE page <hve>`."
 msgstr ""
 
 #: ../channels/microsoft365/accounts/account-setup.rst:4
@@ -6234,23 +6426,23 @@ msgstr ""
 msgid "``IMAP.AccessAsUser.all``"
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:87
-msgid "``SMTP.Send``"
+#: ../channels/microsoft365/accounts/register-app.rst:91
+msgid "An app that is only used for notification delivery needs fewer permissions, see :ref:`microsoft365-system-notifications`."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:92
+#: ../channels/microsoft365/accounts/register-app.rst:95
 msgid "Admin Consent (optional)"
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:96
+#: ../channels/microsoft365/accounts/register-app.rst:99
 msgid "This step is only required for tenants that require admin consent. Admin consent adds another layer of security for your tenants users and allows administrators to define who may share user information."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:100
+#: ../channels/microsoft365/accounts/register-app.rst:103
 msgid "Within **Enterprise applications**, select your app. When creating an app within **App registrations**, Microsoft will automatically also create an enterprise application for you."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:104
+#: ../channels/microsoft365/accounts/register-app.rst:107
 msgid "Set **Assignment required** to ``Yes`` within the apps properties and hit ``Save``. This generally activates your app requesting admin consent already."
 msgstr ""
 
@@ -6258,31 +6450,31 @@ msgstr ""
 msgid "Screenshot showing enabled assignment requirement"
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:112
+#: ../channels/microsoft365/accounts/register-app.rst:115
 msgid "Tightening your App (recommended, optional)"
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:114
+#: ../channels/microsoft365/accounts/register-app.rst:117
 msgid "This step will protect your tenant users from -to admins- unwanted permission changes (e.g. requesting more permissions than originally noted)."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:118
+#: ../channels/microsoft365/accounts/register-app.rst:121
 msgid "It also has another benefit: You can add the email account in question immediately without any administrator being forced to step in manually."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:122
+#: ../channels/microsoft365/accounts/register-app.rst:125
 msgid "Still within **Enterprise applications**, select **Users and groups**. In this section you can select specific users and / or groups (users must be direct members!) that are allowed to use your app for adding mailboxes to Zammad."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:127
+#: ../channels/microsoft365/accounts/register-app.rst:130
 msgid "After adding users and groups, go back to the Entra admin center's home and select **App registrations**. Within your desired app, go to **API permissions** and use the ``Grant admin consent for {company name}`` button to generally allow connecting users you previously consented."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:134
+#: ../channels/microsoft365/accounts/register-app.rst:137
 msgid "Not adding users / groups nor providing the granted admin consent right away will cause Microsoft to enforce at least the first user to be requested to provide a reason for the consent request. After that Microsoft will automatically grant the consent for your tenant."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:139
+#: ../channels/microsoft365/accounts/register-app.rst:142
 msgid "Administrative accounts can also use the option **Consent on behalf of your organization** in above mentioned permission dialog."
 msgstr ""
 
@@ -6290,7 +6482,7 @@ msgstr ""
 msgid "Screenshot showing popup about connecting app"
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:159
+#: ../channels/microsoft365/accounts/register-app.rst:162
 msgid "🍾 Congratulations! Now you're ready to connect Microsoft 365 accounts to Zammad."
 msgstr ""
 
@@ -15019,12 +15211,6 @@ msgstr ""
 
 #: ../misc/object-conditions/index.rst:16
 msgid "Learn how Zammad's expert mode for conditions allows you to create even more powerful conditions with AND/OR relations."
-msgstr ""
-
-#: ../misc/system-notifications.rst:2
-#: ../system/integrations/pgp.rst:93
-#: ../system/integrations/smime.rst:117
-msgid "System Notifications"
 msgstr ""
 
 #: ../misc/system-notifications.rst:4
