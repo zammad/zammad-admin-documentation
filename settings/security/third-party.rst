@@ -28,7 +28,12 @@ default, this linking on first logon is disabled: users have to link
 authentication providers to their account manually, and may see errors that
 their email address is already used for another user. If you want your users
 to be able to log in with their existing accounts, enable **Automatic account
-link on initial logon** by setting it to ``yes``.
+link on initial logon** by setting it to ``yes``. Zammad trusts the email
+address the provider sends as is, so enable this only if all configured
+providers verify email addresses. For OpenID Connect, Zammad skips this email
+address match when the provider reports the address as unverified. If the
+provider sends no verification claim, Zammad still matches the account by
+email address.
 
 .. _automatic-account-linking-notification:
 
