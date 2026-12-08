@@ -78,6 +78,7 @@ Zammad Admin Documentation
    ai/feedback-and-logs
    ai/summary
    ai/knowledge-base-assistant
+   ai/article-translation
    ai/writing-assistant
    ai/ai-agents
 
