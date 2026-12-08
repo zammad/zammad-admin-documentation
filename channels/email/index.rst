@@ -70,7 +70,7 @@ Control how Zammad **sends and receives email**.
    .. hint:: Want to **manually edit email subjects**
       or **always copy parent messages into your replies**?
 
-      Check the ✍️ :doc:`/misc/composer`.
+      Check the ✍️ :ref:`composer settings <ticket_articles>`.
 
 :doc:`📇 Header based actions <email-headers>`
    Manipulate auto response behavior or incoming routing.

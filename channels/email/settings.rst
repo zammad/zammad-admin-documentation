@@ -7,8 +7,8 @@ Settings
 Below you can find the available email-related settings. Most of
 these settings have default values which can be found here as well.
 
-Some email-related settings are ticket-based settings, which is why
-they can be found in the :doc:`/misc/composer`.
+Some email-related settings are ticket-based settings, which is why they can be
+found in the :ref:`composer settings <ticket_articles>`.
 
 List of Settings
 ----------------
