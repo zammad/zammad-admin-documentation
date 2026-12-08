@@ -90,4 +90,6 @@ PKCE
    Currently only SHA256 as code challenge method is supported.
 
 See :ref:`automatic account linking <automatic-account-linking>` for details on
-how to link existing Zammad accounts to OP accounts.
+how to link existing Zammad accounts to OP accounts. Zammad skips the email
+address match when your OP reports the address as unverified. If your OP sends
+no verification claim, Zammad still matches by email address.
