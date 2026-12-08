@@ -40,5 +40,6 @@ Feedback
 --------
 
 Agents can rate translations of this service as well. The **Feedback** tab
-downloads the feedback agents left on translations of this service. It is only
-visible to admins with the ``admin.ai_feedback_logs`` permission.
+downloads the feedback agents left on translations of this service and is only
+visible to admins who additionally hold the ``admin.ai_feedback_logs``
+permission.
