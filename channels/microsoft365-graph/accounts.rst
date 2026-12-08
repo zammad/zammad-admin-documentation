@@ -230,6 +230,9 @@ also be filtered more often. For application mail, Microsoft offers High
 Volume Email and Azure Communication Services Email. High Volume Email
 delivers to recipients inside your tenant only.
 
+High Volume Email is available on the Microsoft 365 IMAP channel only, see
+the :doc:`HVE page </channels/microsoft365/hve>`.
+
 Notification-Only Permissions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

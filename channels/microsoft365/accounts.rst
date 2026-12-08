@@ -107,4 +107,5 @@ keeps its configuration while the Microsoft 365 mailbox delivers the
 notifications.
 
 The panel also offers ``Add HVE notifications`` for a High Volume Email account
-of your tenant, see the :doc:`HVE page <hve>`.
+of your tenant, which delivers to recipients inside your organization only. It
+uses the app that is registered for this channel, see the :doc:`HVE page <hve>`.

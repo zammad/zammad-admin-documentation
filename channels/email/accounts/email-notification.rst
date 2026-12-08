@@ -89,7 +89,10 @@ Internal-Only Email Servers
 Some email servers only deliver to recipients inside your organization, for
 example Microsoft 365 High Volume Email (HVE) accounts or a relay which is
 restricted to your own domains. Such a server refuses the test email to the
-external address, although host, port and login are correct.
+external address, although host, port and login are correct. High Volume
+Email accounts can also be connected with OAuth, see
+:doc:`Notification Delivery via High Volume Email
+</channels/microsoft365/hve>`.
 
 If your server was reached and the login worked, but the test email was
 refused, Zammad shows the reply of your server and asks:
