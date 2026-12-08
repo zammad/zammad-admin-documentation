@@ -66,6 +66,16 @@ Integrations for Issue Trackers
    github
    gitlab
 
+Integrations for Translation
+----------------------------
+
+.. toctree::
+   :maxdepth: 1
+   :titlesonly:
+
+   deepl
+   libre_translate
+
 Other Integrations
 ------------------
 

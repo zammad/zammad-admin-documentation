@@ -56,6 +56,9 @@ tickets, check the section above and learn more about
    * - ``admin.ai_assistance_ticket_summary``
      - :doc:`AI > Ticket Summary </ai/summary>`
      -
+   * - ``admin.ai_assistance_translation``
+     - :doc:`AI > Article Translation </ai/article-translation>`
+     -
    * - ``admin.ai_feedback_logs``
      - :doc:`AI > Feedback & Logs </ai/feedback-and-logs>`
      -
