@@ -3910,7 +3910,7 @@ msgstr ""
 #: ../channels/email/index.rst:73
 #: ../channels/email/index.rst:33
 #: ../channels/email/index.rst:33
-msgid "Check the ✍️ :doc:`/misc/composer`."
+msgid "Check the ✍️ :ref:`composer settings <ticket_articles>`."
 msgstr ""
 
 #: ../channels/email/index.rst:78
@@ -3972,7 +3972,7 @@ msgstr ""
 #: ../channels/email/settings.rst:10
 #: ../channels/email/settings.rst:10
 #: ../channels/email/settings.rst:10
-msgid "Some email-related settings are ticket-based settings, which is why they can be found in the :doc:`/misc/composer`."
+msgid "Some email-related settings are ticket-based settings, which is why they can be found in the :ref:`composer settings <ticket_articles>`."
 msgstr ""
 
 #: ../channels/email/settings.rst:14
@@ -9088,12 +9088,12 @@ msgid "This setting allows you to determine if the user's browser opens the URL 
 msgstr ""
 
 #: ../manage/public-links.rst:85
-#: ../misc/composer.rst:65
 #: ../settings/security/base.rst:13
 #: ../settings/security/base.rst:39
 #: ../settings/security/base.rst:66
 #: ../settings/security/password.rst:51
 #: ../settings/security/password.rst:66
+#: ../settings/ticket.rst:338
 msgid "Default: ``yes``"
 msgstr ""
 
@@ -10644,7 +10644,7 @@ msgstr ""
 #: ../manage/slas.rst:158
 #: ../settings/branding.rst:29
 #: ../settings/branding.rst:40
-#: ../settings/ticket.rst:219
+#: ../settings/ticket.rst:180
 msgid "Notifications"
 msgstr ""
 
@@ -11081,7 +11081,7 @@ msgstr ""
 
 #: ../manage/time-accounting.rst:148
 #: ../manage/time-accounting.rst:162
-#: ../settings/ticket.rst:103
+#: ../settings/ticket.rst:102
 msgid "Number"
 msgstr ""
 
@@ -13354,91 +13354,6 @@ msgstr ""
 msgid "Each pre-defined webhook template provides a special payload designed for a particular service. See :doc:`/manage/webhook/examples` for more information."
 msgstr ""
 
-#: ../misc/composer.rst:2
-msgid "Composer Settings"
-msgstr ""
-
-#: ../misc/composer.rst:4
-msgid "In the composer settings, you can adjust different settings regarding handling of text and articles. Open the settings by clicking the cogwheel in the top right corner of the ticket detail view."
-msgstr ""
-
-#: ../misc/composer.rst:10
-msgid "These settings **apply to all tickets and all users across the entire system**."
-msgstr ""
-
-#: ../misc/composer.rst:12
-msgid "You can only see the icon and adjust the settings if you have admin permissions."
-msgstr ""
-
-#: ../misc/composer.rst:25
-msgid "Note - default visibility"
-msgstr ""
-
-#: ../misc/composer.rst:19
-msgid "This setting decides what the default visibility of note articles is. This affects **only** notes (default article on ticket answering). The visibility of phone- and email article notes is not affected."
-msgstr ""
-
-#: ../misc/composer.rst:23
-msgid "Default: ``internal``"
-msgstr ""
-
-#: ../misc/composer.rst:37
-msgid "Article - visibility confirmation dialog"
-msgstr ""
-
-#: ../misc/composer.rst:28
-msgid "This setting allows administrators to enforce a confirmation dialog to agents when they're trying to change the article visibility from internal to public."
-msgstr ""
-
-#: ../misc/composer.rst:32
-msgid "This setting affects all article types within UI, no matter if the article exists already or it's still a writing draft."
-msgstr ""
-
-#: ../misc/composer.rst:35
-#: ../misc/composer.rst:47
-#: ../misc/composer.rst:57
-#: ../settings/security/base.rst:109
-#: ../settings/security/password.rst:74
-#: ../settings/ticket.rst:138
-msgid "Default: ``no``"
-msgstr ""
-
-#: ../misc/composer.rst:47
-msgid "Email - subject field"
-msgstr ""
-
-#: ../misc/composer.rst:40
-msgid "When setting this option to ``yes``, Zammad will also display the subject field when answering via email articles. It doesn't matter if you click on ``reply`` or switch to email article manually. In this case, the subject can differ between title and email."
-msgstr ""
-
-#: ../misc/composer.rst:45
-msgid "If set to ``no``, Zammad will automatically use the tickets title as subject."
-msgstr ""
-
-#: ../misc/composer.rst:57
-msgid "Email - full quote"
-msgstr ""
-
-#: ../misc/composer.rst:50
-msgid "Setting this option to ``yes`` will always add the content of the answered article as quotation below your signature."
-msgstr ""
-
-#: ../misc/composer.rst:53
-msgid "This does not affect the \"mark and quote\" functionality, if you mark a text with this setting enabled, we'll use the marked text as quote instead."
-msgstr ""
-
-#: ../misc/composer.rst:65
-msgid "Email - quote header"
-msgstr ""
-
-#: ../misc/composer.rst:60
-msgid "If you don't want Zammad to add the date, time and name or the article you're quoting, set this to ``no``."
-msgstr ""
-
-#: ../misc/composer.rst:63
-msgid "Example: ``On Thursday, June 27, 2019, 3:37:11 PM, Jacob Smith wrote:``"
-msgstr ""
-
 #: ../misc/first-steps.rst:4
 msgid "After the basic setup of Zammad with the getting started wizard, you will see hints how to use the UI (see \"Intro\" below if you want to see them again). After these hints were shown, the dashboard is presented to you (unless it is turned off in the :doc:`dashboard settings </settings/dashboard>`), which is basically the starting page of Zammad. This dashboard provides some useful information for the agents. You can switch to the **First Steps** section on top of the page (if it is turned on) to see useful links for the start. Depending on your configuration and permission, your list may look different."
 msgstr ""
@@ -15462,6 +15377,7 @@ msgid "We support the known format directives for the Ruby built-in method ``str
 msgstr ""
 
 #: ../misc/variables/article.rst:2
+#: ../settings/ticket.rst:263
 msgid "Articles"
 msgstr ""
 
@@ -17721,7 +17637,7 @@ msgstr ""
 
 #: ../settings/security/base.rst:2
 #: ../settings/system/base.rst:2
-#: ../settings/ticket.rst:9
+#: ../settings/ticket.rst:8
 msgid "Base"
 msgstr ""
 
@@ -17783,6 +17699,15 @@ msgstr ""
 
 #: ../settings/security/base.rst:100
 msgid "The redirect takes effect only when **Password Login** is deactivated and exactly one third-party provider is enabled. Otherwise users sign in through the login screen as usual. Zammad also holds the redirect back in maintenance mode so administrators keep their way in. The same happens for 60 seconds when a sign-in attempt returns to Zammad without a session. The next visit of the login page after that redirects again. With the redirect in place, the administrator fallback under :ref:`Password Login <security_password_login>` stays available."
+msgstr ""
+
+#: ../settings/security/base.rst:109
+#: ../settings/security/password.rst:74
+#: ../settings/ticket.rst:137
+#: ../settings/ticket.rst:285
+#: ../settings/ticket.rst:320
+#: ../settings/ticket.rst:329
+msgid "Default: ``no``"
 msgstr ""
 
 #: ../settings/security/base.rst:113
@@ -17906,7 +17831,7 @@ msgid "You can choose a value between ``4`` and ``20``. This defines how often a
 msgstr ""
 
 #: ../settings/security/password.rst:31
-#: ../settings/ticket.rst:154
+#: ../settings/ticket.rst:153
 msgid "Default: ``5``"
 msgstr ""
 
@@ -20004,371 +19929,407 @@ msgid "If you installed Zammad through a package manager (rather than from sourc
 msgstr ""
 
 #: ../settings/ticket.rst:4
-msgid "To configure general ticket settings under *Settings > Ticket*, the permission ``admin.ticket`` is required. Additional settings for the ticket composer interface can be found in the :doc:`/misc/composer`."
-msgstr ""
-
-#: ../settings/ticket.rst:17
-msgid "Ticket Hook"
-msgstr ""
-
-#: ../settings/ticket.rst:12
-msgid "The identifier for a ticket, e.g. Ticket#, Call#, MyTicket#."
-msgstr ""
-
-#: ../settings/ticket.rst:14
-msgid "Default: ``Ticket#``"
+msgid "To configure general ticket settings under *Settings > Ticket*, the permission ``admin.ticket`` is required."
 msgstr ""
 
 #: ../settings/ticket.rst:16
+msgid "Ticket Hook"
+msgstr ""
+
+#: ../settings/ticket.rst:11
+msgid "The identifier for a ticket, e.g. Ticket#, Call#, MyTicket#."
+msgstr ""
+
+#: ../settings/ticket.rst:13
+msgid "Default: ``Ticket#``"
+msgstr ""
+
+#: ../settings/ticket.rst:15
 msgid "If you change the ticket hook on a system with production data, you have to :docs:`rebuild the Elasticsearch index </install/elasticsearch.html#es-rebuild-searchindex>`."
 msgstr ""
 
-#: ../settings/ticket.rst:47
+#: ../settings/ticket.rst:46
 msgid "Ticket Hook Position"
 msgstr ""
 
-#: ../settings/ticket.rst:20
+#: ../settings/ticket.rst:19
 msgid "With this setting, you can decide if the ticket hook/number should be included in the title and on which side it is inserted."
 msgstr ""
 
-#: ../settings/ticket.rst:27
+#: ../settings/ticket.rst:26
 msgid "Right"
 msgstr ""
 
-#: ../settings/ticket.rst:24
+#: ../settings/ticket.rst:23
 msgid "This setting will add the ticket reference on the right site of the subject."
 msgstr ""
 
-#: ../settings/ticket.rst:27
+#: ../settings/ticket.rst:26
 msgid "Example: ``Some Subject [Ticket#12345]``"
 msgstr ""
 
-#: ../settings/ticket.rst:33
+#: ../settings/ticket.rst:32
 msgid "Left"
 msgstr ""
 
-#: ../settings/ticket.rst:30
+#: ../settings/ticket.rst:29
 msgid "This setting will add the ticket reference on the left site of the subject."
 msgstr ""
 
-#: ../settings/ticket.rst:33
+#: ../settings/ticket.rst:32
 msgid "Example: ``[Ticket#12345] Some Subject``"
 msgstr ""
 
-#: ../settings/ticket.rst:36
+#: ../settings/ticket.rst:35
 msgid "None"
 msgstr ""
 
-#: ../settings/ticket.rst:36
+#: ../settings/ticket.rst:35
 msgid "This will completely remove ticket references from the subject."
 msgstr ""
 
-#: ../settings/ticket.rst:40
+#: ../settings/ticket.rst:39
 msgid "Please ensure to take a look at your channel settings when using email-based channels to ensure you have at least one reference that helps Zammad to assign follow-ups correctly."
 msgstr ""
 
-#: ../settings/ticket.rst:44
+#: ../settings/ticket.rst:43
 msgid "Disabling this and not setting up any further follow up detection will lead to unexpected results!"
 msgstr ""
 
-#: ../settings/ticket.rst:47
+#: ../settings/ticket.rst:46
 msgid "Default: ``right``"
 msgstr ""
 
-#: ../settings/ticket.rst:76
+#: ../settings/ticket.rst:75
 msgid "Ticket Last Contact Behaviour"
 msgstr ""
 
-#: ../settings/ticket.rst:50
+#: ../settings/ticket.rst:49
 msgid "This setting changes the way Zammad updates the ``Last Contact`` value of a ticket. This is fairly important for overviews and what you expect upon ticket updates of a customer."
 msgstr ""
 
-#: ../settings/ticket.rst:61
+#: ../settings/ticket.rst:60
 msgid "Use the start time of the last customer thread (which may consist of multiple articles)."
 msgstr ""
 
-#: ../settings/ticket.rst:55
+#: ../settings/ticket.rst:54
 msgid "If this option is chosen, Zammad will update the last updated value just once if a customer replies. After that, Zammad will wait for an agent to react."
 msgstr ""
 
-#: ../settings/ticket.rst:59
+#: ../settings/ticket.rst:58
 msgid "This comes in handy if you want to work tickets in the order of their first update. This will not change ticket orders if customers decide to \"bump\" the ticket affected."
 msgstr ""
 
-#: ../settings/ticket.rst:66
+#: ../settings/ticket.rst:65
 msgid "Use the time of the very last customer article."
 msgstr ""
 
-#: ../settings/ticket.rst:64
+#: ../settings/ticket.rst:63
 msgid "When setting this option, Zammad will always update the last updated value. This means that if ordering by ``Last Update``, ticket orders will change if customers \"bump\" the ticket."
 msgstr ""
 
-#: ../settings/ticket.rst:73
+#: ../settings/ticket.rst:72
 msgid "Last contact value used on :doc:`/manage/overviews`"
 msgstr ""
 
-#: ../settings/ticket.rst:74
+#: ../settings/ticket.rst:73
 msgid "Last contact value used on :doc:`/manage/trigger`"
 msgstr ""
 
-#: ../settings/ticket.rst:76
+#: ../settings/ticket.rst:75
 msgid "Default: ``Use the start time of the last customer thread (which may consist of multiple articles).``"
 msgstr ""
 
-#: ../settings/ticket.rst:100
+#: ../settings/ticket.rst:99
 msgid "Ticket Organization Reassignment"
 msgstr ""
 
-#: ../settings/ticket.rst:79
+#: ../settings/ticket.rst:78
 msgid "This setting changes the way Zammad updates the organization field of the tickets whenever the primary organization of a user is changed."
 msgstr ""
 
-#: ../settings/ticket.rst:85
+#: ../settings/ticket.rst:84
 msgid "Update the most recent tickets."
 msgstr ""
 
-#: ../settings/ticket.rst:83
+#: ../settings/ticket.rst:82
 msgid "If this option is chosen, Zammad will update the 100 most recent tickets where the user is the ticket customer. The ticket organization field will be automatically set to the new primary organization of the user."
 msgstr ""
 
-#: ../settings/ticket.rst:98
+#: ../settings/ticket.rst:97
 msgid "Do not update any tickets."
 msgstr ""
 
-#: ../settings/ticket.rst:88
+#: ../settings/ticket.rst:87
 msgid "When choosing this option, Zammad will not update any tickets when the user's primary organization is changed."
 msgstr ""
 
-#: ../settings/ticket.rst:91
+#: ../settings/ticket.rst:90
 msgid "**Use with care!**"
 msgstr ""
 
-#: ../settings/ticket.rst:93
+#: ../settings/ticket.rst:92
 msgid "Using this option may lead to inconsistencies in the system as the ticket organization may become decoupled from the ticket customer. However, you may use this option if you wish to maintain :ref:`the shared access <organization-details-reference>` to the ticket for all organization members of the original organization of the customer."
 msgstr ""
 
-#: ../settings/ticket.rst:100
+#: ../settings/ticket.rst:99
 msgid "Default: ``Update the most recent tickets.``"
 msgstr ""
 
-#: ../settings/ticket.rst:124
+#: ../settings/ticket.rst:123
 msgid "Ticket Number Format"
 msgstr ""
 
-#: ../settings/ticket.rst:106
+#: ../settings/ticket.rst:105
 msgid "This setting defines the way Zammad's ticket number will look. Changing this setting in production will cause follow up detection to fail."
 msgstr ""
 
-#: ../settings/ticket.rst:114
+#: ../settings/ticket.rst:113
 msgid "Increment (SystemID.Counter)"
 msgstr ""
 
-#: ../settings/ticket.rst:110
+#: ../settings/ticket.rst:109
 msgid "The increment value contains the SystemID (automatically generated during installation) and a increment which counts up with every new Ticket. The increment will automatically get another digit if needed."
 msgstr ""
 
-#: ../settings/ticket.rst:114
+#: ../settings/ticket.rst:113
 msgid "Examples: ``1010138``, ``1010139``"
 msgstr ""
 
-#: ../settings/ticket.rst:122
+#: ../settings/ticket.rst:121
 msgid "Date (Year.Month.Day.SystemID.Counter)"
 msgstr ""
 
-#: ../settings/ticket.rst:117
+#: ../settings/ticket.rst:116
 msgid "This version of the ticket number is fairly long. However, because it contains the date of ticket creation, it also allows you to see when the ticket has been created. You may feel familiar with this number format if you've worked with OTRS already."
 msgstr ""
 
-#: ../settings/ticket.rst:122
+#: ../settings/ticket.rst:121
 msgid "Examples: ``201206231010138``, ``201206231010139``"
 msgstr ""
 
-#: ../settings/ticket.rst:124
+#: ../settings/ticket.rst:123
 msgid "Default: ``Increment (SystemID.Counter)``"
 msgstr ""
 
-#: ../settings/ticket.rst:154
+#: ../settings/ticket.rst:153
 msgid "OPTIONS"
 msgstr ""
 
-#: ../settings/ticket.rst:127
+#: ../settings/ticket.rst:126
 msgid "The below options allow you to further customize your ticket number. The availability of options differ depending of the chosen ticket number format above."
 msgstr ""
 
-#: ../settings/ticket.rst:138
+#: ../settings/ticket.rst:137
 msgid "Checksum"
 msgstr ""
 
-#: ../settings/ticket.rst:132
+#: ../settings/ticket.rst:131
 msgid "If set to yes, we'll built a checksum to further \"unique\" the ticket number of your system. If you're dealing with many other ticket systems this might help to prevent false positive follow up detection on tickets."
 msgstr ""
 
-#: ../settings/ticket.rst:136
+#: ../settings/ticket.rst:135
 msgid "This will also add another digit to the ticket number."
 msgstr ""
 
-#: ../settings/ticket.rst:154
+#: ../settings/ticket.rst:153
 msgid "Min. size of Number"
 msgstr ""
 
-#: ../settings/ticket.rst:141
+#: ../settings/ticket.rst:140
 msgid "This setting defines the minimum length of your ticket number. If your counter is not yet high enough, Zammad will fill the number with zeros to ensure the wanted length."
 msgstr ""
 
-#: ../settings/ticket.rst:145
+#: ../settings/ticket.rst:144
 msgid "Please note that the minimum length is ``3`` (SystemID + at least one digit if below 10). Also, if the length is no longer long enough, the number will automatically get one digit longer. Ticket-Numbers **do not overflow**, thus it's save to keep it at 5 or set it lower if wanted."
 msgstr ""
 
-#: ../settings/ticket.rst:151
+#: ../settings/ticket.rst:150
 msgid "This option is only available if ticket number format is set to ``Increment``!"
 msgstr ""
 
-#: ../settings/ticket.rst:159
+#: ../settings/ticket.rst:158
 msgid "Auto-Assignment"
 msgstr ""
 
-#: ../settings/ticket.rst:161
+#: ../settings/ticket.rst:160
 msgid "In a larger Zammad environment, it happens that several agents open the same ticket at the same time. Although collision detection is then effective, the efficiency of processing can be increased by means of the automatic assignment of tickets when a ticket is opened."
 msgstr ""
 
-#: ../settings/ticket.rst:166
+#: ../settings/ticket.rst:165
 msgid "The auto assignment only works if the ticket has no owner yet. By default, the agent can always reset the ticket owner to ``-`` if needed."
 msgstr ""
 
-#: ../settings/ticket.rst:169
+#: ../settings/ticket.rst:168
 msgid "If you want to use this function for only specific tickets, you can configure the conditions accordingly to meet your requirement. By default, the condition affects all tickets with the state ``open``."
 msgstr ""
 
-#: ../settings/ticket.rst:175
+#: ../settings/ticket.rst:174
 msgid "If you need to exclude users (e.g. a team leader), you can search and select the desired agents in the **Excepted Users** list. The search function in this area is only effective if you have too many agents to display at once to help you with the configuration."
 msgstr ""
 
-#: ../settings/ticket.rst:181
-msgid "Language Detection"
-msgstr ""
-
-#: ../settings/ticket.rst:183
-msgid "Zammad offers a built in language detection for articles. By default, it is turned off. Turn it on by selecting a backend service and confirm by clicking ``Submit``."
-msgstr ""
-
-#: ../settings/ticket.rst:187
-msgid "After enabling it, Zammad tries to detect the language of each **new** article. The language is not detected for existing articles."
-msgstr ""
-
-#: ../settings/ticket.rst:191
-msgid "Currently, there is only one backend service available: `Compact Language Detection <https://github.com/jtoy/cld>`_."
-msgstr ""
-
-#: ../settings/ticket.rst:193
-msgid "Be aware that this feature is in its early stages. Enhancements may come in very soon."
-msgstr ""
-
-#: ../settings/ticket.rst:195
-msgid "While we noticed it works pretty well, it may fail for some edge cases."
-msgstr ""
-
-#: ../settings/ticket.rst:196
-msgid "The language selection in conditions and the output in the article detail view is always in English. The language names are not translated into user's current language."
-msgstr ""
-
-#: ../settings/ticket.rst:200
-msgid "You can see the name of the detected language in the detail view of an article. You can display additional information by clicking on an article, which expands more details:"
-msgstr ""
-
-#: ../settings/ticket.rst:None
-msgid "Screenshot showing detected language in article detail view"
-msgstr ""
-
-#: ../settings/ticket.rst:208
-msgid "If you are wondering what this feature is useful for, some ideas:"
-msgstr ""
-
-#: ../settings/ticket.rst:210
-msgid "Use the detected language as a condition attribute in triggers and schedulers. Examples are: to send auto replies in different languages (see :doc:`trigger examples </manage/trigger>`) and to move tickets in a specific language into a specific group."
-msgstr ""
-
-#: ../settings/ticket.rst:214
-msgid "Search by the new article attribute in the advanced search (both via language code and language name). Examples: ``article.detected_language:en``, ``article.detected_language_name:english``"
-msgstr ""
-
-#: ../settings/ticket.rst:243
+#: ../settings/ticket.rst:204
 msgid "Default Notifications"
 msgstr ""
 
-#: ../settings/ticket.rst:222
+#: ../settings/ticket.rst:183
 msgid "This setting allows you to configure the default ticket notifications that will be applied to all new agent users (incl. users who were just assigned agent role). Simply change the notification matrix to desired state and click on ``Save``."
 msgstr ""
 
-#: ../settings/ticket.rst:227
+#: ../settings/ticket.rst:188
 msgid "In case an agent already exists, their ticket notification preferences will be preserved. Optionally, you can also ``Apply current defaults to all agents``."
 msgstr ""
 
-#: ../settings/ticket.rst:233
+#: ../settings/ticket.rst:194
 msgid "**Potential time-consuming action:** Applying default ticket notifications to all agent users may take some time to complete, be patient! The exact time will depend on the size of your system and the number of agents."
 msgstr ""
 
-#: ../settings/ticket.rst:237
+#: ../settings/ticket.rst:198
 msgid "**Active agents only!** When current default ticket notifications are applied, only active agent users are considered. In case an agent is re-activated *after* this action, they will still have the old notification configuration."
 msgstr ""
 
-#: ../settings/ticket.rst:242
+#: ../settings/ticket.rst:203
 msgid "In case you want to go back to the initial state of ticket notifications, just use the ``Reset to default`` button."
 msgstr ""
 
-#: ../settings/ticket.rst:245
+#: ../settings/ticket.rst:206
 msgid "Push notifications on the mobile devices of your agents follow the same notification settings and can't be configured separately. Zammad does not send push notifications to a mobile device while the agent is working in the desktop view. Agents turn them on for each device in the mobile view, see the :user-docs:`mobile view documentation </extras/mobile-view.html>`."
 msgstr ""
 
-#: ../settings/ticket.rst:254
+#: ../settings/ticket.rst:215
 msgid "Duplicate Detection"
 msgstr ""
 
-#: ../settings/ticket.rst:296
+#: ../settings/ticket.rst:258
 msgid "Detect Duplicate Ticket Creation"
 msgstr ""
 
-#: ../settings/ticket.rst:257
+#: ../settings/ticket.rst:218
 msgid "This setting turns on the duplicate ticket detection mechanism during ticket creation. If similar tickets are found in the system, a suitable warning will be shown to the user trying to create a ticket."
 msgstr ""
 
-#: ../settings/ticket.rst:264
+#: ../settings/ticket.rst:225
 msgid "A Sample Duplicate Ticket Warning"
 msgstr ""
 
-#: ../settings/ticket.rst:266
+#: ../settings/ticket.rst:227
 msgid "You can choose which ticket attributes will be matched by selecting them in **Attributes to compare** field. Only if the ticket attribute value provided by the user in the ticket create form is *equal* with the attribute in an existing ticket, the warning will be shown."
 msgstr ""
 
-#: ../settings/ticket.rst:271
+#: ../settings/ticket.rst:232
 msgid "**Warning title** and **Warning message** are configurable as well."
 msgstr ""
 
-#: ../settings/ticket.rst:273
+#: ../settings/ticket.rst:234
 msgid "You can limit the detection only to certain user roles. By default, only agents will see the warning."
 msgstr ""
 
-#: ../settings/ticket.rst:276
+#: ../settings/ticket.rst:237
 msgid "If you don't want to show the matched tickets as part of the warning, you can set **Show matching ticket(s) in the warning** setting to *no*."
 msgstr ""
 
-#: ../settings/ticket.rst:279
+#: ../settings/ticket.rst:240
 msgid "By default, **Permission level for looking up ticket** is set to *User*, which  means user permissions will be honored during search. The user will see the warning only if tickets they have access to are matched. Alternatively, you can set this setting to *System*, in which case the search will happen within *all* tickets in the system, regardless of user permissions."
 msgstr ""
 
-#: ../settings/ticket.rst:285
+#: ../settings/ticket.rst:246
 msgid "**🦺 Safety first!**"
 msgstr ""
 
-#: ../settings/ticket.rst:287
+#: ../settings/ticket.rst:248
 msgid "Even if the permission level is set to *System*, the user will not be shown the tickets they don't have access to in the warning, even if they match."
 msgstr ""
 
-#: ../settings/ticket.rst:291
+#: ../settings/ticket.rst:252
 msgid "However, just the confirmation about the existence of the tickets in the system may be considered an unwanted information disclosure. Use this option carefully!"
 msgstr ""
 
-#: ../settings/ticket.rst:295
+#: ../settings/ticket.rst:256
 msgid "Finally, you can configure between matching within **All tickets** or **Open tickets** only by setting **Match tickets in following states**. Depending on the current ticket state, a ticket may or not be matched."
+msgstr ""
+
+#: ../settings/ticket.rst:265
+msgid "The **Articles** tab, the last one in *Settings > Ticket*, holds the composer settings and the article language detection. They apply to all tickets and all users. The cogwheel button in the ticket detail view opens the same settings and is only shown to users with the ``admin.ticket`` permission."
+msgstr ""
+
+#: ../settings/ticket.rst:275
+msgid "Note - default visibility"
+msgstr ""
+
+#: ../settings/ticket.rst:271
+msgid "This setting decides the default visibility of note articles. This affects only notes, the article type Zammad offers by default for a new article. The visibility of phone or email articles is not affected."
+msgstr ""
+
+#: ../settings/ticket.rst:275
+msgid "Default: ``internal``"
+msgstr ""
+
+#: ../settings/ticket.rst:285
+msgid "Article - visibility confirmation dialog"
+msgstr ""
+
+#: ../settings/ticket.rst:278
+msgid "This setting allows administrators to enforce a confirmation dialog for agents when they try to change the article visibility from internal to public."
+msgstr ""
+
+#: ../settings/ticket.rst:282
+msgid "This setting affects all article types in the UI, whether the article already exists or is still a draft."
+msgstr ""
+
+#: ../settings/ticket.rst:310
+msgid "Article - language detection service"
+msgstr ""
+
+#: ../settings/ticket.rst:288
+msgid "Zammad offers a built-in language detection for articles. By default, it is turned off. Turn it on by selecting a backend service and confirm by clicking ``Submit``. Currently, `Compact Language Detection <https://github.com/jtoy/cld>`_ is the only available backend service. After enabling it, Zammad tries to detect the language of each **new** article. The language is not detected for existing articles. The detail view of an article shows the detected language. Clicking the article shows additional details:"
+msgstr ""
+
+#: ../settings/ticket.rst:0
+msgid "Screenshot showing detected language in article detail view"
+msgstr ""
+
+#: ../settings/ticket.rst:301
+msgid "The detected language is available as a condition attribute in triggers and schedulers, for example to send auto replies in different languages (see :doc:`trigger examples </manage/trigger>`) or to move tickets in a specific language into a specific group. The advanced search also accepts it, both via language code and language name: ``article.detected_language:en``, ``article.detected_language_name:english``."
+msgstr ""
+
+#: ../settings/ticket.rst:308
+msgid "The language selection in conditions and the output in the article detail view are always in English. The language names are not translated into the user's current language."
+msgstr ""
+
+#: ../settings/ticket.rst:320
+msgid "Email - subject field"
+msgstr ""
+
+#: ../settings/ticket.rst:313
+msgid "When setting this option to ``yes``, Zammad also displays the subject field when answering via email articles. This works whether you click ``reply`` or switch to the email article type manually. The subject can then differ from the ticket title."
+msgstr ""
+
+#: ../settings/ticket.rst:318
+msgid "If set to ``no``, Zammad uses the ticket's title as subject."
+msgstr ""
+
+#: ../settings/ticket.rst:329
+msgid "Email - full quote"
+msgstr ""
+
+#: ../settings/ticket.rst:323
+msgid "Setting this option to ``yes`` always adds the content of the answered article as a quotation below your signature."
+msgstr ""
+
+#: ../settings/ticket.rst:326
+msgid "This does not affect the \"mark and quote\" functionality. If you mark text with this setting enabled, Zammad uses the marked text as a quote instead."
+msgstr ""
+
+#: ../settings/ticket.rst:337
+msgid "Email - quote header"
+msgstr ""
+
+#: ../settings/ticket.rst:332
+msgid "If you don't want Zammad to insert a header with the date, time and name of the article you're quoting in front of the quoted message, set this to ``no``."
+msgstr ""
+
+#: ../settings/ticket.rst:336
+msgid "Example: ``On Thursday, June 27, 2019, 3:37:11 PM, Jacob Smith wrote:``"
 msgstr ""
 
 #: ../system/api.rst:2

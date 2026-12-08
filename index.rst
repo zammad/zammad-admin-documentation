@@ -109,7 +109,6 @@ Zammad Admin Documentation
    :caption: Misc
 
    misc/variables
-   misc/composer
    misc/object-conditions/index
    misc/system-notifications
    misc/unprocessable-emails

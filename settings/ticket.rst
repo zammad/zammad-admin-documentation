@@ -2,8 +2,7 @@ Ticket
 ======
 
 To configure general ticket settings under *Settings > Ticket*, the permission
-``admin.ticket`` is required. Additional settings for the ticket composer
-interface can be found in the :doc:`/misc/composer`.
+``admin.ticket`` is required.
 
 Base
 ----
@@ -177,44 +176,6 @@ the desired agents in the **Excepted Users** list. The search function in this
 area is only effective if you have too many agents to display at once to help
 you with the configuration.
 
-Language Detection
-------------------
-
-Zammad offers a built in language detection for articles. By default, it is
-turned off. Turn it on by selecting a backend service and confirm by clicking
-``Submit``.
-
-After enabling it, Zammad tries to detect the language of each **new** article.
-The language is not detected for existing articles.
-
-.. note::
-   - Currently, there is only one backend service available:
-     `Compact Language Detection <https://github.com/jtoy/cld>`_.
-   - Be aware that this feature is in its early stages. Enhancements may come in
-     very soon.
-   - While we noticed it works pretty well, it may fail for some edge cases.
-   - The language selection in conditions and the output in the article detail
-     view is always in English. The language names are not translated into
-     user's current language.
-
-You can see the name of the detected language in the detail view of an article.
-You can display additional information by clicking on an article, which expands
-more details:
-
-.. figure:: /images/settings/ticket/article-detail-language-detection.png
-   :alt: Screenshot showing detected language in article detail view
-   :align: center
-
-If you are wondering what this feature is useful for, some ideas:
-
-- Use the detected language as a condition attribute in triggers and schedulers.
-  Examples are: to send auto replies in different languages (see
-  :doc:`trigger examples </manage/trigger>`) and to
-  move tickets in a specific language into a specific group.
-- Search by the new article attribute in the advanced search (both via
-  language code and language name). Examples: ``article.detected_language:en``,
-  ``article.detected_language_name:english``
-
 Notifications
 -------------
 
@@ -295,3 +256,83 @@ Detect Duplicate Ticket Creation
    Finally, you can configure between matching within **All tickets** or **Open
    tickets** only by setting **Match tickets in following states**. Depending on
    the current ticket state, a ticket may or not be matched.
+
+.. _ticket_articles:
+
+Articles
+--------
+
+The **Articles** tab, the last one in *Settings > Ticket*, holds the composer
+settings and the article language detection. They apply to all tickets and all
+users. The cogwheel button in the ticket detail view opens the same settings
+and is only shown to users with the ``admin.ticket`` permission.
+
+Note - default visibility
+   This setting decides the default visibility of note articles. This affects
+   only notes, the article type Zammad offers by default for a new article.
+   The visibility of phone or email articles is not affected.
+
+   Default: ``internal``
+
+Article - visibility confirmation dialog
+   This setting allows administrators to enforce a confirmation dialog for
+   agents when they try to change the article visibility from internal to
+   public.
+
+   This setting affects all article types in the UI, whether the article
+   already exists or is still a draft.
+
+   Default: ``no``
+
+Article - language detection service
+   Zammad offers a built-in language detection for articles. By default, it is
+   turned off. Turn it on by selecting a backend service and confirm by
+   clicking ``Submit``. Currently, `Compact Language Detection
+   <https://github.com/jtoy/cld>`_ is the only available backend service.
+   After enabling it, Zammad tries to detect the language of each **new**
+   article. The language is not detected for existing articles. The detail
+   view of an article shows the detected language. Clicking the article shows
+   additional details:
+
+   .. figure:: /images/settings/ticket/article-detail-language-detection.png
+      :alt: Screenshot showing detected language in article detail view
+      :align: center
+
+   The detected language is available as a condition attribute in triggers and
+   schedulers, for example to send auto replies in different languages (see
+   :doc:`trigger examples </manage/trigger>`) or to move tickets in a specific
+   language into a specific group. The advanced search also accepts it, both
+   via language code and language name: ``article.detected_language:en``,
+   ``article.detected_language_name:english``.
+
+   The language selection in conditions and the output in the article detail
+   view are always in English. The language names are not translated into the
+   user's current language.
+
+Email - subject field
+   When setting this option to ``yes``, Zammad also displays the subject field
+   when answering via email articles. This works whether you click ``reply``
+   or switch to the email article type manually. The subject can then differ
+   from the ticket title.
+
+   If set to ``no``, Zammad uses the ticket's title as subject.
+
+   Default: ``no``
+
+Email - full quote
+   Setting this option to ``yes`` always adds the content of the answered
+   article as a quotation below your signature.
+
+   This does not affect the "mark and quote" functionality. If you mark text
+   with this setting enabled, Zammad uses the marked text as a quote instead.
+
+   Default: ``no``
+
+Email - quote header
+   If you don't want Zammad to insert a header with the date, time and name of
+   the article you're quoting in front of the quoted message, set this to
+   ``no``.
+
+   Example: ``On Thursday, June 27, 2019, 3:37:11 PM, Jacob Smith wrote:``
+
+   Default: ``yes``
