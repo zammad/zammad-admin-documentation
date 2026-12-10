@@ -383,6 +383,151 @@ msgid ""
 "creates tickets with generic titles (e.g. from a web form)."
 msgstr ""
 
+#: ../ai/article-translation.rst:2
+msgid "Article Translation"
+msgstr ""
+
+#: ../ai/article-translation.rst:4
+msgid ""
+"Zammad can translate the articles of a ticket for your agents. An agent "
+"picks a target language out of the languages active in your instance and "
+"Zammad translates the article with the configured translation service. "
+"Configure the feature under *AI > Article Translation*, which requires the "
+"``admin.ai_assistance_translation`` permission."
+msgstr ""
+
+#: ../ai/article-translation.rst:10
+msgid ""
+"You can translate with your AI provider, with DeepL or with LibreTranslate. "
+"DeepL and LibreTranslate are integrations and are configured under *System > "
+"Integrations*. Exactly one translation service is active at a time, and all "
+"of them share the article settings described below. Zammad stores every "
+"translation it produced, so an unchanged article is not sent to the "
+"translation service again for the same target language."
+msgstr ""
+
+#: ../ai/article-translation.rst:18
+msgid "Activating the Service"
+msgstr ""
+
+#: ../ai/article-translation.rst:20
+msgid ""
+"Turn on the switch next to the page title to activate article translation. "
+"The switch enables the service together with the article translation, "
+"including the settings described below. Turning it off disables article "
+"translation for your agents, while the settings themselves stay as they are. "
+"The AI provider, DeepL and LibreTranslate each have their own switch, and "
+"only one of them can be on. If another service is active, Zammad asks for "
+"confirmation before it switches: the dialog names both services and points "
+"out that the configuration and the logs of the other one are kept, so "
+"switching back later needs no new entries."
+msgstr ""
+
+#: ../ai/article-translation.rst:31
+msgid "AI Provider"
+msgstr ""
+
+#: ../ai/article-translation.rst:33
+msgid ""
+"The AI service translates with the AI provider configured "
+"under :doc:`Providers <provider>`. Without a configured provider, a warning "
+"at the top of the page reminds you to set one up first. To send the "
+"translation requests to a different provider connection than the default "
+"one, use the ``Provider`` button in the page header. It works like the per-"
+"feature routing of the other AI features, see :ref:`per-feature-provider-"
+"config`, and is only visible to admins with the ``admin.ai_provider`` "
+"permission. The ``Legal Information`` button next to it opens a note about "
+"the limits of AI generated content, for example that the results need a "
+"human review."
+msgstr ""
+
+#: ../ai/article-translation.rst:46
+msgid "Article Settings"
+msgstr ""
+
+#: ../ai/article-translation.rst:48
+msgid ""
+"Below the service configuration, all three pages show the same block with "
+"the settings that apply to every translation service. Zammad keeps them once "
+"for all services instead of per service, so DeepL and LibreTranslate show "
+"the very values you set here, and switching the active service keeps them. "
+"Only the credentials and the switch belong to a single service."
+msgstr ""
+
+#: ../ai/article-translation.rst:55
+msgid "Whole Ticket Translation"
+msgstr ""
+
+#: ../ai/article-translation.rst:57
+msgid ""
+"Turn on **Allow translation of all articles at once** to let agents "
+"translate a whole ticket in one step. An agent who may use it turns the "
+"whole ticket translation on in a ticket, and from then on every ticket the "
+"agent opens is translated at once until it is turned off again."
+msgstr ""
+
+#: ../ai/article-translation.rst:62
+msgid ""
+"The switch decides whether agents may use the whole ticket translation at "
+"all, the **Available for the following roles** field restricts it on top. "
+"Roles you move to the left may use it, roles that stay on the right may not. "
+"Without a selection, every agent may use it."
+msgstr ""
+
+#: ../ai/article-translation.rst:67
+msgid ""
+"Be careful with this setting, because it can result in a large number of "
+"translation calls and additional costs. Individual articles can be "
+"translated by every agent regardless of this setting and the selected roles."
+msgstr ""
+
+#: ../ai/article-translation.rst:72
+msgid "Language Detection"
+msgstr ""
+
+#: ../ai/article-translation.rst:74
+msgid ""
+"If the article language detection is turned off in :ref:`the ticket settings "
+"<ticket_articles>`, a warning appears above these settings. The whole ticket "
+"translation skips articles that are already in the target language or in a "
+"language the agent excluded, which needs the detected language. Without "
+"language detection those articles are translated as well."
+msgstr ""
+
+#: ../ai/article-translation.rst:81
+msgid "DeepL and LibreTranslate"
+msgstr ""
+
+#: ../ai/article-translation.rst:83
+msgid ""
+"Pick a dedicated machine translation service if you prefer one over the AI "
+"provider. Both are configured under *System > Integrations* and use the same "
+"article settings block, so you configure them in the same way as described "
+"here."
+msgstr ""
+
+#: ../ai/article-translation.rst:88
+msgid ":doc:`DeepL </system/integrations/deepl>`"
+msgstr ""
+
+#: ../ai/article-translation.rst:89
+msgid ":doc:`LibreTranslate </system/integrations/libre_translate>`"
+msgstr ""
+
+#: ../ai/article-translation.rst:92 ../system/integrations/deepl.rst:38
+#: ../system/integrations/libre_translate.rst:40
+msgid "Feedback"
+msgstr ""
+
+#: ../ai/article-translation.rst:94
+msgid ""
+"Agents can rate a translation with a thumbs up or a thumbs down and add a "
+"comment to explain a negative rating. The feedback of the AI provider is "
+"part of :doc:`Feedback & Logs <feedback-and-logs>`, together with the "
+"requests sent to the AI provider. DeepL and LibreTranslate have their own "
+"feedback report and recent logs on their integration pages."
+msgstr ""
+
 #: ../ai/feedback-and-logs.rst:2
 msgid "Feedback & Logs"
 msgstr ""
@@ -427,7 +572,9 @@ msgstr ""
 #: ../ai/feedback-and-logs.rst:28
 #: ../system/integrations/checkmk/admin-settings.rst:32
 #: ../system/integrations/cti/includes/recent-logs.include.rst:2
+#: ../system/integrations/deepl.rst:31
 #: ../system/integrations/ldap/index.rst:164
+#: ../system/integrations/libre_translate.rst:33
 msgid "Recent Logs"
 msgstr ""
 
@@ -854,6 +1001,7 @@ msgid ""
 msgstr ""
 
 #: ../ai/provider.rst:139 ../manage/knowledge-base.rst:139
+#: ../system/integrations/libre_translate.rst:17
 msgid "URL"
 msgstr ""
 
@@ -1508,7 +1656,7 @@ msgstr ""
 #: ../manage/groups/settings.rst:129 ../manage/macros.rst:66
 #: ../manage/organizations/index.rst:120 ../manage/roles/index.rst:89
 #: ../manage/roles/permissions.rst:21 ../manage/roles/permissions.rst:49
-#: ../manage/roles/permissions.rst:241 ../manage/roles/permissions.rst:311
+#: ../manage/roles/permissions.rst:244 ../manage/roles/permissions.rst:314
 #: ../manage/scheduler.rst:165 ../manage/webhook/add.rst:131
 #: ../misc/variables.rst:102 ../system/core-workflows/learn-by-example.rst:37
 #: ../system/core-workflows/learn-by-example.rst:92
@@ -3972,7 +4120,7 @@ msgid ""
 msgstr ""
 
 #: ../channels/email/index.rst:73 ../channels/email/index.rst:33
-msgid "Check the ✍️ :doc:`/misc/composer`."
+msgid "Check the ✍️ :ref:`composer settings <ticket_articles>`."
 msgstr ""
 
 #: ../channels/email/index.rst:78 ../channels/email/index.rst:39
@@ -4016,7 +4164,7 @@ msgstr ""
 #: ../channels/email/settings.rst:10
 msgid ""
 "Some email-related settings are ticket-based settings, which is why they can "
-"be found in the :doc:`/misc/composer`."
+"be found in the :ref:`composer settings <ticket_articles>`."
 msgstr ""
 
 #: ../channels/email/settings.rst:14
@@ -8236,12 +8384,12 @@ msgstr ""
 msgid "AI"
 msgstr ""
 
-#: ../index.rst:86 ../misc/object-conditions/basics.rst:201
+#: ../index.rst:87 ../misc/object-conditions/basics.rst:201
 #: ../settings/system/index.rst:2
 msgid "System"
 msgstr ""
 
-#: ../index.rst:107 ../manage/roles/permissions.rst:303
+#: ../index.rst:108 ../manage/roles/permissions.rst:306
 #: ../system/objects/types.rst:282
 msgid "Misc"
 msgstr ""
@@ -10444,10 +10592,10 @@ msgid ""
 "a new tab or within the existing tab."
 msgstr ""
 
-#: ../manage/public-links.rst:85 ../misc/composer.rst:65
-#: ../settings/security/base.rst:13 ../settings/security/base.rst:39
-#: ../settings/security/base.rst:66 ../settings/security/password.rst:51
-#: ../settings/security/password.rst:66
+#: ../manage/public-links.rst:85 ../settings/security/base.rst:13
+#: ../settings/security/base.rst:39 ../settings/security/base.rst:66
+#: ../settings/security/password.rst:51 ../settings/security/password.rst:66
+#: ../settings/ticket.rst:338
 msgid "Default: ``yes``"
 msgstr ""
 
@@ -10802,12 +10950,12 @@ msgid "Agent"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:19 ../manage/roles/permissions.rst:47
-#: ../manage/roles/permissions.rst:239 ../manage/roles/permissions.rst:309
+#: ../manage/roles/permissions.rst:242 ../manage/roles/permissions.rst:312
 msgid "Permission"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:20 ../manage/roles/permissions.rst:48
-#: ../manage/roles/permissions.rst:240 ../manage/roles/permissions.rst:310
+#: ../manage/roles/permissions.rst:243 ../manage/roles/permissions.rst:313
 msgid "Access To"
 msgstr ""
 
@@ -10900,74 +11048,82 @@ msgid ":doc:`AI > Ticket Summary </ai/summary>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:59
-msgid "``admin.ai_feedback_logs``"
+msgid "``admin.ai_assistance_translation``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:60
-msgid ":doc:`AI > Feedback & Logs </ai/feedback-and-logs>`"
+msgid ":doc:`AI > Article Translation </ai/article-translation>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:62
-msgid "``admin.ai_knowledge_base``"
+msgid "``admin.ai_feedback_logs``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:63
-msgid ":doc:`AI > Knowledge Base Assistant </ai/knowledge-base-assistant>`"
+msgid ":doc:`AI > Feedback & Logs </ai/feedback-and-logs>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:65
-msgid "``admin.ai_provider``"
+msgid "``admin.ai_knowledge_base``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:66
-msgid ":doc:`AI > Provider </ai/provider>`"
+msgid ":doc:`AI > Knowledge Base Assistant </ai/knowledge-base-assistant>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:68
-msgid "``admin.api``"
+msgid "``admin.ai_provider``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:69
-msgid ":doc:`System > API </system/api>`"
+msgid ":doc:`AI > Provider </ai/provider>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:71
-msgid "``admin.audit_log``"
+msgid "``admin.api``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:72
-msgid ":doc:`System > Audit Logs </system/audit-logs>`"
-msgstr ""
-
-#: ../manage/roles/permissions.rst:73
-msgid "Read-only access to security-relevant audit entries."
+msgid ":doc:`System > API </system/api>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:74
-msgid "``admin.branding``"
+msgid "``admin.audit_log``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:75
-msgid ":doc:`Settings > Branding </settings/branding>`"
+msgid ":doc:`System > Audit Logs </system/audit-logs>`"
+msgstr ""
+
+#: ../manage/roles/permissions.rst:76
+msgid "Read-only access to security-relevant audit entries."
 msgstr ""
 
 #: ../manage/roles/permissions.rst:77
-msgid "``admin.calendar``"
+msgid "``admin.branding``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:78
-msgid ":doc:`Manage > Calendars </manage/calendars>`"
-msgstr ""
-
-#: ../manage/roles/permissions.rst:79
-msgid "Required for :doc:`/manage/slas`."
+msgid ":doc:`Settings > Branding </settings/branding>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:80
-msgid "``admin.channel_chat``"
+msgid "``admin.calendar``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:81
+msgid ":doc:`Manage > Calendars </manage/calendars>`"
+msgstr ""
+
+#: ../manage/roles/permissions.rst:82
+msgid "Required for :doc:`/manage/slas`."
+msgstr ""
+
+#: ../manage/roles/permissions.rst:83
+msgid "``admin.channel_chat``"
+msgstr ""
+
+#: ../manage/roles/permissions.rst:84
 msgid ":doc:`Channels > Chat </channels/chat>`"
 msgstr ""
 
@@ -10979,118 +11135,118 @@ msgstr ""
 msgid "Access for agents: ``chat.agent``."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:84
+#: ../manage/roles/permissions.rst:87
 msgid "``admin.channel_email``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:85
+#: ../manage/roles/permissions.rst:88
 msgid ":doc:`Channels > Email </channels/email/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:87
+#: ../manage/roles/permissions.rst:90
 msgid "``admin.channel_facebook``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:88
+#: ../manage/roles/permissions.rst:91
 msgid ":doc:`Channels > Facebook </channels/facebook>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:90
+#: ../manage/roles/permissions.rst:93
 msgid "``admin.channel_formular``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:91
+#: ../manage/roles/permissions.rst:94
 msgid ":doc:`Channels > Form </channels/form>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:93
+#: ../manage/roles/permissions.rst:96
 msgid "``admin.channel_google``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:94
+#: ../manage/roles/permissions.rst:97
 msgid ":doc:`Channels > Google </channels/google/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:96
+#: ../manage/roles/permissions.rst:99
 msgid "``admin.channel_microsoft_graph``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:97
+#: ../manage/roles/permissions.rst:100
 msgid ""
 ":doc:`Channels > Microsoft 365 Graph Email </channels/microsoft365-graph/"
 "index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:99
+#: ../manage/roles/permissions.rst:102
 msgid "``admin.channel_microsoft365``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:100
+#: ../manage/roles/permissions.rst:103
 msgid ""
 ":doc:`Channels > Microsoft 365 IMAP Email </channels/microsoft365/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:102
+#: ../manage/roles/permissions.rst:105
 msgid "``admin.channel_sms``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:103
+#: ../manage/roles/permissions.rst:106
 msgid ":doc:`Channels > SMS </channels/sms>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:105
+#: ../manage/roles/permissions.rst:108
 msgid "``admin.channel_telegram``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:106
+#: ../manage/roles/permissions.rst:109
 msgid ":doc:`Channels > Telegram </channels/telegram>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:108
+#: ../manage/roles/permissions.rst:111
 msgid "``admin.channel_web``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:109
+#: ../manage/roles/permissions.rst:112
 msgid ":doc:`Channels > Web </channels/web>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:111
+#: ../manage/roles/permissions.rst:114
 msgid "``admin.channel_whatsapp``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:112
+#: ../manage/roles/permissions.rst:115
 msgid ":doc:`Channels > Whatsapp </channels/whatsapp/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:114
+#: ../manage/roles/permissions.rst:117
 msgid "``admin.checklist``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:115
+#: ../manage/roles/permissions.rst:118
 msgid ":doc:`Manage > Checklist </manage/checklist>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:117
+#: ../manage/roles/permissions.rst:120
 msgid "``admin.core_workflow``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:118
+#: ../manage/roles/permissions.rst:121
 msgid ":doc:`System > Core Workflows </system/core-workflows>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:120
+#: ../manage/roles/permissions.rst:123
 msgid "``admin.dashboard``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:121
+#: ../manage/roles/permissions.rst:124
 msgid ":doc:`Settings > Dashboard </settings/dashboard>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:123
+#: ../manage/roles/permissions.rst:126
 msgid "``admin.data_privacy``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:124
+#: ../manage/roles/permissions.rst:127
 msgid ":doc:`System > Data Privacy </system/data-privacy>`"
 msgstr ""
 
@@ -11102,27 +11258,27 @@ msgstr ""
 msgid "delete data on the system."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:127
+#: ../manage/roles/permissions.rst:130
 msgid "``admin.group``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:128
+#: ../manage/roles/permissions.rst:131
 msgid ":doc:`Manage > Groups </manage/groups/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:130
+#: ../manage/roles/permissions.rst:133
 msgid "``admin.integration``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:131
+#: ../manage/roles/permissions.rst:134
 msgid ":doc:`System > Integrations </system/integrations/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:133
+#: ../manage/roles/permissions.rst:136
 msgid "``admin.knowledge_base``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:134
+#: ../manage/roles/permissions.rst:137
 msgid ":doc:`Manage > Knowledge Base </manage/knowledge-base>`"
 msgstr ""
 
@@ -11138,47 +11294,47 @@ msgstr ""
 msgid "``knowledge_base.editor`` are required."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:138
+#: ../manage/roles/permissions.rst:141
 msgid "``admin.macro``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:139
+#: ../manage/roles/permissions.rst:142
 msgid ":doc:`Manage > Macros </manage/macros>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:140
+#: ../manage/roles/permissions.rst:143
 msgid "In some cases, macros may also require ``admin.tag``."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:141
+#: ../manage/roles/permissions.rst:144
 msgid "``admin.maintenance``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:142
+#: ../manage/roles/permissions.rst:145
 msgid ":doc:`System > Maintenance </system/maintenance>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:144
+#: ../manage/roles/permissions.rst:147
 msgid "``admin.monitoring``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:145
+#: ../manage/roles/permissions.rst:148
 msgid ":doc:`System > Monitoring </system/monitoring>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:147
+#: ../manage/roles/permissions.rst:150
 msgid "``admin.object``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:148
+#: ../manage/roles/permissions.rst:151
 msgid ":doc:`System > Objects </system/objects>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:150
+#: ../manage/roles/permissions.rst:153
 msgid "``admin.organization``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:151
+#: ../manage/roles/permissions.rst:154
 msgid ":doc:`Manage > Organizations </manage/organizations/index>`"
 msgstr ""
 
@@ -11194,131 +11350,131 @@ msgstr ""
 msgid "edit an organization's name, domain, and notes!"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:155
+#: ../manage/roles/permissions.rst:158
 msgid "``admin.overview``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:156
+#: ../manage/roles/permissions.rst:159
 msgid ":doc:`Manage > Overviews</manage/overviews>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:158
+#: ../manage/roles/permissions.rst:161
 msgid "``admin.package``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:159
+#: ../manage/roles/permissions.rst:162
 msgid ":doc:`System > Packages </system/packages>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:161
+#: ../manage/roles/permissions.rst:164
 msgid "``admin.public_links``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:162
+#: ../manage/roles/permissions.rst:165
 msgid ":doc:`Manage > Public Links </manage/public-links>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:164
+#: ../manage/roles/permissions.rst:167
 msgid "``admin.report_profile``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:165
+#: ../manage/roles/permissions.rst:168
 msgid ":doc:`Manage > Report Profiles </manage/report-profiles>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:166
+#: ../manage/roles/permissions.rst:169
 msgid "Access to view reports: ``report``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:167
+#: ../manage/roles/permissions.rst:170
 msgid "``admin.role``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:168
+#: ../manage/roles/permissions.rst:171
 msgid ":doc:`Manage > Roles </manage/roles/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:170
+#: ../manage/roles/permissions.rst:173
 msgid "``admin.scheduler``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:171
+#: ../manage/roles/permissions.rst:174
 msgid ":doc:`Manage > Scheduler </manage/scheduler>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:173
+#: ../manage/roles/permissions.rst:176
 msgid "``admin.security``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:174
+#: ../manage/roles/permissions.rst:177
 msgid ":doc:`Settings > Security </settings/security>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:175
+#: ../manage/roles/permissions.rst:178
 msgid "This also includes third party authentications."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:176
+#: ../manage/roles/permissions.rst:179
 msgid "``admin.session``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:177
+#: ../manage/roles/permissions.rst:180
 msgid ":doc:`System > Sessions </system/sessions>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:179
+#: ../manage/roles/permissions.rst:182
 msgid "``admin.sla``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:180
+#: ../manage/roles/permissions.rst:183
 msgid ":doc:`Manage > SLAs </manage/slas>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:182
+#: ../manage/roles/permissions.rst:185
 msgid "``admin.system``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:183
+#: ../manage/roles/permissions.rst:186
 msgid ":doc:`Settings > System </settings/system/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:185
+#: ../manage/roles/permissions.rst:188
 msgid "``admin.system_report``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:186
+#: ../manage/roles/permissions.rst:189
 msgid ":doc:`System > System Report </system/system-report>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:188
+#: ../manage/roles/permissions.rst:191
 msgid "``admin.tag``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:189
+#: ../manage/roles/permissions.rst:192
 msgid ":doc:`Manage > Tags </manage/tags>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:191
+#: ../manage/roles/permissions.rst:194
 msgid "``admin.template``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:192
+#: ../manage/roles/permissions.rst:195
 msgid ":doc:`Manage > Templates </manage/templates>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:194
+#: ../manage/roles/permissions.rst:197
 msgid "``admin.text_module``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:195
+#: ../manage/roles/permissions.rst:198
 msgid ":doc:`Manage > Text Modules </manage/text-modules>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:197
+#: ../manage/roles/permissions.rst:200
 msgid "``admin.ticket``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:198
+#: ../manage/roles/permissions.rst:201
 msgid ":doc:`Settings > Tickets </settings/ticket>`"
 msgstr ""
 
@@ -11330,75 +11486,75 @@ msgstr ""
 msgid "``ticket.agent`` is required."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:201
+#: ../manage/roles/permissions.rst:204
 msgid "``admin.ticket_auto_assignment``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:202
+#: ../manage/roles/permissions.rst:205
 msgid ":ref:`Settings > Ticket > Auto Assignment <auto_assignment>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:204
+#: ../manage/roles/permissions.rst:207
 msgid "``admin.ticket_duplicate_detection``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:205
+#: ../manage/roles/permissions.rst:208
 msgid ":ref:`Settings > Ticket > Duplicate Detection <duplicate_detection>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:207
+#: ../manage/roles/permissions.rst:210
 msgid "``admin.ticket_priority``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:208
+#: ../manage/roles/permissions.rst:211
 msgid ":ref:`System > Objects >Ticket Priority <ticket-priority-reference>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:210
+#: ../manage/roles/permissions.rst:213
 msgid "``admin.ticket_state``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:211
+#: ../manage/roles/permissions.rst:214
 msgid ":ref:`System > Objects >Ticket State <ticket-state-reference>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:213
+#: ../manage/roles/permissions.rst:216
 msgid "``admin.time_accounting``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:214
+#: ../manage/roles/permissions.rst:217
 msgid ":doc:`Manage > Time Accounting </manage/time-accounting>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:215
+#: ../manage/roles/permissions.rst:218
 msgid "Also allows the export of accounted time records."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:216
+#: ../manage/roles/permissions.rst:219
 msgid "``admin.translation``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:217
+#: ../manage/roles/permissions.rst:220
 msgid ":doc:`System > Translations </system/translations>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:218
+#: ../manage/roles/permissions.rst:221
 msgid "Also enables inline translation."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:219
+#: ../manage/roles/permissions.rst:222
 msgid "``admin.trigger``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:220
+#: ../manage/roles/permissions.rst:223
 msgid ":doc:`Manage > Triggers </manage/trigger>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:222
+#: ../manage/roles/permissions.rst:225
 msgid "``admin.user``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:223
+#: ../manage/roles/permissions.rst:226
 msgid ":doc:`Manage > Users </manage/users/index>`"
 msgstr ""
 
@@ -11418,19 +11574,19 @@ msgstr ""
 msgid ":ref:`hijack other user sessions <view-from-users-perspective>`."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:228
+#: ../manage/roles/permissions.rst:231
 msgid "``admin.webhook``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:229
+#: ../manage/roles/permissions.rst:232
 msgid ":doc:`Manage > Webhook </manage/webhook>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:233
+#: ../manage/roles/permissions.rst:236
 msgid "User Preferences"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:242
+#: ../manage/roles/permissions.rst:245
 msgid "``user_preferences.access_token``"
 msgstr ""
 
@@ -11450,11 +11606,11 @@ msgstr ""
 msgid "than the user that generated them."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:247
+#: ../manage/roles/permissions.rst:250
 msgid "``user_preferences.appearance``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:248
+#: ../manage/roles/permissions.rst:251
 msgid "Appearance configuration"
 msgstr ""
 
@@ -11466,31 +11622,31 @@ msgstr ""
 msgid "automatic mode."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:251
+#: ../manage/roles/permissions.rst:254
 msgid "``user_preferences.avatar``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:252
+#: ../manage/roles/permissions.rst:255
 msgid "Avatar settings"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:253
+#: ../manage/roles/permissions.rst:256
 msgid "Allows users to add a custom avatar image."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:254
+#: ../manage/roles/permissions.rst:257
 msgid "``user_preferences.calendar``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:255
+#: ../manage/roles/permissions.rst:258
 msgid "Configure the calendar feed"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:257
+#: ../manage/roles/permissions.rst:260
 msgid "``user_preferences.device``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:258
+#: ../manage/roles/permissions.rst:261
 msgid "Manage device login sessions"
 msgstr ""
 
@@ -11506,23 +11662,23 @@ msgstr ""
 msgid "To learn more, see :doc:`/misc/system-notifications`."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:262
+#: ../manage/roles/permissions.rst:265
 msgid "``user_preferences.language``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:263
+#: ../manage/roles/permissions.rst:266
 msgid "Configure the UI locale/language"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:264
+#: ../manage/roles/permissions.rst:267
 msgid "Allows users to set their preferred language."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:265
+#: ../manage/roles/permissions.rst:268
 msgid "``user_preferences.linked_accounts``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:266
+#: ../manage/roles/permissions.rst:269
 msgid "Account linking"
 msgstr ""
 
@@ -11545,7 +11701,7 @@ msgstr ""
 msgid "is the only way users can utilize third-party logins."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:271
+#: ../manage/roles/permissions.rst:274
 msgid "``user_preferences.notifications``"
 msgstr ""
 
@@ -11570,7 +11726,7 @@ msgstr ""
 msgid "Customers can't receive ticket notifications at all."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:277
+#: ../manage/roles/permissions.rst:280
 msgid "``user_preferences.out_of_office``"
 msgstr ""
 
@@ -11595,7 +11751,7 @@ msgstr ""
 msgid "they're replacing."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:283
+#: ../manage/roles/permissions.rst:286
 msgid "``user_preferences.overview_sorting``"
 msgstr ""
 
@@ -11623,11 +11779,11 @@ msgstr ""
 msgid "overviews has no effect on custom orders."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:290
+#: ../manage/roles/permissions.rst:293
 msgid "``user_preferences.password``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:291
+#: ../manage/roles/permissions.rst:294
 msgid "Change account password"
 msgstr ""
 
@@ -11669,7 +11825,7 @@ msgstr ""
 msgid "that users can setup and configure it."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:312
+#: ../manage/roles/permissions.rst:315
 msgid "``knowledge_base.editor``"
 msgstr ""
 
@@ -11681,11 +11837,11 @@ msgstr ""
 msgid "for knowledge base articles"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:315
+#: ../manage/roles/permissions.rst:318
 msgid "The editor permission always includes the reader permission."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:316
+#: ../manage/roles/permissions.rst:319
 msgid "``knowledge_base.reader``"
 msgstr ""
 
@@ -11715,11 +11871,11 @@ msgstr ""
 msgid "as reader permission provides access to internal answers!"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:324
+#: ../manage/roles/permissions.rst:327
 msgid "``report``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:325
+#: ../manage/roles/permissions.rst:328
 msgid ":user-docs:`Reporting (user docs)</extras/reporting.html>`"
 msgstr ""
 
@@ -11740,11 +11896,11 @@ msgid ""
 "supervisors and limit the access via :doc:`/manage/report-profiles` first."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:330 ../settings/security/base.rst:142
+#: ../manage/roles/permissions.rst:333 ../settings/security/base.rst:142
 msgid "``ticket.customer``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:331
+#: ../manage/roles/permissions.rst:334
 msgid "Allows a user to be set as customer of a ticket"
 msgstr ""
 
@@ -12281,7 +12437,7 @@ msgid "Screenshot showing the calculated escalation stages"
 msgstr ""
 
 #: ../manage/slas.rst:158 ../settings/branding.rst:29
-#: ../settings/branding.rst:40 ../settings/ticket.rst:219
+#: ../settings/branding.rst:40 ../settings/ticket.rst:180
 msgid "Notifications"
 msgstr ""
 
@@ -12868,7 +13024,7 @@ msgid "In this list you'll see the following ticket information:"
 msgstr ""
 
 #: ../manage/time-accounting.rst:148 ../manage/time-accounting.rst:162
-#: ../settings/ticket.rst:103
+#: ../settings/ticket.rst:102
 msgid "Number"
 msgstr ""
 
@@ -15781,114 +15937,6 @@ msgid ""
 "particular service. See :doc:`/manage/webhook/examples` for more information."
 msgstr ""
 
-#: ../misc/composer.rst:2
-msgid "Composer Settings"
-msgstr ""
-
-#: ../misc/composer.rst:4
-msgid ""
-"In the composer settings, you can adjust different settings regarding "
-"handling of text and articles. Open the settings by clicking the cogwheel in "
-"the top right corner of the ticket detail view."
-msgstr ""
-
-#: ../misc/composer.rst:10
-msgid ""
-"These settings **apply to all tickets and all users across the entire "
-"system**."
-msgstr ""
-
-#: ../misc/composer.rst:12
-msgid ""
-"You can only see the icon and adjust the settings if you have admin "
-"permissions."
-msgstr ""
-
-#: ../misc/composer.rst:25
-msgid "Note - default visibility"
-msgstr ""
-
-#: ../misc/composer.rst:19
-msgid ""
-"This setting decides what the default visibility of note articles is. This "
-"affects **only** notes (default article on ticket answering). The visibility "
-"of phone- and email article notes is not affected."
-msgstr ""
-
-#: ../misc/composer.rst:23
-msgid "Default: ``internal``"
-msgstr ""
-
-#: ../misc/composer.rst:37
-msgid "Article - visibility confirmation dialog"
-msgstr ""
-
-#: ../misc/composer.rst:28
-msgid ""
-"This setting allows administrators to enforce a confirmation dialog to "
-"agents when they're trying to change the article visibility from internal to "
-"public."
-msgstr ""
-
-#: ../misc/composer.rst:32
-msgid ""
-"This setting affects all article types within UI, no matter if the article "
-"exists already or it's still a writing draft."
-msgstr ""
-
-#: ../misc/composer.rst:35 ../misc/composer.rst:47 ../misc/composer.rst:57
-#: ../settings/security/base.rst:109 ../settings/security/password.rst:74
-#: ../settings/ticket.rst:138
-msgid "Default: ``no``"
-msgstr ""
-
-#: ../misc/composer.rst:47
-msgid "Email - subject field"
-msgstr ""
-
-#: ../misc/composer.rst:40
-msgid ""
-"When setting this option to ``yes``, Zammad will also display the subject "
-"field when answering via email articles. It doesn't matter if you click on "
-"``reply`` or switch to email article manually. In this case, the subject can "
-"differ between title and email."
-msgstr ""
-
-#: ../misc/composer.rst:45
-msgid ""
-"If set to ``no``, Zammad will automatically use the tickets title as subject."
-msgstr ""
-
-#: ../misc/composer.rst:57
-msgid "Email - full quote"
-msgstr ""
-
-#: ../misc/composer.rst:50
-msgid ""
-"Setting this option to ``yes`` will always add the content of the answered "
-"article as quotation below your signature."
-msgstr ""
-
-#: ../misc/composer.rst:53
-msgid ""
-"This does not affect the \"mark and quote\" functionality, if you mark a "
-"text with this setting enabled, we'll use the marked text as quote instead."
-msgstr ""
-
-#: ../misc/composer.rst:65
-msgid "Email - quote header"
-msgstr ""
-
-#: ../misc/composer.rst:60
-msgid ""
-"If you don't want Zammad to add the date, time and name or the article "
-"you're quoting, set this to ``no``."
-msgstr ""
-
-#: ../misc/composer.rst:63
-msgid "Example: ``On Thursday, June 27, 2019, 3:37:11 PM, Jacob Smith wrote:``"
-msgstr ""
-
 #: ../misc/first-steps.rst:4
 msgid ""
 "After the basic setup of Zammad with the getting started wizard, you will "
@@ -18216,7 +18264,7 @@ msgid ""
 "<https://apidock.com/ruby/DateTime/strftime>`_."
 msgstr ""
 
-#: ../misc/variables/article.rst:2
+#: ../misc/variables/article.rst:2 ../settings/ticket.rst:263
 msgid "Articles"
 msgstr ""
 
@@ -20488,7 +20536,7 @@ msgid ""
 msgstr ""
 
 #: ../settings/security/base.rst:2 ../settings/system/base.rst:2
-#: ../settings/ticket.rst:9
+#: ../settings/ticket.rst:8
 msgid "Base"
 msgstr ""
 
@@ -20592,6 +20640,12 @@ msgid ""
 "next visit of the login page after that redirects again. With the redirect "
 "in place, the administrator fallback under :ref:`Password Login "
 "<security_password_login>` stays available."
+msgstr ""
+
+#: ../settings/security/base.rst:109 ../settings/security/password.rst:74
+#: ../settings/ticket.rst:137 ../settings/ticket.rst:285
+#: ../settings/ticket.rst:320 ../settings/ticket.rst:329
+msgid "Default: ``no``"
 msgstr ""
 
 #: ../settings/security/base.rst:113
@@ -20749,7 +20803,7 @@ msgid ""
 "unlock their account."
 msgstr ""
 
-#: ../settings/security/password.rst:31 ../settings/ticket.rst:154
+#: ../settings/security/password.rst:31 ../settings/ticket.rst:153
 msgid "Default: ``5``"
 msgstr ""
 
@@ -20965,14 +21019,19 @@ msgid ""
 "authentication providers to their account manually, and may see errors that "
 "their email address is already used for another user. If you want your users "
 "to be able to log in with their existing accounts, enable **Automatic "
-"account link on initial logon** by setting it to ``yes``."
+"account link on initial logon** by setting it to ``yes``. Zammad trusts the "
+"email address the provider sends as is, so enable this only if all "
+"configured providers verify email addresses. For OpenID Connect, Zammad "
+"skips this email address match when the provider reports the address as "
+"unverified. If the provider sends no verification claim, Zammad still "
+"matches the account by email address."
 msgstr ""
 
-#: ../settings/security/third-party.rst:36
+#: ../settings/security/third-party.rst:41
 msgid "Automatic Account Linking Notification"
 msgstr ""
 
-#: ../settings/security/third-party.rst:38
+#: ../settings/security/third-party.rst:43
 msgid ""
 "Enable this setting to notify users when a new third-party application has "
 "been linked to their account. The notification is sent once per application "
@@ -20982,21 +21041,21 @@ msgid ""
 "account. It therefore only applies to:"
 msgstr ""
 
-#: ../settings/security/third-party.rst:45
+#: ../settings/security/third-party.rst:50
 msgid "manual account linking in the third-party page of the user's profile"
 msgstr ""
 
-#: ../settings/security/third-party.rst:46
+#: ../settings/security/third-party.rst:51
 msgid ""
 "logging into an existing local account via **automatic account link on "
 "initial logon**"
 msgstr ""
 
-#: ../settings/security/third-party.rst:50
+#: ../settings/security/third-party.rst:55
 msgid "Skip User Creation on Logon"
 msgstr ""
 
-#: ../settings/security/third-party.rst:52
+#: ../settings/security/third-party.rst:57
 msgid ""
 "By default, Zammad creates a new user account when a user logs in via a "
 "third-party application for the first time and no matching account exists. "
@@ -21008,11 +21067,11 @@ msgid ""
 "matches an existing account."
 msgstr ""
 
-#: ../settings/security/third-party.rst:62
+#: ../settings/security/third-party.rst:67
 msgid "Login Providers"
 msgstr ""
 
-#: ../settings/security/third-party.rst:64
+#: ../settings/security/third-party.rst:69
 msgid ""
 "Check your provider's documentation first. The configuration examples we "
 "provide for some providers are partially outdated."
@@ -22058,7 +22117,9 @@ msgstr ""
 #: ../settings/security/third-party/openid-connect.rst:92
 msgid ""
 "See :ref:`automatic account linking <automatic-account-linking>` for details "
-"on how to link existing Zammad accounts to OP accounts."
+"on how to link existing Zammad accounts to OP accounts. Zammad skips the "
+"email address match when your OP reports the address as unverified. If your "
+"OP sends no verification claim, Zammad still matches by email address."
 msgstr ""
 
 #: ../settings/security/third-party/saml.rst:2
@@ -23576,182 +23637,181 @@ msgstr ""
 #: ../settings/ticket.rst:4
 msgid ""
 "To configure general ticket settings under *Settings > Ticket*, the "
-"permission ``admin.ticket`` is required. Additional settings for the ticket "
-"composer interface can be found in the :doc:`/misc/composer`."
-msgstr ""
-
-#: ../settings/ticket.rst:17
-msgid "Ticket Hook"
-msgstr ""
-
-#: ../settings/ticket.rst:12
-msgid "The identifier for a ticket, e.g. Ticket#, Call#, MyTicket#."
-msgstr ""
-
-#: ../settings/ticket.rst:14
-msgid "Default: ``Ticket#``"
+"permission ``admin.ticket`` is required."
 msgstr ""
 
 #: ../settings/ticket.rst:16
+msgid "Ticket Hook"
+msgstr ""
+
+#: ../settings/ticket.rst:11
+msgid "The identifier for a ticket, e.g. Ticket#, Call#, MyTicket#."
+msgstr ""
+
+#: ../settings/ticket.rst:13
+msgid "Default: ``Ticket#``"
+msgstr ""
+
+#: ../settings/ticket.rst:15
 msgid ""
 "If you change the ticket hook on a system with production data, you have "
 "to :docs:`rebuild the Elasticsearch index </install/elasticsearch.html#es-"
 "rebuild-searchindex>`."
 msgstr ""
 
-#: ../settings/ticket.rst:47
+#: ../settings/ticket.rst:46
 msgid "Ticket Hook Position"
 msgstr ""
 
-#: ../settings/ticket.rst:20
+#: ../settings/ticket.rst:19
 msgid ""
 "With this setting, you can decide if the ticket hook/number should be "
 "included in the title and on which side it is inserted."
 msgstr ""
 
-#: ../settings/ticket.rst:27
+#: ../settings/ticket.rst:26
 msgid "Right"
 msgstr ""
 
-#: ../settings/ticket.rst:24
+#: ../settings/ticket.rst:23
 msgid ""
 "This setting will add the ticket reference on the right site of the subject."
 msgstr ""
 
-#: ../settings/ticket.rst:27
+#: ../settings/ticket.rst:26
 msgid "Example: ``Some Subject [Ticket#12345]``"
 msgstr ""
 
-#: ../settings/ticket.rst:33
+#: ../settings/ticket.rst:32
 msgid "Left"
 msgstr ""
 
-#: ../settings/ticket.rst:30
+#: ../settings/ticket.rst:29
 msgid ""
 "This setting will add the ticket reference on the left site of the subject."
 msgstr ""
 
-#: ../settings/ticket.rst:33
+#: ../settings/ticket.rst:32
 msgid "Example: ``[Ticket#12345] Some Subject``"
 msgstr ""
 
-#: ../settings/ticket.rst:36
+#: ../settings/ticket.rst:35
 msgid "None"
 msgstr ""
 
-#: ../settings/ticket.rst:36
+#: ../settings/ticket.rst:35
 msgid "This will completely remove ticket references from the subject."
 msgstr ""
 
-#: ../settings/ticket.rst:40
+#: ../settings/ticket.rst:39
 msgid ""
 "Please ensure to take a look at your channel settings when using email-based "
 "channels to ensure you have at least one reference that helps Zammad to "
 "assign follow-ups correctly."
 msgstr ""
 
-#: ../settings/ticket.rst:44
+#: ../settings/ticket.rst:43
 msgid ""
 "Disabling this and not setting up any further follow up detection will lead "
 "to unexpected results!"
 msgstr ""
 
-#: ../settings/ticket.rst:47
+#: ../settings/ticket.rst:46
 msgid "Default: ``right``"
 msgstr ""
 
-#: ../settings/ticket.rst:76
+#: ../settings/ticket.rst:75
 msgid "Ticket Last Contact Behaviour"
 msgstr ""
 
-#: ../settings/ticket.rst:50
+#: ../settings/ticket.rst:49
 msgid ""
 "This setting changes the way Zammad updates the ``Last Contact`` value of a "
 "ticket. This is fairly important for overviews and what you expect upon "
 "ticket updates of a customer."
 msgstr ""
 
-#: ../settings/ticket.rst:61
+#: ../settings/ticket.rst:60
 msgid ""
 "Use the start time of the last customer thread (which may consist of "
 "multiple articles)."
 msgstr ""
 
-#: ../settings/ticket.rst:55
+#: ../settings/ticket.rst:54
 msgid ""
 "If this option is chosen, Zammad will update the last updated value just "
 "once if a customer replies. After that, Zammad will wait for an agent to "
 "react."
 msgstr ""
 
-#: ../settings/ticket.rst:59
+#: ../settings/ticket.rst:58
 msgid ""
 "This comes in handy if you want to work tickets in the order of their first "
 "update. This will not change ticket orders if customers decide to \"bump\" "
 "the ticket affected."
 msgstr ""
 
-#: ../settings/ticket.rst:66
+#: ../settings/ticket.rst:65
 msgid "Use the time of the very last customer article."
 msgstr ""
 
-#: ../settings/ticket.rst:64
+#: ../settings/ticket.rst:63
 msgid ""
 "When setting this option, Zammad will always update the last updated value. "
 "This means that if ordering by ``Last Update``, ticket orders will change if "
 "customers \"bump\" the ticket."
 msgstr ""
 
-#: ../settings/ticket.rst:73
+#: ../settings/ticket.rst:72
 msgid "Last contact value used on :doc:`/manage/overviews`"
 msgstr ""
 
-#: ../settings/ticket.rst:74
+#: ../settings/ticket.rst:73
 msgid "Last contact value used on :doc:`/manage/trigger`"
 msgstr ""
 
-#: ../settings/ticket.rst:76
+#: ../settings/ticket.rst:75
 msgid ""
 "Default: ``Use the start time of the last customer thread (which may consist "
 "of multiple articles).``"
 msgstr ""
 
-#: ../settings/ticket.rst:100
+#: ../settings/ticket.rst:99
 msgid "Ticket Organization Reassignment"
 msgstr ""
 
-#: ../settings/ticket.rst:79
+#: ../settings/ticket.rst:78
 msgid ""
 "This setting changes the way Zammad updates the organization field of the "
 "tickets whenever the primary organization of a user is changed."
 msgstr ""
 
-#: ../settings/ticket.rst:85
+#: ../settings/ticket.rst:84
 msgid "Update the most recent tickets."
 msgstr ""
 
-#: ../settings/ticket.rst:83
+#: ../settings/ticket.rst:82
 msgid ""
 "If this option is chosen, Zammad will update the 100 most recent tickets "
 "where the user is the ticket customer. The ticket organization field will be "
 "automatically set to the new primary organization of the user."
 msgstr ""
 
-#: ../settings/ticket.rst:98
+#: ../settings/ticket.rst:97
 msgid "Do not update any tickets."
 msgstr ""
 
-#: ../settings/ticket.rst:88
+#: ../settings/ticket.rst:87
 msgid ""
 "When choosing this option, Zammad will not update any tickets when the "
 "user's primary organization is changed."
 msgstr ""
 
-#: ../settings/ticket.rst:91
+#: ../settings/ticket.rst:90
 msgid "**Use with care!**"
 msgstr ""
 
-#: ../settings/ticket.rst:93
+#: ../settings/ticket.rst:92
 msgid ""
 "Using this option may lead to inconsistencies in the system as the ticket "
 "organization may become decoupled from the ticket customer. However, you may "
@@ -23760,40 +23820,40 @@ msgid ""
 "of the original organization of the customer."
 msgstr ""
 
-#: ../settings/ticket.rst:100
+#: ../settings/ticket.rst:99
 msgid "Default: ``Update the most recent tickets.``"
 msgstr ""
 
-#: ../settings/ticket.rst:124
+#: ../settings/ticket.rst:123
 msgid "Ticket Number Format"
 msgstr ""
 
-#: ../settings/ticket.rst:106
+#: ../settings/ticket.rst:105
 msgid ""
 "This setting defines the way Zammad's ticket number will look. Changing this "
 "setting in production will cause follow up detection to fail."
 msgstr ""
 
-#: ../settings/ticket.rst:114
+#: ../settings/ticket.rst:113
 msgid "Increment (SystemID.Counter)"
 msgstr ""
 
-#: ../settings/ticket.rst:110
+#: ../settings/ticket.rst:109
 msgid ""
 "The increment value contains the SystemID (automatically generated during "
 "installation) and a increment which counts up with every new Ticket. The "
 "increment will automatically get another digit if needed."
 msgstr ""
 
-#: ../settings/ticket.rst:114
+#: ../settings/ticket.rst:113
 msgid "Examples: ``1010138``, ``1010139``"
 msgstr ""
 
-#: ../settings/ticket.rst:122
+#: ../settings/ticket.rst:121
 msgid "Date (Year.Month.Day.SystemID.Counter)"
 msgstr ""
 
-#: ../settings/ticket.rst:117
+#: ../settings/ticket.rst:116
 msgid ""
 "This version of the ticket number is fairly long. However, because it "
 "contains the date of ticket creation, it also allows you to see when the "
@@ -23801,52 +23861,52 @@ msgid ""
 "you've worked with OTRS already."
 msgstr ""
 
-#: ../settings/ticket.rst:122
+#: ../settings/ticket.rst:121
 msgid "Examples: ``201206231010138``, ``201206231010139``"
 msgstr ""
 
-#: ../settings/ticket.rst:124
+#: ../settings/ticket.rst:123
 msgid "Default: ``Increment (SystemID.Counter)``"
 msgstr ""
 
-#: ../settings/ticket.rst:154
+#: ../settings/ticket.rst:153
 msgid "OPTIONS"
 msgstr ""
 
-#: ../settings/ticket.rst:127
+#: ../settings/ticket.rst:126
 msgid ""
 "The below options allow you to further customize your ticket number. The "
 "availability of options differ depending of the chosen ticket number format "
 "above."
 msgstr ""
 
-#: ../settings/ticket.rst:138
+#: ../settings/ticket.rst:137
 msgid "Checksum"
 msgstr ""
 
-#: ../settings/ticket.rst:132
+#: ../settings/ticket.rst:131
 msgid ""
 "If set to yes, we'll built a checksum to further \"unique\" the ticket "
 "number of your system. If you're dealing with many other ticket systems this "
 "might help to prevent false positive follow up detection on tickets."
 msgstr ""
 
-#: ../settings/ticket.rst:136
+#: ../settings/ticket.rst:135
 msgid "This will also add another digit to the ticket number."
 msgstr ""
 
-#: ../settings/ticket.rst:154
+#: ../settings/ticket.rst:153
 msgid "Min. size of Number"
 msgstr ""
 
-#: ../settings/ticket.rst:141
+#: ../settings/ticket.rst:140
 msgid ""
 "This setting defines the minimum length of your ticket number. If your "
 "counter is not yet high enough, Zammad will fill the number with zeros to "
 "ensure the wanted length."
 msgstr ""
 
-#: ../settings/ticket.rst:145
+#: ../settings/ticket.rst:144
 msgid ""
 "Please note that the minimum length is ``3`` (SystemID + at least one digit "
 "if below 10). Also, if the length is no longer long enough, the number will "
@@ -23854,17 +23914,17 @@ msgid ""
 "it's save to keep it at 5 or set it lower if wanted."
 msgstr ""
 
-#: ../settings/ticket.rst:151
+#: ../settings/ticket.rst:150
 msgid ""
 "This option is only available if ticket number format is set to "
 "``Increment``!"
 msgstr ""
 
-#: ../settings/ticket.rst:159
+#: ../settings/ticket.rst:158
 msgid "Auto-Assignment"
 msgstr ""
 
-#: ../settings/ticket.rst:161
+#: ../settings/ticket.rst:160
 msgid ""
 "In a larger Zammad environment, it happens that several agents open the same "
 "ticket at the same time. Although collision detection is then effective, the "
@@ -23872,20 +23932,20 @@ msgid ""
 "assignment of tickets when a ticket is opened."
 msgstr ""
 
-#: ../settings/ticket.rst:166
+#: ../settings/ticket.rst:165
 msgid ""
 "The auto assignment only works if the ticket has no owner yet. By default, "
 "the agent can always reset the ticket owner to ``-`` if needed."
 msgstr ""
 
-#: ../settings/ticket.rst:169
+#: ../settings/ticket.rst:168
 msgid ""
 "If you want to use this function for only specific tickets, you can "
 "configure the conditions accordingly to meet your requirement. By default, "
 "the condition affects all tickets with the state ``open``."
 msgstr ""
 
-#: ../settings/ticket.rst:175
+#: ../settings/ticket.rst:174
 msgid ""
 "If you need to exclude users (e.g. a team leader), you can search and select "
 "the desired agents in the **Excepted Users** list. The search function in "
@@ -23893,81 +23953,11 @@ msgid ""
 "to help you with the configuration."
 msgstr ""
 
-#: ../settings/ticket.rst:181
-msgid "Language Detection"
-msgstr ""
-
-#: ../settings/ticket.rst:183
-msgid ""
-"Zammad offers a built in language detection for articles. By default, it is "
-"turned off. Turn it on by selecting a backend service and confirm by "
-"clicking ``Submit``."
-msgstr ""
-
-#: ../settings/ticket.rst:187
-msgid ""
-"After enabling it, Zammad tries to detect the language of each **new** "
-"article. The language is not detected for existing articles."
-msgstr ""
-
-#: ../settings/ticket.rst:191
-msgid ""
-"Currently, there is only one backend service available: `Compact Language "
-"Detection <https://github.com/jtoy/cld>`_."
-msgstr ""
-
-#: ../settings/ticket.rst:193
-msgid ""
-"Be aware that this feature is in its early stages. Enhancements may come in "
-"very soon."
-msgstr ""
-
-#: ../settings/ticket.rst:195
-msgid "While we noticed it works pretty well, it may fail for some edge cases."
-msgstr ""
-
-#: ../settings/ticket.rst:196
-msgid ""
-"The language selection in conditions and the output in the article detail "
-"view is always in English. The language names are not translated into user's "
-"current language."
-msgstr ""
-
-#: ../settings/ticket.rst:200
-msgid ""
-"You can see the name of the detected language in the detail view of an "
-"article. You can display additional information by clicking on an article, "
-"which expands more details:"
-msgstr ""
-
-#: ../settings/ticket.rst:None
-msgid "Screenshot showing detected language in article detail view"
-msgstr ""
-
-#: ../settings/ticket.rst:208
-msgid "If you are wondering what this feature is useful for, some ideas:"
-msgstr ""
-
-#: ../settings/ticket.rst:210
-msgid ""
-"Use the detected language as a condition attribute in triggers and "
-"schedulers. Examples are: to send auto replies in different languages "
-"(see :doc:`trigger examples </manage/trigger>`) and to move tickets in a "
-"specific language into a specific group."
-msgstr ""
-
-#: ../settings/ticket.rst:214
-msgid ""
-"Search by the new article attribute in the advanced search (both via "
-"language code and language name). Examples: "
-"``article.detected_language:en``, ``article.detected_language_name:english``"
-msgstr ""
-
-#: ../settings/ticket.rst:243
+#: ../settings/ticket.rst:204
 msgid "Default Notifications"
 msgstr ""
 
-#: ../settings/ticket.rst:222
+#: ../settings/ticket.rst:183
 msgid ""
 "This setting allows you to configure the default ticket notifications that "
 "will be applied to all new agent users (incl. users who were just assigned "
@@ -23975,21 +23965,21 @@ msgid ""
 "click on ``Save``."
 msgstr ""
 
-#: ../settings/ticket.rst:227
+#: ../settings/ticket.rst:188
 msgid ""
 "In case an agent already exists, their ticket notification preferences will "
 "be preserved. Optionally, you can also ``Apply current defaults to all "
 "agents``."
 msgstr ""
 
-#: ../settings/ticket.rst:233
+#: ../settings/ticket.rst:194
 msgid ""
 "**Potential time-consuming action:** Applying default ticket notifications "
 "to all agent users may take some time to complete, be patient! The exact "
 "time will depend on the size of your system and the number of agents."
 msgstr ""
 
-#: ../settings/ticket.rst:237
+#: ../settings/ticket.rst:198
 msgid ""
 "**Active agents only!** When current default ticket notifications are "
 "applied, only active agent users are considered. In case an agent is re-"
@@ -23997,13 +23987,13 @@ msgid ""
 "configuration."
 msgstr ""
 
-#: ../settings/ticket.rst:242
+#: ../settings/ticket.rst:203
 msgid ""
 "In case you want to go back to the initial state of ticket notifications, "
 "just use the ``Reset to default`` button."
 msgstr ""
 
-#: ../settings/ticket.rst:245
+#: ../settings/ticket.rst:206
 msgid ""
 "Push notifications on the mobile devices of your agents follow the same "
 "notification settings and can't be configured separately. Zammad does not "
@@ -24012,26 +24002,26 @@ msgid ""
 "the :user-docs:`mobile view documentation </extras/mobile-view.html>`."
 msgstr ""
 
-#: ../settings/ticket.rst:254
+#: ../settings/ticket.rst:215
 msgid "Duplicate Detection"
 msgstr ""
 
-#: ../settings/ticket.rst:296
+#: ../settings/ticket.rst:258
 msgid "Detect Duplicate Ticket Creation"
 msgstr ""
 
-#: ../settings/ticket.rst:257
+#: ../settings/ticket.rst:218
 msgid ""
 "This setting turns on the duplicate ticket detection mechanism during ticket "
 "creation. If similar tickets are found in the system, a suitable warning "
 "will be shown to the user trying to create a ticket."
 msgstr ""
 
-#: ../settings/ticket.rst:264
+#: ../settings/ticket.rst:225
 msgid "A Sample Duplicate Ticket Warning"
 msgstr ""
 
-#: ../settings/ticket.rst:266
+#: ../settings/ticket.rst:227
 msgid ""
 "You can choose which ticket attributes will be matched by selecting them in "
 "**Attributes to compare** field. Only if the ticket attribute value provided "
@@ -24039,23 +24029,23 @@ msgid ""
 "existing ticket, the warning will be shown."
 msgstr ""
 
-#: ../settings/ticket.rst:271
+#: ../settings/ticket.rst:232
 msgid "**Warning title** and **Warning message** are configurable as well."
 msgstr ""
 
-#: ../settings/ticket.rst:273
+#: ../settings/ticket.rst:234
 msgid ""
 "You can limit the detection only to certain user roles. By default, only "
 "agents will see the warning."
 msgstr ""
 
-#: ../settings/ticket.rst:276
+#: ../settings/ticket.rst:237
 msgid ""
 "If you don't want to show the matched tickets as part of the warning, you "
 "can set **Show matching ticket(s) in the warning** setting to *no*."
 msgstr ""
 
-#: ../settings/ticket.rst:279
+#: ../settings/ticket.rst:240
 msgid ""
 "By default, **Permission level for looking up ticket** is set to *User*, "
 "which  means user permissions will be honored during search. The user will "
@@ -24065,28 +24055,153 @@ msgid ""
 "permissions."
 msgstr ""
 
-#: ../settings/ticket.rst:285
+#: ../settings/ticket.rst:246
 msgid "**🦺 Safety first!**"
 msgstr ""
 
-#: ../settings/ticket.rst:287
+#: ../settings/ticket.rst:248
 msgid ""
 "Even if the permission level is set to *System*, the user will not be shown "
 "the tickets they don't have access to in the warning, even if they match."
 msgstr ""
 
-#: ../settings/ticket.rst:291
+#: ../settings/ticket.rst:252
 msgid ""
 "However, just the confirmation about the existence of the tickets in the "
 "system may be considered an unwanted information disclosure. Use this option "
 "carefully!"
 msgstr ""
 
-#: ../settings/ticket.rst:295
+#: ../settings/ticket.rst:256
 msgid ""
 "Finally, you can configure between matching within **All tickets** or **Open "
 "tickets** only by setting **Match tickets in following states**. Depending "
 "on the current ticket state, a ticket may or not be matched."
+msgstr ""
+
+#: ../settings/ticket.rst:265
+msgid ""
+"The **Articles** tab, the last one in *Settings > Ticket*, holds the "
+"composer settings and the article language detection. They apply to all "
+"tickets and all users. The cogwheel button in the ticket detail view opens "
+"the same settings and is only shown to users with the ``admin.ticket`` "
+"permission."
+msgstr ""
+
+#: ../settings/ticket.rst:275
+msgid "Note - default visibility"
+msgstr ""
+
+#: ../settings/ticket.rst:271
+msgid ""
+"This setting decides the default visibility of note articles. This affects "
+"only notes, the article type Zammad offers by default for a new article. The "
+"visibility of phone or email articles is not affected."
+msgstr ""
+
+#: ../settings/ticket.rst:275
+msgid "Default: ``internal``"
+msgstr ""
+
+#: ../settings/ticket.rst:285
+msgid "Article - visibility confirmation dialog"
+msgstr ""
+
+#: ../settings/ticket.rst:278
+msgid ""
+"This setting allows administrators to enforce a confirmation dialog for "
+"agents when they try to change the article visibility from internal to "
+"public."
+msgstr ""
+
+#: ../settings/ticket.rst:282
+msgid ""
+"This setting affects all article types in the UI, whether the article "
+"already exists or is still a draft."
+msgstr ""
+
+#: ../settings/ticket.rst:310
+msgid "Article - language detection service"
+msgstr ""
+
+#: ../settings/ticket.rst:288
+msgid ""
+"Zammad offers a built-in language detection for articles. By default, it is "
+"turned off. Turn it on by selecting a backend service and confirm by "
+"clicking ``Submit``. Currently, `Compact Language Detection <https://"
+"github.com/jtoy/cld>`_ is the only available backend service. After enabling "
+"it, Zammad tries to detect the language of each **new** article. The "
+"language is not detected for existing articles. The detail view of an "
+"article shows the detected language. Clicking the article shows additional "
+"details:"
+msgstr ""
+
+#: ../settings/ticket.rst:0
+msgid "Screenshot showing detected language in article detail view"
+msgstr ""
+
+#: ../settings/ticket.rst:301
+msgid ""
+"The detected language is available as a condition attribute in triggers and "
+"schedulers, for example to send auto replies in different languages "
+"(see :doc:`trigger examples </manage/trigger>`) or to move tickets in a "
+"specific language into a specific group. The advanced search also accepts "
+"it, both via language code and language name: "
+"``article.detected_language:en``, ``article.detected_language_name:english``."
+msgstr ""
+
+#: ../settings/ticket.rst:308
+msgid ""
+"The language selection in conditions and the output in the article detail "
+"view are always in English. The language names are not translated into the "
+"user's current language."
+msgstr ""
+
+#: ../settings/ticket.rst:320
+msgid "Email - subject field"
+msgstr ""
+
+#: ../settings/ticket.rst:313
+msgid ""
+"When setting this option to ``yes``, Zammad also displays the subject field "
+"when answering via email articles. This works whether you click ``reply`` or "
+"switch to the email article type manually. The subject can then differ from "
+"the ticket title."
+msgstr ""
+
+#: ../settings/ticket.rst:318
+msgid "If set to ``no``, Zammad uses the ticket's title as subject."
+msgstr ""
+
+#: ../settings/ticket.rst:329
+msgid "Email - full quote"
+msgstr ""
+
+#: ../settings/ticket.rst:323
+msgid ""
+"Setting this option to ``yes`` always adds the content of the answered "
+"article as a quotation below your signature."
+msgstr ""
+
+#: ../settings/ticket.rst:326
+msgid ""
+"This does not affect the \"mark and quote\" functionality. If you mark text "
+"with this setting enabled, Zammad uses the marked text as a quote instead."
+msgstr ""
+
+#: ../settings/ticket.rst:337
+msgid "Email - quote header"
+msgstr ""
+
+#: ../settings/ticket.rst:332
+msgid ""
+"If you don't want Zammad to insert a header with the date, time and name of "
+"the article you're quoting in front of the quoted message, set this to "
+"``no``."
+msgstr ""
+
+#: ../settings/ticket.rst:336
+msgid "Example: ``On Thursday, June 27, 2019, 3:37:11 PM, Jacob Smith wrote:``"
 msgstr ""
 
 #: ../system/api.rst:2
@@ -27629,6 +27744,72 @@ msgstr ""
 msgid "Users with several devices also have several SIP-IDs."
 msgstr ""
 
+#: ../system/integrations/deepl.rst:2
+msgid "DeepL"
+msgstr ""
+
+#: ../system/integrations/deepl.rst:4
+msgid ""
+"DeepL is a machine translation service that Zammad can use to translate the "
+"articles of a ticket. The integration is configured under *System > "
+"Integrations > DeepL* and requires the ``admin.integration`` permission. "
+"Activate it with the switch next to the page title. Only one translation "
+"service is active at a time, and the switch asks for confirmation while "
+"another one is on."
+msgstr ""
+
+#: ../system/integrations/deepl.rst:12
+#: ../system/integrations/libre_translate.rst:13
+msgid "Provider Settings"
+msgstr ""
+
+#: ../system/integrations/deepl.rst:17
+msgid "API plan"
+msgstr ""
+
+#: ../system/integrations/deepl.rst:15
+msgid ""
+"The plan of your DeepL account. **Developer API (api-free.deepl.com)** "
+"belongs to the free plan, **Growth/Enterprise API (api.deepl.com)** to a "
+"paid one. The plan decides which DeepL host Zammad sends your key to."
+msgstr ""
+
+#: ../system/integrations/deepl.rst:20
+#: ../system/integrations/libre_translate.rst:21
+msgid "API key"
+msgstr ""
+
+#: ../system/integrations/deepl.rst:20
+msgid "The authentication key of your DeepL account."
+msgstr ""
+
+#: ../system/integrations/deepl.rst:22
+msgid ""
+"Press ``Save`` to store the configuration. Zammad tests the credentials with "
+"a short translation request right away. A key DeepL refuses or a host it "
+"cannot reach is reported, and the configuration is not stored. Zammad offers "
+"only the target languages DeepL supports, so articles cannot be translated "
+"into every language that is active in your instance. Below the credentials, "
+"the tab holds the article settings that all translation services share, "
+"see :ref:`Article Settings <article-translation-settings>`."
+msgstr ""
+
+#: ../system/integrations/deepl.rst:33
+msgid ""
+"The **Recent Logs** tab lists the latest requests to DeepL. Click a row to "
+"see the URL, the method, the status and the request and response payload. "
+"This helps when a translation fails or DeepL rejects a request."
+msgstr ""
+
+#: ../system/integrations/deepl.rst:40
+#: ../system/integrations/libre_translate.rst:42
+msgid ""
+"Agents can rate translations of this service as well. The **Feedback** tab "
+"downloads the feedback agents left on translations of this service and is "
+"only visible to admins who additionally hold the ``admin.ai_feedback_logs`` "
+"permission."
+msgstr ""
+
 #: ../system/integrations/elasticsearch.rst:2
 msgid "Elasticsearch (SaaS)"
 msgstr ""
@@ -28352,10 +28533,14 @@ msgid "Integrations for Issue Trackers"
 msgstr ""
 
 #: ../system/integrations/index.rst:70
+msgid "Integrations for Translation"
+msgstr ""
+
+#: ../system/integrations/index.rst:80
 msgid "Other Integrations"
 msgstr ""
 
-#: ../system/integrations/index.rst:72
+#: ../system/integrations/index.rst:82
 msgid ""
 "This section will hold any other integration that can't be grouped up (yet)."
 msgstr ""
@@ -28615,6 +28800,53 @@ msgid ""
 "Especially a LDAP synchronization can cause many log entries. The web "
 "interface will always limit the number of shown entries to the last 50 "
 "entries."
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:2
+msgid "LibreTranslate"
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:4
+msgid ""
+"LibreTranslate is a machine translation service that you can run yourself or "
+"use as a hosted service. Zammad uses it to translate the articles of a "
+"ticket. The integration is configured under *System > Integrations > "
+"LibreTranslate* and requires the ``admin.integration`` permission. Activate "
+"it with the switch next to the page title. Only one translation service is "
+"active at a time, and the switch asks for confirmation while another one is "
+"on."
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:16
+msgid ""
+"The address of your LibreTranslate instance, for example ``https://"
+"libretranslate.com``."
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:20
+msgid ""
+"The key your instance asks for. Leave the field empty for an instance that "
+"requires no authentication."
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:23
+msgid ""
+"Press ``Save`` to store the configuration. Zammad fetches the language list "
+"of the instance and translates a short text to test the settings. An "
+"instance that cannot be reached or a key it refuses is reported, and the "
+"configuration is not stored. Zammad offers only the target languages the "
+"instance serves, so articles cannot be translated into every language that "
+"is active in your instance. Below the credentials, the tab holds the article "
+"settings that all translation services share, see :ref:`Article Settings "
+"<article-translation-settings>`."
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:35
+msgid ""
+"The **Recent Logs** tab lists the latest requests to LibreTranslate. Click a "
+"row to see the URL, the method, the status and the request and response "
+"payload. This helps when a translation fails or the instance rejects a "
+"request."
 msgstr ""
 
 #: ../system/integrations/pgp.rst:2
