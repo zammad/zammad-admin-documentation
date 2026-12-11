@@ -85,6 +85,9 @@ Configure API Permissions
 
 Save it by clicking the ``Add permissions`` button.
 
+An app that is only used for notification delivery needs fewer permissions,
+see :ref:`microsoft365-graph-system-notifications`.
+
 Additional Steps for Shared Mailboxes
 -------------------------------------
 
@@ -163,21 +166,6 @@ Now your channel is ready and can be used! If something doesn't work, have
 a look at the :doc:`common errors section <common-errors>`, where you can
 find common errors related to the M365 configuration.
 
-.. note:: 🤔 **How do I use my Microsoft 365 account for outgoing system notifications?**
-
-   On **subscription/cloud-hosted instances**, you can't.
-   Notifications will always come from
-   “Notification Master <noreply\@your.zammad.domain>”.
-
-   On **self-hosted instances**, we still don't recommend it.
-   Using a Microsoft account for automated, outgoing messages is risky:
-   users who exceed Microsoft's
-   `email sending limits <https://docs.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#receiving-and-sending-limits>`_
-   can have their accounts suspended.
-
-   Set up a generic :doc:`email channel </channels/email/index>` instead,
-   then use the :ref:`Email Notification <email-notification>` setting.
-
 Using Aliases
 ^^^^^^^^^^^^^
 
@@ -212,3 +200,75 @@ It is possible to request the permissions via admin consent. In this case
 Zammad will request necessary permissions for you from your admin, and then your
 admin (if it's not the same user as you) can accept them on Microsoft side.
 Trigger this process via the ``Request Admin Consent`` button in Zammad.
+
+.. _microsoft365-graph-system-notifications:
+
+System Notifications
+--------------------
+
+On self-hosted installations, a Microsoft 365 mailbox can also deliver
+Zammad's system notifications, such as ticket assignments, password resets and
+invitations. The sign-in uses the app that is configured for the Microsoft 365
+Graph channel, creates a delivery method of its own and sends over Microsoft
+Graph instead of SMTP. Zammad neither reads nor changes the mailboxes of the
+channel with it.
+
+- Go to *Channels > Microsoft 365 Graph Email* and find the
+  **Email Notification** panel below the account list.
+- Click ``Add Graph notifications``.
+- Choose **User mailbox** or **Shared mailbox**. For a shared mailbox, enter
+  its address.
+- Confirm with ``Sign in with Microsoft``. Microsoft asks for the account and
+  the permissions. Your current delivery method stays in place until the
+  sign-in has succeeded.
+- After the sign-in, Zammad asks for the sender address, see below.
+
+A mailbox has sending limits, and Microsoft can delay or reject notifications
+once a busy system reaches them. Use a different mailbox than the one that
+sends ticket emails to your customers. Notifications sent from a mailbox may
+also be filtered more often. For application mail, Microsoft offers High
+Volume Email and Azure Communication Services Email. High Volume Email
+delivers to recipients inside your tenant only.
+
+High Volume Email is available on the Microsoft 365 IMAP channel only, see
+the :doc:`HVE page </channels/microsoft365/hve>`.
+
+Notification-Only Permissions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+An app that is only used for notification delivery needs these delegated
+permissions of Microsoft Graph:
+
+- ``Mail.Send``
+- ``Mail.Send.Shared``
+- ``offline_access``
+- ``openid``
+- ``profile``
+
+An app that also serves an email account channel keeps its full set. A tenant
+that already consented to the full set sees no additional consent request.
+
+Notification Sender
+^^^^^^^^^^^^^^^^^^^
+
+After the sign-in, Zammad suggests the address of the connected mailbox, with
+the product name as the display name. Zammad keeps the current sender as long
+as the mailbox may send from it. If the mailbox refuses that sender, Zammad
+switches to the mailbox address right away; the dialog still lets you change
+the sender. To send from another address, configure it as an alias of the
+mailbox on the Microsoft 365 side first.
+
+Reauthenticating
+^^^^^^^^^^^^^^^^
+
+The panel shows the delivery method with its protocol, the user and the shared
+mailbox, if one is set, and the sender address. If the connection fails, for
+example because the consent expired, the mailbox was deleted or Microsoft
+throttled the notifications, the panel shows the error in a red box below the
+delivery method. ``Reauthenticate Graph notifications`` repeats the sign-in.
+
+To switch back to SMTP or the local MTA, open the **Email Notification** panel
+on the Email page and click ``Edit``. Select the protocol and confirm. Zammad
+fills in the settings that are saved for it and keeps them while the Microsoft
+365 mailbox delivers the notifications. To return to the Graph delivery, sign
+in again with ``Add Graph notifications`` on this page.

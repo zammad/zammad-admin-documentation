@@ -11,7 +11,8 @@ sent by Zammad for critical system events,
 such as account changes or SLA violations.
 
 Use the **Email Notification** panel to configure
-how Zammad dispatches these notifications.
+how Zammad dispatches these notifications. Exactly one delivery method is
+active at a time.
 
 .. figure:: /images/channels/email/accounts-email-notification.png
    :alt: Screenshots shows email notification channel editing
@@ -20,6 +21,9 @@ how Zammad dispatches these notifications.
 
 Send mails via
    Choose from **SMTP** and **local MTA** (e.g. Sendmail).
+
+   A delivery through a Google or Microsoft 365 account is added on the page
+   of the matching channel, see :ref:`email-notification-provider` below.
 
 Host
    Your email server's hostname or IP address (e.g. ``smtp.gmail.com``).
@@ -38,6 +42,37 @@ Port
 
    Zammad will detect and enable SSL/STARTTLS support automatically.
 
+.. _email-notification-provider:
+
+Mail Provider Sign-In
+---------------------
+
+Besides SMTP and the local MTA, Zammad can deliver its system notifications
+through a Google Workspace or Microsoft 365 mailbox. Such a delivery method
+signs in at the provider with OAuth and is set up on the page of the matching
+channel:
+
+- :ref:`Google <google-system-notifications>`
+- :ref:`Microsoft 365 IMAP <microsoft365-system-notifications>`
+- :ref:`Microsoft 365 Graph <microsoft365-graph-system-notifications>`
+- :doc:`High Volume Email (HVE) </channels/microsoft365/hve>`
+
+The panel shows the delivery method that is currently active, on the Email
+page as well as on the three provider pages. Only the active method is listed,
+so the Email page is the way back to SMTP and the local MTA: click ``Edit``,
+select the protocol and confirm. Zammad fills in the settings that are saved
+for it and keeps them while a provider delivers the notifications. To use a
+provider again, sign in again on the page of its channel.
+
+Each page asks for the permission of its channel. The Email page needs
+``admin.channel_email``, the three provider pages need
+``admin.channel_google``, ``admin.channel_microsoft365`` or
+``admin.channel_microsoft_graph``. The panel needs no further permission, so
+an admin who may open a provider page also sees a delivery method that
+another channel set up.
+
+On SaaS instances, notifications always come from the system address.
+
 Verification
 ------------
 
@@ -55,7 +90,10 @@ Internal-Only Email Servers
 Some email servers only deliver to recipients inside your organization, for
 example Microsoft 365 High Volume Email (HVE) accounts or a relay which is
 restricted to your own domains. Such a server refuses the test email to the
-external address, although host, port and login are correct.
+external address, although host, port and login are correct. High Volume
+Email accounts can also be connected with OAuth, see
+:doc:`Notification Delivery via High Volume Email
+</channels/microsoft365/hve>`.
 
 If your server was reached and the login worked, but the test email was
 refused, Zammad shows the reply of your server and asks:

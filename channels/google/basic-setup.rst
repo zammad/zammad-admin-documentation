@@ -169,6 +169,60 @@ the account details. For this time period, Zammad will remember your original
 credentials and restore it if needed. These information will be removed
 entirely after 7 days.
 
+.. _google-system-notifications:
+
+System Notifications
+--------------------
+
+On self-hosted installations, a Google Workspace mailbox can also deliver
+Zammad's system notifications, such as ticket assignments, password resets and
+invitations. The sign-in uses the OAuth app of the Google channel and creates
+a delivery method of its own. Zammad neither reads nor changes the mailboxes
+of the Google channel with it.
+
+The consent screen asks for the same permissions as the account sign-in,
+because Google accepts the SMTP sign-in only with the full mail scope
+``https://mail.google.com/``.
+
+- Go to *Channels > Google Email* and find the **Email Notification** panel
+  below the account list.
+- Click ``Add Google notifications``.
+- Confirm with ``Sign in with Google``. Google asks for the account and the
+  permissions. Your current delivery method stays in place until the sign-in
+  has succeeded.
+- After the sign-in, Zammad asks for the sender address, see below.
+
+A mailbox has sending limits, and Google can delay or reject notifications
+once a busy system reaches them. Use a different mailbox than the one that
+sends ticket emails to your customers. For application mail, Google offers
+its Workspace SMTP relay service instead. Notifications sent from a mailbox
+may also be filtered more often.
+
+Notification Sender
+^^^^^^^^^^^^^^^^^^^
+
+After the sign-in, Zammad suggests the address of the connected mailbox, with
+the product name as the display name. Zammad keeps the current sender as long
+as the mailbox may send from it. If the mailbox refuses that sender, Zammad
+switches to the mailbox address right away; the dialog still lets you change
+the sender. To send from another address, add it as a send-as alias in Google
+first. Otherwise Google sends the notifications from the mailbox address.
+
+Reauthenticating
+^^^^^^^^^^^^^^^^
+
+The panel shows the delivery method with its protocol, the mailbox and the
+sender address. If the connection fails, for example because the consent was
+revoked, the mailbox was deleted or Google throttled the notifications, the
+panel shows the error in a red box below the delivery method.
+``Reauthenticate Google notifications`` repeats the sign-in.
+
+To switch back to SMTP or the local MTA, open the **Email Notification** panel
+on the Email page and click ``Edit``. Select the protocol and confirm. Zammad
+fills in the settings that are saved for it and keeps them while the Google
+mailbox delivers the notifications. To return to the Google delivery, sign in
+again with ``Add Google notifications`` on this page.
+
 Troubleshooting
 ---------------
 
@@ -181,14 +235,9 @@ How to use the Gmail account for outgoing system notifications?
    Notifications will always come from
    “Notification Master <noreply\@your.zammad.domain>”.
 
-   On **self-hosted instances**, we still don't recommend it.
-   Using a Gmail account for automated, outgoing messages is risky:
-   users who exceed Google's `email sending limits
-   <https://support.google.com/a/answer/166852>`_
-   can have their accounts suspended.
-
-   Set up a generic :doc:`email channel </channels/email/index>` instead and
-   use the :ref:`Email Notification <email-notification>` setting.
+   On **self-hosted instances**, connect the mailbox in the **Email
+   Notification** panel of the Google channel, see
+   :ref:`google-system-notifications`.
 
 I successfully added my account, but Zammad isn't fetching new emails
    If you specified a :ref:`custom folder/label to fetch from <google-folder>`,
