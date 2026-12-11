@@ -58,10 +58,11 @@ channel:
 - :doc:`High Volume Email (HVE) </channels/microsoft365/hve>`
 
 The panel shows the delivery method that is currently active, on the Email
-page as well as on the three provider pages. The Email page lists all
-configured methods, so that is where you switch: open it, click ``Edit`` on
-the entry of the method and confirm its setup. The entry keeps its
-configuration while a provider delivers the notifications.
+page as well as on the three provider pages. Only the active method is listed,
+so the Email page is the way back to SMTP and the local MTA: click ``Edit``,
+select the protocol and confirm. Zammad fills in the settings that are saved
+for it and keeps them while a provider delivers the notifications. To use a
+provider again, sign in again on the page of its channel.
 
 Each page asks for the permission of its channel. The Email page needs
 ``admin.channel_email``, the three provider pages need

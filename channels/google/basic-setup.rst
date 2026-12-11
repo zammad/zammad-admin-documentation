@@ -201,11 +201,12 @@ may also be filtered more often.
 Notification Sender
 ^^^^^^^^^^^^^^^^^^^
 
-After the sign-in, Zammad suggests the address of the connected mailbox and
-keeps the display name of the current sender. The address is saved only when
-you confirm the dialog. To send from another address, add it as a send-as
-alias in Google first. Otherwise Google sends the notifications from the
-mailbox address.
+After the sign-in, Zammad suggests the address of the connected mailbox, with
+the product name as the display name. Zammad keeps the current sender as long
+as the mailbox may send from it. If the mailbox refuses that sender, Zammad
+switches to the mailbox address right away; the dialog still lets you change
+the sender. To send from another address, add it as a send-as alias in Google
+first. Otherwise Google sends the notifications from the mailbox address.
 
 Reauthenticating
 ^^^^^^^^^^^^^^^^
@@ -217,8 +218,10 @@ panel shows the error in a red box below the delivery method.
 ``Reauthenticate Google notifications`` repeats the sign-in.
 
 To switch back to SMTP or the local MTA, open the **Email Notification** panel
-on the Email page and click ``Edit`` on the entry of that method. The entry
-keeps its configuration while the Google mailbox delivers the notifications.
+on the Email page and click ``Edit``. Select the protocol and confirm. Zammad
+fills in the settings that are saved for it and keeps them while the Google
+mailbox delivers the notifications. To return to the Google delivery, sign in
+again with ``Add Google notifications`` on this page.
 
 Troubleshooting
 ---------------

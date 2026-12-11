@@ -5,18 +5,19 @@ Zammad can send its system notifications, such as ticket assignments,
 password resets and invitations, through a High Volume Email (HVE) account
 of your Microsoft 365 tenant. HVE is the Microsoft 365 service for automated
 email to recipients inside the tenant. An HVE account is a mail user without
-a mailbox and without a licence. Zammad delivers to it over SMTP with OAuth.
+a mailbox and without a license. Zammad delivers to it over SMTP with OAuth.
 
 Unlike the IMAP and Graph accounts, nobody signs in. The Microsoft 365 app
 that is configured for the channel requests the access token with its
 client secret. Zammad renews the token on its own. No browser window
 opens and no password is needed.
 
-HVE delivers to recipients inside your tenant only. Password reset, new
-device and similar system emails to recipients outside your organization
-are therefore not delivered. Read the warning under
-:ref:`internal-only email servers <email-notification-internal-only>`
-before you switch.
+.. warning:: **HVE reaches recipients inside your tenant only.**
+
+   System notifications to customers outside your organization are not
+   delivered, for example their password reset and new device emails. Agents
+   and other users of your tenant still receive their notifications. If your
+   notifications have to reach customers, use another delivery method.
 
 Prerequisites in Microsoft 365
 ------------------------------
@@ -95,32 +96,19 @@ Troubleshooting
 
 If the channel has no Microsoft 365 app yet, the dialog reports
 **No Microsoft 365 app configured!** Connect the app first, see
-:doc:`/channels/microsoft365/accounts/register-app`.
+:doc:`/channels/microsoft365/accounts/register-app`. The same message appears
+when the app of the channel has no client secret, because HVE cannot request
+a token without it.
 
-Otherwise the dialog only reports ``Authentication failed.`` without a
-reason. The reply of the HVE server is in the log file of Zammad when the
-log level is set to debug. Microsoft documents these replies:
+A refused connection is reported in a red box below the delivery method, with
+the reply of the HVE server, for example
+``535 5.7.3 Authentication unsuccessful``. A token request that Microsoft
+refuses shows the error of the sign-in with its ``AADSTS`` code.
 
-.. list-table::
-   :widths: 20 35 45
-   :header-rows: 1
-
-   - - Reply
-     - Meaning
-     - Resolution
-   - - ``535 5.7.127``
-     - Authentication unsuccessful.
-     - Check the prerequisites above.
-   - - ``535 5.7.144``
-     - Invalid API permissions.
-     - Add the application permission ``Mail.Send``.
-   - - ``550 5.7.240``
-     - App not allowed for this HVE account.
-     - Add the app with ``Add-HVEAppAccess``.
-
-If the permissions are correct and ``535 5.7.127`` stays, check that
-the app has ``Mail.Send`` as an application permission, not as a
-delegated one.
+If the token request succeeds and the SMTP sign-in is still refused, check the
+prerequisites above, especially that the app has ``Mail.Send`` as an
+application permission of **Office 365 Exchange Online**, not as a delegated
+one.
 
 Alternative: HVE with a Password
 --------------------------------
@@ -129,7 +117,7 @@ Zammad can also use the HVE account with its password as a regular SMTP
 notification server, as described under
 :ref:`internal-only email servers <email-notification-internal-only>`. This
 does not work in tenants with security defaults enabled, because they block
-the password sign-in. Microsoft supports basic authentication for HVE only
-until September 2028, see
+the password sign-in. Microsoft announced continued support for basic
+authentication with HVE until September 2028, see
 `High Volume Email: Continued support for Basic Authentication
 <https://techcommunity.microsoft.com/blog/exchange/high-volume-email-continued-support-for-basic-authentication--other-important-up/4411197>`_.

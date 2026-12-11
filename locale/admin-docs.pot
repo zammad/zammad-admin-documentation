@@ -1877,7 +1877,7 @@ msgid "Zammad will detect and enable SSL/STARTTLS support automatically."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:251
-#: ../channels/email/accounts/email-notification.rst:76
+#: ../channels/email/accounts/email-notification.rst:77
 msgid "Verification"
 msgstr ""
 
@@ -1918,9 +1918,9 @@ msgid "Otherwise, the agents in this group will not be able to send e-mails."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:282
-#: ../channels/google/basic-setup.rst:224
+#: ../channels/google/basic-setup.rst:227
 #: ../channels/microsoft365/accounts/account-setup.rst:161
-#: ../channels/microsoft365/hve.rst:94
+#: ../channels/microsoft365/hve.rst:95
 #: ../channels/whatsapp/setup.rst:131
 #: ../settings/security/third-party/saml.rst:175
 #: ../system/integrations/cti/includes/troubleshooting.include.rst:2
@@ -1996,58 +1996,58 @@ msgid ":doc:`High Volume Email (HVE) </channels/microsoft365/hve>`"
 msgstr ""
 
 #: ../channels/email/accounts/email-notification.rst:60
-msgid "The panel shows the delivery method that is currently active, on the Email page as well as on the three provider pages. The Email page lists all configured methods, so that is where you switch: open it, click ``Edit`` on the entry of the method and confirm its setup. The entry keeps its configuration while a provider delivers the notifications."
+msgid "The panel shows the delivery method that is currently active, on the Email page as well as on the three provider pages. Only the active method is listed, so the Email page is the way back to SMTP and the local MTA: click ``Edit``, select the protocol and confirm. Zammad fills in the settings that are saved for it and keeps them while a provider delivers the notifications. To use a provider again, sign in again on the page of its channel."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:66
+#: ../channels/email/accounts/email-notification.rst:67
 msgid "Each page asks for the permission of its channel. The Email page needs ``admin.channel_email``, the three provider pages need ``admin.channel_google``, ``admin.channel_microsoft365`` or ``admin.channel_microsoft_graph``. The panel needs no further permission, so an admin who may open a provider page also sees a delivery method that another channel set up."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:73
+#: ../channels/email/accounts/email-notification.rst:74
 msgid "On SaaS instances, notifications always come from the system address."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:78
+#: ../channels/email/accounts/email-notification.rst:79
 msgid "Before the configuration is saved, Zammad sends a test email through your server to ``verify-external-smtp-sending@discard.zammad.org``, which discards the test email right away. The configuration is saved only if your server accepts this email. If the server can't be reached, the login fails or the email is refused, you see the reply of your server and nothing is saved."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:87
+#: ../channels/email/accounts/email-notification.rst:88
 msgid "Internal-Only Email Servers"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:89
+#: ../channels/email/accounts/email-notification.rst:90
 msgid "Some email servers only deliver to recipients inside your organization, for example Microsoft 365 High Volume Email (HVE) accounts or a relay which is restricted to your own domains. Such a server refuses the test email to the external address, although host, port and login are correct. High Volume Email accounts can also be connected with OAuth, see :doc:`Notification Delivery via High Volume Email </channels/microsoft365/hve>`."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:97
+#: ../channels/email/accounts/email-notification.rst:98
 msgid "If your server was reached and the login worked, but the test email was refused, Zammad shows the reply of your server and asks: **Does this email server only deliver to internal recipients?**"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:101
+#: ../channels/email/accounts/email-notification.rst:102
 msgid "Answer with **Yes** to verify the server with a recipient of your choice. The field **Custom verification email** appears, pre-filled with your own email address. You can change it to any address your server delivers to. The test email is sent to this address instead. The address is used for this check only and is not stored."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:107
+#: ../channels/email/accounts/email-notification.rst:108
 msgid "The configuration is saved only if your server accepts the email to this address. If it is refused as well, you see the reply of your server again and nothing is saved. There is no way to save a notification channel without an accepted test email."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:112
+#: ../channels/email/accounts/email-notification.rst:113
 msgid "A notification channel verified this way is saved as internal-only. The **Email Notification** panel shows this as **Internal email server: yes**. A server which passed the usual check has no such line."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:116
+#: ../channels/email/accounts/email-notification.rst:117
 msgid "An internal-only email server may fail to deliver password reset, new device and similar system emails to recipients outside your organization, for example to customers who log in to Zammad. Zammad neither sends these emails through another server nor holds them back: if your server refuses a recipient, the email is not delivered."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:122
+#: ../channels/email/accounts/email-notification.rst:123
 msgid "Only use an internal-only email server if everybody who needs these emails has an address your server delivers to."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:125
+#: ../channels/email/accounts/email-notification.rst:126
 msgid "🤔 **This looks familiar... Where have I seen it before?**"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:127
+#: ../channels/email/accounts/email-notification.rst:128
 msgid "This configuration step was part of the Getting Started wizard:"
 msgstr ""
 
@@ -2056,7 +2056,7 @@ msgid "The getting started wizard asking how one wants to send out\n"
 "notifications"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:134
+#: ../channels/email/accounts/email-notification.rst:135
 msgid "The wizard verifies your server in the same way and asks the same question for an internal-only email server."
 msgstr ""
 
@@ -5439,48 +5439,48 @@ msgid "Notification Sender"
 msgstr ""
 
 #: ../channels/google/basic-setup.rst:204
-msgid "After the sign-in, Zammad suggests the address of the connected mailbox and keeps the display name of the current sender. The address is saved only when you confirm the dialog. To send from another address, add it as a send-as alias in Google first. Otherwise Google sends the notifications from the mailbox address."
+msgid "After the sign-in, Zammad suggests the address of the connected mailbox, with the product name as the display name. Zammad keeps the current sender as long as the mailbox may send from it. If the mailbox refuses that sender, Zammad switches to the mailbox address right away; the dialog still lets you change the sender. To send from another address, add it as a send-as alias in Google first. Otherwise Google sends the notifications from the mailbox address."
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:211
-#: ../channels/microsoft365-graph/accounts.rst:260
-#: ../channels/microsoft365/accounts.rst:96
+#: ../channels/google/basic-setup.rst:212
+#: ../channels/microsoft365-graph/accounts.rst:262
+#: ../channels/microsoft365/accounts.rst:98
 msgid "Reauthenticating"
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:213
+#: ../channels/google/basic-setup.rst:214
 msgid "The panel shows the delivery method with its protocol, the mailbox and the sender address. If the connection fails, for example because the consent was revoked, the mailbox was deleted or Google throttled the notifications, the panel shows the error in a red box below the delivery method. ``Reauthenticate Google notifications`` repeats the sign-in."
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:219
-msgid "To switch back to SMTP or the local MTA, open the **Email Notification** panel on the Email page and click ``Edit`` on the entry of that method. The entry keeps its configuration while the Google mailbox delivers the notifications."
-msgstr ""
-
-#: ../channels/google/basic-setup.rst:228
-msgid "My OAuth credentials stopped working"
-msgstr ""
-
-#: ../channels/google/basic-setup.rst:227
-msgid "Did you recently change your Google password? Google invalidates all your OAuth tokens whenever you change it."
-msgstr ""
-
-#: ../channels/google/basic-setup.rst:237
-msgid "How to use the Gmail account for outgoing system notifications?"
+#: ../channels/google/basic-setup.rst:220
+msgid "To switch back to SMTP or the local MTA, open the **Email Notification** panel on the Email page and click ``Edit``. Select the protocol and confirm. Zammad fills in the settings that are saved for it and keeps them while the Google mailbox delivers the notifications. To return to the Google delivery, sign in again with ``Add Google notifications`` on this page."
 msgstr ""
 
 #: ../channels/google/basic-setup.rst:231
+msgid "My OAuth credentials stopped working"
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:230
+msgid "Did you recently change your Google password? Google invalidates all your OAuth tokens whenever you change it."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:240
+msgid "How to use the Gmail account for outgoing system notifications?"
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:234
 msgid "On **subscription/cloud-hosted instances**, you can't do that. Notifications will always come from “Notification Master <noreply\\@your.zammad.domain>”."
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:235
+#: ../channels/google/basic-setup.rst:238
 msgid "On **self-hosted instances**, connect the mailbox in the **Email Notification** panel of the Google channel, see :ref:`google-system-notifications`."
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:240
+#: ../channels/google/basic-setup.rst:243
 msgid "I successfully added my account, but Zammad isn't fetching new emails"
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:240
+#: ../channels/google/basic-setup.rst:243
 msgid "If you specified a :ref:`custom folder/label to fetch from <google-folder>`, are you sure incoming mail is arriving in that folder?"
 msgstr ""
 
@@ -5934,16 +5934,15 @@ msgid "An app that also serves an email account channel keeps its full set. A te
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:254
-msgid "After the sign-in, Zammad suggests the address of the connected mailbox and keeps the display name of the current sender. The address is saved only when you confirm the dialog. To send from another address, configure it as an alias of the mailbox on the Microsoft 365 side first."
+msgid "After the sign-in, Zammad suggests the address of the connected mailbox, with the product name as the display name. Zammad keeps the current sender as long as the mailbox may send from it. If the mailbox refuses that sender, Zammad switches to the mailbox address right away; the dialog still lets you change the sender. To send from another address, configure it as an alias of the mailbox on the Microsoft 365 side first."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:262
+#: ../channels/microsoft365-graph/accounts.rst:264
 msgid "The panel shows the delivery method with its protocol, the user and the shared mailbox, if one is set, and the sender address. If the connection fails, for example because the consent expired, the mailbox was deleted or Microsoft throttled the notifications, the panel shows the error in a red box below the delivery method. ``Reauthenticate Graph notifications`` repeats the sign-in."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:268
-#: ../channels/microsoft365/accounts.rst:104
-msgid "To switch back to SMTP or the local MTA, open the **Email Notification** panel on the Email page and click ``Edit`` on the entry of that method. The entry keeps its configuration while the Microsoft 365 mailbox delivers the notifications."
+#: ../channels/microsoft365-graph/accounts.rst:270
+msgid "To switch back to SMTP or the local MTA, open the **Email Notification** panel on the Email page and click ``Edit``. Select the protocol and confirm. Zammad fills in the settings that are saved for it and keeps them while the Microsoft 365 mailbox delivers the notifications. To return to the Graph delivery, sign in again with ``Add Graph notifications`` on this page."
 msgstr ""
 
 #: ../channels/microsoft365-graph/common-errors.rst:2
@@ -6164,14 +6163,18 @@ msgid "An app that also serves an email account channel keeps its full set, see 
 msgstr ""
 
 #: ../channels/microsoft365/accounts.rst:89
-msgid "After the sign-in, Zammad suggests the address of the connected mailbox and keeps the display name of the current sender. The address is saved only when you confirm the dialog. To send from another address, give the mailbox the Send As permission for it in Microsoft 365 first. Otherwise Microsoft rejects the notifications."
+msgid "After the sign-in, Zammad suggests the address of the connected mailbox, with the product name as the display name. Zammad keeps the current sender as long as the mailbox may send from it. If the mailbox refuses that sender, Zammad switches to the mailbox address right away; the dialog still lets you change the sender. To send from another address, give the mailbox the Send As permission for it in Microsoft 365 first. Otherwise Microsoft rejects the notifications."
 msgstr ""
 
-#: ../channels/microsoft365/accounts.rst:98
+#: ../channels/microsoft365/accounts.rst:100
 msgid "The panel shows the delivery method with its protocol, the user and the shared mailbox, if one is set, and the sender address. If the connection fails, for example because the consent expired, the mailbox was deleted or Microsoft throttled the notifications, the panel shows the error in a red box below the delivery method. ``Reauthenticate IMAP notifications`` repeats the sign-in."
 msgstr ""
 
-#: ../channels/microsoft365/accounts.rst:109
+#: ../channels/microsoft365/accounts.rst:106
+msgid "To switch back to SMTP or the local MTA, open the **Email Notification** panel on the Email page and click ``Edit``. Select the protocol and confirm. Zammad fills in the settings that are saved for it and keeps them while the Microsoft 365 mailbox delivers the notifications. To return to the IMAP delivery, sign in again with ``Add IMAP notifications`` on this page."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:112
 msgid "The panel also offers ``Add HVE notifications`` for a High Volume Email account of your tenant, which delivers to recipients inside your organization only. It uses the app that is registered for this channel, see the :doc:`HVE page <hve>`."
 msgstr ""
 
@@ -6715,7 +6718,7 @@ msgid "Notification Delivery via High Volume Email"
 msgstr ""
 
 #: ../channels/microsoft365/hve.rst:4
-msgid "Zammad can send its system notifications, such as ticket assignments, password resets and invitations, through a High Volume Email (HVE) account of your Microsoft 365 tenant. HVE is the Microsoft 365 service for automated email to recipients inside the tenant. An HVE account is a mail user without a mailbox and without a licence. Zammad delivers to it over SMTP with OAuth."
+msgid "Zammad can send its system notifications, such as ticket assignments, password resets and invitations, through a High Volume Email (HVE) account of your Microsoft 365 tenant. HVE is the Microsoft 365 service for automated email to recipients inside the tenant. An HVE account is a mail user without a mailbox and without a license. Zammad delivers to it over SMTP with OAuth."
 msgstr ""
 
 #: ../channels/microsoft365/hve.rst:10
@@ -6723,135 +6726,91 @@ msgid "Unlike the IMAP and Graph accounts, nobody signs in. The Microsoft 365 ap
 msgstr ""
 
 #: ../channels/microsoft365/hve.rst:15
-msgid "HVE delivers to recipients inside your tenant only. Password reset, new device and similar system emails to recipients outside your organization are therefore not delivered. Read the warning under :ref:`internal-only email servers <email-notification-internal-only>` before you switch."
+msgid "**HVE reaches recipients inside your tenant only.**"
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:22
+#: ../channels/microsoft365/hve.rst:17
+msgid "System notifications to customers outside your organization are not delivered, for example their password reset and new device emails. Agents and other users of your tenant still receive their notifications. If your notifications have to reach customers, use another delivery method."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:23
 msgid "Prerequisites in Microsoft 365"
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:24
+#: ../channels/microsoft365/hve.rst:25
 msgid "The Microsoft 365 app of the channel needs the application permission ``Mail.Send`` of the API **Office 365 Exchange Online**, with admin consent. Only an application permission works, because Zammad requests the token with the client secret of the app. The delegated permission of the same name and the ``Mail.Send`` permission of Microsoft Graph do not grant access to the HVE account. The app is registered in Zammad with the **Connect Microsoft 365 App** dialog, see :doc:`/channels/microsoft365/accounts/register-app`. Microsoft describes the permission under `Use OAuth authentication for high volume emails for Microsoft 365 <https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/oauth-high-volume-mails-m365>`_."
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:36
+#: ../channels/microsoft365/hve.rst:37
 msgid "The HVE account needs a billing policy. High Volume Email is billed per delivered recipient. An HVE account without a billing policy cannot send email. The policy is assigned in the Exchange admin center or with Exchange Online PowerShell, see `Manage High Volume Email for Microsoft 365 <https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/high-volume-mails-m365>`_."
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:43
+#: ../channels/microsoft365/hve.rst:44
 msgid "If the HVE account allows only certain applications, add the app of Zammad in Exchange Online PowerShell with ``Add-HVEAppAccess -Identity <HVE account> -AppIds <object ID>``. Use the object ID of the enterprise application, not the one of the app registration. Without a list of allowed applications, the HVE account accepts every application with the required permission, so nothing has to be added there."
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:52
+#: ../channels/microsoft365/hve.rst:53
 msgid "Connect Zammad to the HVE Account"
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:54
+#: ../channels/microsoft365/hve.rst:55
 msgid "Go to *Channels > Microsoft 365 IMAP Email*. In the **Email Notification** panel, select ``Add HVE notifications``. Zammad opens the **Add HVE notifications** dialog."
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:60
+#: ../channels/microsoft365/hve.rst:61
 msgid "HVE account"
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:59
+#: ../channels/microsoft365/hve.rst:60
 msgid "The address of the HVE account. Zammad uses it as the user name for the SMTP login."
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:65
+#: ../channels/microsoft365/hve.rst:66
 msgid "Custom verification email"
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:63
+#: ../channels/microsoft365/hve.rst:64
 msgid "The recipient of the test email. HVE delivers to recipients inside the tenant only, so use an address of your organization. The field is pre-filled with your own email address."
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:67
+#: ../channels/microsoft365/hve.rst:68
 msgid "Select ``Connect``. Zammad requests an access token and sends a test email through the HVE account to the verification address. The connection is saved only if the HVE server accepts the test email. Your current notification delivery stays in place until the connection has succeeded."
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:72
+#: ../channels/microsoft365/hve.rst:73
 msgid "Zammad then asks for the **Notification Sender** address and suggests the address of the HVE account. Keep it, because Microsoft may reject notifications from another address than the address of the HVE account. The **Email Notification** panel afterwards lists the HVE account under **Outbound**, with **Authentication** set to OAuth and **Internal email server** set to **yes**."
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:79
+#: ../channels/microsoft365/hve.rst:80
 msgid "When HVE notifications are already connected, the button reads ``Reauthenticate HVE notifications`` and opens the same dialog with the stored address."
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:84
+#: ../channels/microsoft365/hve.rst:85
 msgid "Token and Client Secret"
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:86
+#: ../channels/microsoft365/hve.rst:87
 msgid "Zammad renews the access token on its own. When the client secret of the Microsoft 365 app expires, the token request fails and delivery stops. Enter the new secret in the **Client Secret** field of the ``Connect Microsoft 365 App`` dialog on the channel page. Zammad reads the secret on every request, so the HVE connection does not have to be established again."
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:96
-msgid "If the channel has no Microsoft 365 app yet, the dialog reports **No Microsoft 365 app configured!** Connect the app first, see :doc:`/channels/microsoft365/accounts/register-app`."
+#: ../channels/microsoft365/hve.rst:97
+msgid "If the channel has no Microsoft 365 app yet, the dialog reports **No Microsoft 365 app configured!** Connect the app first, see :doc:`/channels/microsoft365/accounts/register-app`. The same message appears when the app of the channel has no client secret, because HVE cannot request a token without it."
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:100
-msgid "Otherwise the dialog only reports ``Authentication failed.`` without a reason. The reply of the HVE server is in the log file of Zammad when the log level is set to debug. Microsoft documents these replies:"
+#: ../channels/microsoft365/hve.rst:103
+msgid "A refused connection is reported in a red box below the delivery method, with the reply of the HVE server, for example ``535 5.7.3 Authentication unsuccessful``. A token request that Microsoft refuses shows the error of the sign-in with its ``AADSTS`` code."
 msgstr ""
 
 #: ../channels/microsoft365/hve.rst:108
-msgid "Reply"
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:109
-msgid "Meaning"
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:110
-msgid "Resolution"
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:111
-msgid "``535 5.7.127``"
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:112
-msgid "Authentication unsuccessful."
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:113
-msgid "Check the prerequisites above."
+msgid "If the token request succeeds and the SMTP sign-in is still refused, check the prerequisites above, especially that the app has ``Mail.Send`` as an application permission of **Office 365 Exchange Online**, not as a delegated one."
 msgstr ""
 
 #: ../channels/microsoft365/hve.rst:114
-msgid "``535 5.7.144``"
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:115
-msgid "Invalid API permissions."
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:116
-msgid "Add the application permission ``Mail.Send``."
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:117
-msgid "``550 5.7.240``"
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:118
-msgid "App not allowed for this HVE account."
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:119
-msgid "Add the app with ``Add-HVEAppAccess``."
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:121
-msgid "If the permissions are correct and ``535 5.7.127`` stays, check that the app has ``Mail.Send`` as an application permission, not as a delegated one."
-msgstr ""
-
-#: ../channels/microsoft365/hve.rst:126
 msgid "Alternative: HVE with a Password"
 msgstr ""
 
-#: ../channels/microsoft365/hve.rst:128
-msgid "Zammad can also use the HVE account with its password as a regular SMTP notification server, as described under :ref:`internal-only email servers <email-notification-internal-only>`. This does not work in tenants with security defaults enabled, because they block the password sign-in. Microsoft supports basic authentication for HVE only until September 2028, see `High Volume Email: Continued support for Basic Authentication <https://techcommunity.microsoft.com/blog/exchange/high-volume-email-continued-support-for-basic-authentication--other-important-up/4411197>`_."
+#: ../channels/microsoft365/hve.rst:116
+msgid "Zammad can also use the HVE account with its password as a regular SMTP notification server, as described under :ref:`internal-only email servers <email-notification-internal-only>`. This does not work in tenants with security defaults enabled, because they block the password sign-in. Microsoft announced continued support for basic authentication with HVE until September 2028, see `High Volume Email: Continued support for Basic Authentication <https://techcommunity.microsoft.com/blog/exchange/high-volume-email-continued-support-for-basic-authentication--other-important-up/4411197>`_."
 msgstr ""
 
 #: ../channels/microsoft365/index.rst:2
