@@ -88,6 +88,9 @@ Configure API Permissions
 
 Save it by clicking the ``Add permissions`` button.
 
+An app that is only used for notification delivery needs fewer permissions,
+see :ref:`microsoft365-system-notifications`.
+
 Admin Consent (optional)
 ^^^^^^^^^^^^^^^^^^^^^^^^
 

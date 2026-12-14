@@ -22,6 +22,10 @@ Notification Sender: Default value ``Notification Master <noreply@#{config.fqdn}
    This address is relevant for agent notifications and password reset mails
    (also affects customers).
 
+   While a Google or Microsoft 365 account delivers the system notifications,
+   a note below the setting names what that provider needs for another sender
+   address, see :ref:`Mail Provider Sign-In <email-notification-provider>`.
+
 Additional follow-up detection: Default value ``Subject & References``
    Adjust how Zammad checks if an incoming email is a follow-up or not.
    If you disable all checks, Zammad only checks if a matching ticket hook &

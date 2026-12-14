@@ -8,6 +8,7 @@ Microsoft 365 IMAP Email
    filters
    signatures
    settings
+   hve
    email-headers
    common-errors
 
