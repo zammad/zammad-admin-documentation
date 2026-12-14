@@ -68,6 +68,10 @@ also be filtered more often. For application mail, Microsoft offers High
 Volume Email and Azure Communication Services Email. High Volume Email
 delivers to recipients inside your tenant only.
 
+Zammad has no setup of its own for Azure Communication Services Email. Enter
+it as an SMTP server in the **Email Notification** panel on the Email page,
+see :doc:`email notifications </channels/email/accounts/email-notification>`.
+
 Notification-Only Permissions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

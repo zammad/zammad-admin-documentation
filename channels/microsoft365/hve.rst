@@ -100,10 +100,12 @@ If the channel has no Microsoft 365 app yet, the dialog reports
 when the app of the channel has no client secret, because HVE cannot request
 a token without it.
 
-A refused connection is reported in a red box below the delivery method, with
-the reply of the HVE server, for example
+A refused connection keeps the dialog open and shows the reason in a red box
+inside it, with the reply of the HVE server, for example
 ``535 5.7.3 Authentication unsuccessful``. A token request that Microsoft
-refuses shows the error of the sign-in with its ``AADSTS`` code.
+refuses shows the error of the sign-in with its ``AADSTS`` code. A failure
+after the connection was saved, for example once the client secret has
+expired, appears in a red box below the delivery method in the panel.
 
 If the token request succeeds and the SMTP sign-in is still refused, check the
 prerequisites above, especially that the app has ``Mail.Send`` as an

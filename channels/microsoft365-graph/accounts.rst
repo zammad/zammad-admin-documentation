@@ -213,6 +213,9 @@ Graph channel, creates a delivery method of its own and sends over Microsoft
 Graph instead of SMTP. Zammad neither reads nor changes the mailboxes of the
 channel with it.
 
+For a shared mailbox, the account you sign in with needs the Send As
+permission for it.
+
 - Go to *Channels > Microsoft 365 Graph Email* and find the
   **Email Notification** panel below the account list.
 - Click ``Add Graph notifications``.
@@ -229,6 +232,10 @@ sends ticket emails to your customers. Notifications sent from a mailbox may
 also be filtered more often. For application mail, Microsoft offers High
 Volume Email and Azure Communication Services Email. High Volume Email
 delivers to recipients inside your tenant only.
+
+Zammad has no setup of its own for Azure Communication Services Email. Enter
+it as an SMTP server in the **Email Notification** panel on the Email page,
+see :doc:`email notifications </channels/email/accounts/email-notification>`.
 
 High Volume Email is available on the Microsoft 365 IMAP channel only, see
 the :doc:`HVE page </channels/microsoft365/hve>`.

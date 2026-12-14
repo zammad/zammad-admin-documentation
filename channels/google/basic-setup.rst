@@ -198,6 +198,10 @@ sends ticket emails to your customers. For application mail, Google offers
 its Workspace SMTP relay service instead. Notifications sent from a mailbox
 may also be filtered more often.
 
+Zammad has no setup of its own for the Workspace SMTP relay service. Enter it
+as an SMTP server in the **Email Notification** panel on the Email page, see
+:doc:`email notifications </channels/email/accounts/email-notification>`.
+
 Notification Sender
 ^^^^^^^^^^^^^^^^^^^
 
