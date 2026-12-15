@@ -59,17 +59,6 @@ to adjust it.
 Website Implementation
 ----------------------
 
-Zammad chat comes in two flavors: a version with and without jQuery. You can
-choose which one you prefer by toggling the **With jQuery** switch that will
-display the appropriate code snippet below.
-
-For jQuery version, if you don't already use it on your website, make sure to
-first include it like this:
-
-.. code-block:: html
-
-   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
 You have two options to implement the chat on your website:
 
 - Automatically show the chat (default)
@@ -78,3 +67,65 @@ You have two options to implement the chat on your website:
 Insert the widget code into the source code of every page on which you want the
 chat to be visible on. It should be placed at the end of the page's source code
 before the ``</body>`` closing tag.
+
+*Channels > Chat* shows the code for both options, with the address of your
+Zammad and the settings of the designer. It loads the chat from your Zammad and
+needs no further library like jQuery:
+
+.. code-block:: html
+
+   <script src="https://zammad.example.com/assets/chat/widget.js"></script>
+   <script>
+   (function() {
+     new ZammadChat({
+       chatId: 1
+     });
+   })();
+   </script>
+
+Options
+^^^^^^^
+
+The table below the code snippets lists all options of the chat. Compared to
+the code snippets of earlier Zammad versions, these options work differently:
+
+``host``
+   The address of your Zammad, like ``https://zammad.example.com``. If you
+   leave it empty, the chat takes it from the address of its script. The
+   websocket address of earlier code snippets, like
+   ``wss://zammad.example.com/ws``, still works.
+
+``target``
+   The element of your page the chat is added to, ``document.body`` by default.
+   A jQuery object still works.
+
+``cssUrl``
+   The address of your own ``chat.css`` file. If you leave it empty, the chat
+   loads the ``chat.css`` file of your Zammad. ``cssAutoload`` works as before.
+
+``background``
+   The color of the chat header, the buttons and the visitor's messages, which
+   you choose in the designer.
+
+Websites With an Earlier Code Snippet
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Websites that embed the code snippet of an earlier Zammad version (with
+``chat-no-jquery.min.js`` or ``chat.min.js``) keep working without any change.
+To switch to the current chat, replace the code snippet with the one from
+*Channels > Chat*. The options of your code snippet can stay as they are.
+
+Content Security Policy
+^^^^^^^^^^^^^^^^^^^^^^^
+
+If your website sends a Content Security Policy, it has to allow the chat:
+
+- ``script-src``: the address of your Zammad, for the script of the chat and
+  its translations.
+- ``connect-src``: the websocket address of your Zammad, like
+  ``wss://zammad.example.com``. The chat connects to ``/cable`` instead of
+  ``/ws`` as earlier code snippets did.
+- The stylesheet and the images of the chat come from your Zammad as before.
+
+Nothing changes for a reverse proxy in front of Zammad: the nginx and Apache
+configurations that come with Zammad already forward ``/cable``.
