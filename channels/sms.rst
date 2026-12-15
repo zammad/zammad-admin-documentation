@@ -64,7 +64,8 @@ It's also possible to use the SMS channel to send notifications from the system
 in the **SMS Notification** section.
 
 .. note::
-   - Supported providers: Massenversand, MessageBird and Twilio
+   - Supported providers: Esendex, Massenversand, MessageBird and Twilio
+   - Massenversand is deprecated and will be removed in Zammad 7.5.
    - Please note that users must have a mobile phone number to get notified by
      SMS. If there is no phone number assigned, no SMS will be sent.
 
