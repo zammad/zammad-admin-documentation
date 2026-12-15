@@ -86,8 +86,9 @@ needs no further library like jQuery:
 Options
 ^^^^^^^
 
-The table below the code snippets lists all options of the chat. Compared to
-the code snippets of earlier Zammad versions, these options work differently:
+The table below the code snippets lists all options of the chat. ``host`` and
+``target`` work differently than in the code snippets of earlier Zammad
+versions, ``cssUrl`` and ``background`` work as before:
 
 ``host``
    The address of your Zammad, like ``https://zammad.example.com``. If you
