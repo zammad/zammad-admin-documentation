@@ -60,7 +60,8 @@ to check.
    "Ticket > Organization > Domain",                   "``#{ticket.organization.domain}``",             "``domain.tld`` or empty if not set"
    "Ticket > Organization > Name",                     "``#{ticket.organization.name}``",               "``Zammad GmbH`` or empty if not set"
    "Ticket > Organization > Note",                     "``#{ticket.organization.note}``",               "``A note to the organization of the user`` or empty if not set"
-   "Ticket > Organization > Shared organization",      "``#{ticket.organization.shared}``",             "``false`` or ``true``"
+   "Ticket > Organization > Shared",                   "``#{ticket.organization.shared}``",             "``false`` for *None*, ``true`` for every other mode"
+   "Ticket > Organization > Ticket sharing",           "``#{ticket.organization.sharing_mode}``",       "``none``, ``per_role``, ``per_member`` or ``everyone``"
    "Ticket > Organization > VIP",                      "``#{ticket.organization.vip}``",                "``false`` or ``true``"
    "Ticket > Owner > Address",                         "``#{ticket.owner.address}``",                   "``Some street 1, 12345 Berlin`` or empty if not set"
    "Ticket > Owner > Avatar",                          "``#{ticket.owner.avatar(60,60)}``",             "avatar picture with width and height in pixel (e.g. 60,60)"
@@ -94,3 +95,7 @@ to check.
    "Ticket > Updated by > Phone",                      "``#{ticket.updated_by.phone}``",                "``004930123456789`` or empty if not set"
    "Ticket > Updated by > VIP",                        "``#{ticket.updated_by.vip}``",                  "``false`` or ``true``"
    "Ticket > Updated by > Web",                        "``#{ticket.updated_by.web}``",                  "``https://zammad.org`` or empty if not set"
+
+The ticket sharing variables are resolved for whoever receives the result. In
+the legacy interface, text modules and signatures show them only to agents
+with the ``admin.organization`` permission. Other users see ``-`` instead.

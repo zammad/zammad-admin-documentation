@@ -41,8 +41,8 @@ Now switch to your Zammad instance and go to *System > Integrations > Clearbit*
 in the admin settings.
 Paste your API key into the **API Key** field and decide if Zammad should create
 unknown organizations automatically, if the user does not have one already
-(and Clearbit knows it). The shared option decides if the new organizations
-should be shared ones.
+(and Clearbit knows it). The **Shared** option decides the ticket sharing of
+the new organizations: *yes* creates them with *Everyone*, *no* with *None*.
 
 .. note::
 

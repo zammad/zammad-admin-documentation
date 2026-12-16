@@ -165,6 +165,7 @@ Regular Webhooks (example)
             "name": "Awesome Customer Inc.",
             "note": "Global distributor of communication and security products, electrical and electronic wire &amp; cable.",
             "shared": true,
+            "sharing_mode": "everyone",
             "updated_at": "2020-11-13T14:34:35.346Z",
             "updated_by": "-",
             "updated_by_id": 1
@@ -351,6 +352,8 @@ Regular Webhooks (example)
    - Attachments are *not included*; links to attachments *are*
      (authentication required).
    - Linked tickets are *not included*.
+   - The organization carries its ``shared`` flag and its ``sharing_mode``.
+     The roles and members selected for the ticket sharing are *not included*.
    - None of the following **user attributes** are included:
 
      - ``last_login``

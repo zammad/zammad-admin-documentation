@@ -107,6 +107,9 @@ Custom Payload
        translation (``#{t(object.attribute)}``) and time formatting
        (``#{dt(object.time_attribute, [...]``) functions). Make sure to select
        a variable from the autocomplete suggestions.
+     - A custom payload can use ``#{ticket.organization.shared}`` and
+       ``#{ticket.organization.sharing_mode}``. The selected roles and members
+       are not available.
      - The custom payload must have a valid JSON syntax! The code editor will
        highlight if there is an issue with the syntax. Also, it will not be
        possible to save an invalid JSON structure.

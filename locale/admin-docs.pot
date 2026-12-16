@@ -1178,14 +1178,14 @@ msgstr ""
 #: ../channels/email/filters.rst:96
 #: ../manage/groups/settings.rst:129
 #: ../manage/macros.rst:66
-#: ../manage/organizations/index.rst:120
+#: ../manage/organizations/index.rst:163
 #: ../manage/roles/index.rst:89
 #: ../manage/roles/permissions.rst:21
 #: ../manage/roles/permissions.rst:49
-#: ../manage/roles/permissions.rst:244
-#: ../manage/roles/permissions.rst:314
+#: ../manage/roles/permissions.rst:246
+#: ../manage/roles/permissions.rst:316
 #: ../manage/scheduler.rst:165
-#: ../manage/webhook/add.rst:131
+#: ../manage/webhook/add.rst:134
 #: ../misc/variables.rst:102
 #: ../system/core-workflows/learn-by-example.rst:37
 #: ../system/core-workflows/learn-by-example.rst:92
@@ -1216,13 +1216,13 @@ msgstr ""
 #: ../channels/email/filters.rst:103
 #: ../manage/groups/settings.rst:150
 #: ../manage/macros.rst:72
-#: ../manage/organizations/index.rst:135
+#: ../manage/organizations/index.rst:178
 #: ../manage/overviews.rst:0
 #: ../manage/report-profiles.rst:59
 #: ../manage/roles/index.rst:94
 #: ../manage/scheduler.rst:168
 #: ../manage/templates.rst:40
-#: ../manage/webhook/add.rst:137
+#: ../manage/webhook/add.rst:140
 #: ../system/objects.rst:173
 #: ../system/objects.rst:253
 msgid "Active"
@@ -7773,7 +7773,7 @@ msgstr ""
 
 #: ../index.rst:108
 #: ../index.rst:108
-#: ../manage/roles/permissions.rst:306
+#: ../manage/roles/permissions.rst:308
 #: ../system/objects/types.rst:282
 msgid "Misc"
 msgstr ""
@@ -8978,27 +8978,63 @@ msgstr ""
 msgid "User details can be set in the **New/Edit Organization** dialog."
 msgstr ""
 
-#: ../manage/organizations/index.rst:83
-msgid "Shared Organization"
+#: ../manage/organizations/index.rst:126
+msgid "Ticket sharing"
 msgstr ""
 
 #: ../manage/organizations/index.rst:58
-msgid "If you set this option to ``yes``, all organization members will be able to **view** and **update** tickets of their organizational members in addition to their own."
+msgid "Selects which users of the organization can see and update the tickets of its other members. It applies to primary and secondary members alike, and users always see and update their own tickets."
 msgstr ""
 
-#: ../manage/organizations/index.rst:64
-msgid "This can cause serious issues if you have e.g. human resources working in the same Zammad instance. Shared organizations usually are relevant for Support companies with fairly big customers and support contingents."
+#: ../manage/organizations/index.rst:62
+msgid "**None** (default): users see and update their own tickets only."
 msgstr ""
 
-#: ../manage/organizations/index.rst:68
-msgid "Setting this option to yes also provides access to overviews being available to shared organizations only. Learn more on :doc:`/manage/overviews`."
+#: ../manage/organizations/index.rst:63
+msgid "**Per role**: users holding one of the selected roles see and update the tickets of all other members. The picker offers the active roles with ``ticket.customer``, each with the number of this organization's members holding it, for example ``Customer (12)``."
 msgstr ""
 
-#: ../manage/organizations/index.rst:72
-msgid "The default value on creation dialogs is ``yes``."
+#: ../manage/organizations/index.rst:67
+msgid "**Per member**: the selected members see and update the tickets of all other members. The picker offers the primary and secondary members of the organization. The desktop and mobile apps offer a search among the members instead of a full list."
 msgstr ""
 
-#: ../manage/organizations/index.rst:74
+#: ../manage/organizations/index.rst:71
+msgid "**Everyone**: every member sees and updates the tickets of all other members. This replaces the former *Shared organization* option with the value ``yes``."
+msgstr ""
+
+#: ../manage/organizations/index.rst:75
+msgid "Neither picker is required, and an empty selection grants nothing. A role or member that no longer qualifies stays in the list and grants nothing, for example a role that was deactivated or lost ``ticket.customer``, or a member who left the organization. Switching the mode discards the selection of the other mode. Zammad records changes of the mode and of the selections in the history of the organization."
+msgstr ""
+
+#: ../manage/organizations/index.rst:82
+msgid "Only users with the ``admin.organization`` permission see the mode and the pickers and can change them. Agents without it see neither, and saving an organization leaves its ticket sharing untouched."
+msgstr ""
+
+#: ../manage/organizations/index.rst:86
+msgid "Organizations that existed before this setting was introduced migrate automatically: ``yes`` becomes *Everyone*, ``no`` becomes *None*. New organizations, including the example organization of a new installation, start with *None*."
+msgstr ""
+
+#: ../manage/organizations/index.rst:91
+msgid "Users can belong to a primary and a secondary organization, and both count for the ticket sharing: the role picker counts the members of both relations, the member picker offers both, and Zammad grants access through both."
+msgstr ""
+
+#: ../manage/organizations/index.rst:98
+msgid "Wider ticket visibility can cause serious issues if you have e.g. human resources working in the same Zammad instance. Ticket sharing usually is relevant for support companies with fairly big customers and support contingents."
+msgstr ""
+
+#: ../manage/organizations/index.rst:103
+msgid "Users with a ticket sharing grant also get access to the overviews that are reserved for shared organizations, such as the seeded **My Organization Tickets** overview. Learn more on :doc:`/manage/overviews`."
+msgstr ""
+
+#: ../manage/organizations/index.rst:107
+msgid "The organization list shows a **Ticket sharing** column, and the search offers a **Shared organizations** shortcut with the query ``sharing_mode:(per_role OR per_member OR everyone)``."
+msgstr ""
+
+#: ../manage/organizations/index.rst:111
+msgid "Conditions in overviews, triggers, SLAs, scheduler jobs, core workflows, report profiles and other settings offer **Ticket sharing** with the four modes. Conditions that were stored on the former *Shared organization* attribute are migrated automatically."
+msgstr ""
+
+#: ../manage/organizations/index.rst:116
 msgid "If you want to provide ticket access to agents, please see the :ref:`permission-guide`."
 msgstr ""
 
@@ -9007,39 +9043,39 @@ msgid "Screenshot showing \"My Organization Tickets\" overview with tickets\n"
 "belonging to all organization members"
 msgstr ""
 
-#: ../manage/organizations/index.rst:83
-msgid "Members of shared organization have access to organization based overviews"
+#: ../manage/organizations/index.rst:125
+msgid "Members of an organization with a ticket sharing grant have access to organization based overviews"
 msgstr ""
 
-#: ../manage/organizations/index.rst:91
+#: ../manage/organizations/index.rst:134
 msgid "Domain based assignment"
 msgstr ""
 
-#: ../manage/organizations/index.rst:86
+#: ../manage/organizations/index.rst:129
 msgid "Activating domain based assignment will cause Zammad to automatically add *newly created* users to said organization. This can greatly reduce your maintenance effort and is seen as workaround for not being able to map organizations via LDAP."
 msgstr ""
 
-#: ../manage/organizations/index.rst:91
+#: ../manage/organizations/index.rst:134
 msgid "The default value on creation dialogs is ``no``"
 msgstr ""
 
-#: ../manage/organizations/index.rst:100
+#: ../manage/organizations/index.rst:143
 msgid "Domain"
 msgstr ""
 
-#: ../manage/organizations/index.rst:94
+#: ../manage/organizations/index.rst:137
 msgid "Add the email domain of the organization with this option. It's being used on user creation to determine the assignment. This option belongs to domain based assignment and is required if set to ``yes``."
 msgstr ""
 
-#: ../manage/organizations/index.rst:98
+#: ../manage/organizations/index.rst:141
 msgid "Currently, Zammad allows *one* domain per organization. You may also want to ensure to not use free mailer domains like ``gmail.com`` for these assignments."
 msgstr ""
 
-#: ../manage/organizations/index.rst:113
+#: ../manage/organizations/index.rst:156
 msgid "VIP"
 msgstr ""
 
-#: ../manage/organizations/index.rst:103
+#: ../manage/organizations/index.rst:146
 msgid "This flag is a way for your team to indicate high-status organizations. Just as with customers, you can set up special :doc:`/manage/trigger`, :doc:`/manage/scheduler` jobs, :doc:`/manage/slas`, and :doc:`/manage/overviews` just for VIPs."
 msgstr ""
 
@@ -9047,28 +9083,28 @@ msgstr ""
 msgid "Ticket view showing a VIP organization's avatar with a crown on it"
 msgstr ""
 
-#: ../manage/organizations/index.rst:113
+#: ../manage/organizations/index.rst:156
 msgid "VIP organizations are displayed with a crown above their avatars."
 msgstr ""
 
-#: ../manage/organizations/index.rst:116
+#: ../manage/organizations/index.rst:159
 #: ../manage/users/index.rst:108
 msgid "Notes are visible to all staff members, **including agents**."
 msgstr ""
 
-#: ../manage/organizations/index.rst:118
+#: ../manage/organizations/index.rst:161
 msgid "Are you using the **Note** field to keep track of specific organization individual information? Consider creating a separate field for this! Learn more in the :doc:`/system/objects` section."
 msgstr ""
 
-#: ../manage/organizations/index.rst:123
+#: ../manage/organizations/index.rst:166
 msgid "Disabling this flag is a soft alternative to deleting an organization. So what's the difference?"
 msgstr ""
 
-#: ../manage/organizations/index.rst:126
+#: ../manage/organizations/index.rst:169
 msgid "There is no way to restore a deleted organization; inactive organizations can be reactivated at any time."
 msgstr ""
 
-#: ../manage/organizations/index.rst:129
+#: ../manage/organizations/index.rst:172
 msgid "Inactive organizations still appear in search results:"
 msgstr ""
 
@@ -9076,7 +9112,7 @@ msgstr ""
 msgid "An inactive organization displayed in a quick search list"
 msgstr ""
 
-#: ../manage/organizations/index.rst:135
+#: ../manage/organizations/index.rst:178
 msgid "A slashed-out 🏢 icon indicates an inactive organization. In other cases, inactive organizations are grayed out."
 msgstr ""
 
@@ -9151,69 +9187,85 @@ msgstr ""
 msgid "Use the link at the bottom of the CSV import dialog (**Example CSV file for download**) to see how Zammad expects you to format your organization data."
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:22
+#: ../manage/organizations/via-csv-import.rst:21
+msgid "The file contains the organizations of your instance, one row each, and carries their ticket sharing mode. It contains neither the selections of a mode nor a column for them, and there is no other export of organizations."
+msgstr ""
+
+#: ../manage/organizations/via-csv-import.rst:26
 msgid "Step 2: Export Your Organization Data to .csv"
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:24
+#: ../manage/organizations/via-csv-import.rst:28
 #: ../manage/users/via-csv-import.rst:29
 msgid "Prepare your .csv file according to the format found in Step 1 above. Note that:"
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:26
+#: ../manage/organizations/via-csv-import.rst:30
 #: ../manage/users/via-csv-import.rst:31
 msgid "the ``id`` attribute (column) should be left blank or removed entirely;"
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:27
+#: ../manage/organizations/via-csv-import.rst:31
 msgid "the ``name`` attribute is **required**; and"
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:28
+#: ../manage/organizations/via-csv-import.rst:32
 #: ../manage/users/via-csv-import.rst:33
 msgid "any other columns may be safely omitted as long as each row has the same number of fields (commas)."
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:31
+#: ../manage/organizations/via-csv-import.rst:35
 msgid "For instance:"
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:40
+#: ../manage/organizations/via-csv-import.rst:44
 msgid "Several *organization members* can be added. Separate multiple values for one field with ``~~~`` as above."
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:44
+#: ../manage/organizations/via-csv-import.rst:47
+msgid "The ``sharing_mode`` column takes ``none``, ``per_role``, ``per_member`` or ``everyone``. The former ``shared`` column is still accepted: ``true`` sets *Everyone* and ``false`` sets *None*."
+msgstr ""
+
+#: ../manage/organizations/via-csv-import.rst:51
+msgid "To set the selections of a mode, add a ``sharing_role_ids`` or a ``sharing_member_ids`` column with the IDs of the roles or members. Separate several values with ``~~~`` as well."
+msgstr ""
+
+#: ../manage/organizations/via-csv-import.rst:55
+msgid "A row whose ``sharing_mode`` equals the stored one leaves the existing selections alone, and a row without a selection column does not touch them. Only an importing user with the ``admin.organization`` permission can change the ticket sharing. Rows that would change it are rejected for any other importing user."
+msgstr ""
+
+#: ../manage/organizations/via-csv-import.rst:62
 #: ../manage/users/via-csv-import.rst:45
 msgid "Step 3: Import Your .csv to Zammad"
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:46
+#: ../manage/organizations/via-csv-import.rst:64
 msgid "Once your raw organization data has been submitted, Zammad will perform a test run to compute the number of affected records:"
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:54
+#: ../manage/organizations/via-csv-import.rst:72
 #: ../manage/users/via-csv-import.rst:55
 msgid "CSV import test run and confirmation dialog"
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:54
+#: ../manage/organizations/via-csv-import.rst:72
 #: ../manage/users/via-csv-import.rst:55
 msgid "CSV import always begins with a preview / test run."
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:56
+#: ../manage/organizations/via-csv-import.rst:74
 msgid "🤔 **How does it know when to create new records and when to update?**"
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:58
+#: ../manage/organizations/via-csv-import.rst:76
 msgid "Records are updated when the imported data contains a ``name`` that matches an existing organization entry."
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:61
+#: ../manage/organizations/via-csv-import.rst:79
 msgid "Click **Yes, start real import** to proceed. (If you're importing a lot of records, be patient—it may take a minute.)"
 msgstr ""
 
-#: ../manage/organizations/via-csv-import.rst:64
+#: ../manage/organizations/via-csv-import.rst:82
 #: ../manage/users/via-csv-import.rst:65
 msgid "That's it! 🎉🎉🎉"
 msgstr ""
@@ -9256,39 +9308,47 @@ msgstr ""
 msgid "The setting \"available for the following roles\" is mandatory."
 msgstr ""
 
-#: ../manage/overviews.rst:43
-msgid "Only available for users with shared organization"
+#: ../manage/overviews.rst:51
+msgid "Only available for users with shared organizations"
 msgstr ""
 
 #: ../manage/overviews.rst:34
-msgid "This is important if the available role is a customer. Whether you select \"Yes\" or \"No\" depends on whether you want one of your customer's contacts to see all of their organization's tickets."
+msgid "This is important if the available role is a customer. Select \"Yes\" if customers who hold a ticket sharing grant in one of their organizations should see the overview, otherwise \"No\"."
 msgstr ""
 
-#: ../manage/overviews.rst:40
-msgid "Shared organization is a setting in the organization management. See :doc:`/manage/organizations/index` for more information."
-msgstr ""
-
-#: ../manage/overviews.rst:43
-msgid "\"Users\" also refers to the customer role in this case."
-msgstr ""
-
-#: ../manage/overviews.rst:55
-msgid "Only available for users which are absence replacements for other users"
+#: ../manage/overviews.rst:38
+msgid "A customer holds a ticket sharing grant when the ticket sharing of one of their organizations is set to *Everyone*, when one of their roles is selected under *Per role* (an active role with ``ticket.customer``), or when they are selected under *Per member*. Customers without a grant do not see the overview."
 msgstr ""
 
 #: ../manage/overviews.rst:46
+msgid "Ticket sharing is a setting in the organization management. See :doc:`/manage/organizations/index` for more information."
+msgstr ""
+
+#: ../manage/overviews.rst:49
+msgid "\"Users\" also refers to the customer role in this case."
+msgstr ""
+
+#: ../manage/overviews.rst:51
+msgid "The seeded **My Organization Tickets** overview uses this setting."
+msgstr ""
+
+#: ../manage/overviews.rst:63
+msgid "Only available for users which are absence replacements for other users"
+msgstr ""
+
+#: ../manage/overviews.rst:54
 msgid "This selection refers to the setting in the user preferences (*Avatar > Profile > Out of office*). If this option is checked, this overview is only displayed for users who have been set as a substitution. See :user-docs:`Out of Office section (user documentation) </extras/user-menu-profile-settings.html>` for more details."
 msgstr ""
 
-#: ../manage/overviews.rst:52
+#: ../manage/overviews.rst:60
 msgid "**For example:** Agent A is on vacation and Agent B will take care of his tickets. Then an overview can be set up, which only shows Agent B all new tickets from Agent A for this period of time, without having to search for them separately."
 msgstr ""
 
-#: ../manage/overviews.rst:65
+#: ../manage/overviews.rst:73
 msgid "Conditions for shown tickets"
 msgstr ""
 
-#: ../manage/overviews.rst:60
+#: ../manage/overviews.rst:68
 msgid "Which tickets should be shown in this overview? The conditions can be seen like a filter. You can add more than one condition. In the preview you have the possibility to double check if your entry of the conditions makes sense by directly displaying tickets that match your filtering."
 msgstr ""
 
@@ -9325,27 +9385,27 @@ msgstr ""
 msgid "Have a look at :doc:`/misc/object-conditions/index` to learn even more! 🎉"
 msgstr ""
 
-#: ../manage/overviews.rst:85
+#: ../manage/overviews.rst:93
 msgid "Attributes"
 msgstr ""
 
-#: ../manage/overviews.rst:70
+#: ../manage/overviews.rst:78
 msgid "Which attributes (column headers) shall be shown in the overview?"
 msgstr ""
 
-#: ../manage/overviews.rst:72
+#: ../manage/overviews.rst:80
 msgid "With this setting you can select the headlines of your overview. Depending on which information is important in this selection, it can be displayed individually. For this example \"Unassigned and open\", the overview would look like this:"
 msgstr ""
 
-#: ../manage/overviews.rst:79
+#: ../manage/overviews.rst:87
 msgid "These settings can also be adjusted individually by admins at a later time (in the overview, top right: Options)."
 msgstr ""
 
-#: ../manage/overviews.rst:84
+#: ../manage/overviews.rst:92
 msgid "Please note that overview column and sort settings are global settings which affect all users seeing those overviews."
 msgstr ""
 
-#: ../manage/overviews.rst:113
+#: ../manage/overviews.rst:121
 msgid "Sorting, Grouping and Active"
 msgstr ""
 
@@ -9353,7 +9413,7 @@ msgstr ""
 msgid "Sorting by"
 msgstr ""
 
-#: ../manage/overviews.rst:91
+#: ../manage/overviews.rst:99
 msgid "In which order should the tickets be displayed? Choose the attribute you want to sort by."
 msgstr ""
 
@@ -9361,7 +9421,7 @@ msgstr ""
 msgid "Sorting order"
 msgstr ""
 
-#: ../manage/overviews.rst:95
+#: ../manage/overviews.rst:103
 msgid "The direction of the sorting (ascending or descending)."
 msgstr ""
 
@@ -9369,7 +9429,7 @@ msgstr ""
 msgid "Grouping by"
 msgstr ""
 
-#: ../manage/overviews.rst:98
+#: ../manage/overviews.rst:106
 msgid "Should the tickets be grouped by a specific attribute within the list?"
 msgstr ""
 
@@ -9377,19 +9437,19 @@ msgstr ""
 msgid "Grouping order"
 msgstr ""
 
-#: ../manage/overviews.rst:101
+#: ../manage/overviews.rst:109
 msgid "The direction of the grouping."
 msgstr ""
 
-#: ../manage/overviews.rst:104
+#: ../manage/overviews.rst:112
 msgid "Should the overview be active or not? Rather than deleting an overview entirely, you can set it to inactive to make it unavailable to your users."
 msgstr ""
 
-#: ../manage/overviews.rst:110
+#: ../manage/overviews.rst:118
 msgid "Users can define their own overview order. Renaming or reordering overviews has no effect on custom orders!"
 msgstr ""
 
-#: ../manage/overviews.rst:113
+#: ../manage/overviews.rst:121
 msgid "You can learn more about this setting :user-docs:`in the user documentation </extras/user-menu-profile-settings.html#user-profile-settings>`."
 msgstr ""
 
@@ -9742,15 +9802,15 @@ msgstr ""
 
 #: ../manage/roles/permissions.rst:19
 #: ../manage/roles/permissions.rst:47
-#: ../manage/roles/permissions.rst:242
-#: ../manage/roles/permissions.rst:312
+#: ../manage/roles/permissions.rst:244
+#: ../manage/roles/permissions.rst:314
 msgid "Permission"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:20
 #: ../manage/roles/permissions.rst:48
-#: ../manage/roles/permissions.rst:243
-#: ../manage/roles/permissions.rst:313
+#: ../manage/roles/permissions.rst:245
+#: ../manage/roles/permissions.rst:315
 msgid "Access To"
 msgstr ""
 
@@ -10135,131 +10195,139 @@ msgstr ""
 msgid "edit an organization's name, domain, and notes!"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:158
+#: ../manage/roles/permissions.rst:0
+msgid "The ticket sharing of an organization is only"
+msgstr ""
+
+#: ../manage/roles/permissions.rst:0
+msgid "visible and editable with this permission."
+msgstr ""
+
+#: ../manage/roles/permissions.rst:160
 msgid "``admin.overview``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:159
+#: ../manage/roles/permissions.rst:161
 msgid ":doc:`Manage > Overviews</manage/overviews>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:161
+#: ../manage/roles/permissions.rst:163
 msgid "``admin.package``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:162
+#: ../manage/roles/permissions.rst:164
 msgid ":doc:`System > Packages </system/packages>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:164
+#: ../manage/roles/permissions.rst:166
 msgid "``admin.public_links``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:165
+#: ../manage/roles/permissions.rst:167
 msgid ":doc:`Manage > Public Links </manage/public-links>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:167
+#: ../manage/roles/permissions.rst:169
 msgid "``admin.report_profile``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:168
+#: ../manage/roles/permissions.rst:170
 msgid ":doc:`Manage > Report Profiles </manage/report-profiles>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:169
+#: ../manage/roles/permissions.rst:171
 msgid "Access to view reports: ``report``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:170
+#: ../manage/roles/permissions.rst:172
 msgid "``admin.role``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:171
+#: ../manage/roles/permissions.rst:173
 msgid ":doc:`Manage > Roles </manage/roles/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:173
+#: ../manage/roles/permissions.rst:175
 msgid "``admin.scheduler``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:174
+#: ../manage/roles/permissions.rst:176
 msgid ":doc:`Manage > Scheduler </manage/scheduler>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:176
+#: ../manage/roles/permissions.rst:178
 msgid "``admin.security``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:177
+#: ../manage/roles/permissions.rst:179
 msgid ":doc:`Settings > Security </settings/security>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:178
+#: ../manage/roles/permissions.rst:180
 msgid "This also includes third party authentications."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:179
+#: ../manage/roles/permissions.rst:181
 msgid "``admin.session``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:180
+#: ../manage/roles/permissions.rst:182
 msgid ":doc:`System > Sessions </system/sessions>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:182
+#: ../manage/roles/permissions.rst:184
 msgid "``admin.sla``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:183
+#: ../manage/roles/permissions.rst:185
 msgid ":doc:`Manage > SLAs </manage/slas>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:185
+#: ../manage/roles/permissions.rst:187
 msgid "``admin.system``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:186
+#: ../manage/roles/permissions.rst:188
 msgid ":doc:`Settings > System </settings/system/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:188
+#: ../manage/roles/permissions.rst:190
 msgid "``admin.system_report``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:189
+#: ../manage/roles/permissions.rst:191
 msgid ":doc:`System > System Report </system/system-report>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:191
+#: ../manage/roles/permissions.rst:193
 msgid "``admin.tag``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:192
+#: ../manage/roles/permissions.rst:194
 msgid ":doc:`Manage > Tags </manage/tags>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:194
+#: ../manage/roles/permissions.rst:196
 msgid "``admin.template``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:195
+#: ../manage/roles/permissions.rst:197
 msgid ":doc:`Manage > Templates </manage/templates>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:197
+#: ../manage/roles/permissions.rst:199
 msgid "``admin.text_module``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:198
+#: ../manage/roles/permissions.rst:200
 msgid ":doc:`Manage > Text Modules </manage/text-modules>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:200
+#: ../manage/roles/permissions.rst:202
 msgid "``admin.ticket``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:201
+#: ../manage/roles/permissions.rst:203
 msgid ":doc:`Settings > Tickets </settings/ticket>`"
 msgstr ""
 
@@ -10271,75 +10339,75 @@ msgstr ""
 msgid "``ticket.agent`` is required."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:204
+#: ../manage/roles/permissions.rst:206
 msgid "``admin.ticket_auto_assignment``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:205
+#: ../manage/roles/permissions.rst:207
 msgid ":ref:`Settings > Ticket > Auto Assignment <auto_assignment>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:207
+#: ../manage/roles/permissions.rst:209
 msgid "``admin.ticket_duplicate_detection``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:208
+#: ../manage/roles/permissions.rst:210
 msgid ":ref:`Settings > Ticket > Duplicate Detection <duplicate_detection>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:210
+#: ../manage/roles/permissions.rst:212
 msgid "``admin.ticket_priority``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:211
+#: ../manage/roles/permissions.rst:213
 msgid ":ref:`System > Objects >Ticket Priority <ticket-priority-reference>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:213
+#: ../manage/roles/permissions.rst:215
 msgid "``admin.ticket_state``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:214
+#: ../manage/roles/permissions.rst:216
 msgid ":ref:`System > Objects >Ticket State <ticket-state-reference>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:216
+#: ../manage/roles/permissions.rst:218
 msgid "``admin.time_accounting``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:217
+#: ../manage/roles/permissions.rst:219
 msgid ":doc:`Manage > Time Accounting </manage/time-accounting>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:218
+#: ../manage/roles/permissions.rst:220
 msgid "Also allows the export of accounted time records."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:219
+#: ../manage/roles/permissions.rst:221
 msgid "``admin.translation``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:220
+#: ../manage/roles/permissions.rst:222
 msgid ":doc:`System > Translations </system/translations>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:221
+#: ../manage/roles/permissions.rst:223
 msgid "Also enables inline translation."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:222
+#: ../manage/roles/permissions.rst:224
 msgid "``admin.trigger``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:223
+#: ../manage/roles/permissions.rst:225
 msgid ":doc:`Manage > Triggers </manage/trigger>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:225
+#: ../manage/roles/permissions.rst:227
 msgid "``admin.user``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:226
+#: ../manage/roles/permissions.rst:228
 msgid ":doc:`Manage > Users </manage/users/index>`"
 msgstr ""
 
@@ -10359,19 +10427,19 @@ msgstr ""
 msgid ":ref:`hijack other user sessions <view-from-users-perspective>`."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:231
+#: ../manage/roles/permissions.rst:233
 msgid "``admin.webhook``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:232
+#: ../manage/roles/permissions.rst:234
 msgid ":doc:`Manage > Webhook </manage/webhook>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:236
+#: ../manage/roles/permissions.rst:238
 msgid "User Preferences"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:245
+#: ../manage/roles/permissions.rst:247
 msgid "``user_preferences.access_token``"
 msgstr ""
 
@@ -10391,11 +10459,11 @@ msgstr ""
 msgid "than the user that generated them."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:250
+#: ../manage/roles/permissions.rst:252
 msgid "``user_preferences.appearance``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:251
+#: ../manage/roles/permissions.rst:253
 msgid "Appearance configuration"
 msgstr ""
 
@@ -10407,31 +10475,31 @@ msgstr ""
 msgid "automatic mode."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:254
+#: ../manage/roles/permissions.rst:256
 msgid "``user_preferences.avatar``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:255
+#: ../manage/roles/permissions.rst:257
 msgid "Avatar settings"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:256
+#: ../manage/roles/permissions.rst:258
 msgid "Allows users to add a custom avatar image."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:257
+#: ../manage/roles/permissions.rst:259
 msgid "``user_preferences.calendar``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:258
+#: ../manage/roles/permissions.rst:260
 msgid "Configure the calendar feed"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:260
+#: ../manage/roles/permissions.rst:262
 msgid "``user_preferences.device``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:261
+#: ../manage/roles/permissions.rst:263
 msgid "Manage device login sessions"
 msgstr ""
 
@@ -10447,23 +10515,23 @@ msgstr ""
 msgid "To learn more, see :doc:`/misc/system-notifications`."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:265
+#: ../manage/roles/permissions.rst:267
 msgid "``user_preferences.language``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:266
+#: ../manage/roles/permissions.rst:268
 msgid "Configure the UI locale/language"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:267
+#: ../manage/roles/permissions.rst:269
 msgid "Allows users to set their preferred language."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:268
+#: ../manage/roles/permissions.rst:270
 msgid "``user_preferences.linked_accounts``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:269
+#: ../manage/roles/permissions.rst:271
 msgid "Account linking"
 msgstr ""
 
@@ -10483,7 +10551,7 @@ msgstr ""
 msgid "is the only way users can utilize third-party logins."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:274
+#: ../manage/roles/permissions.rst:276
 msgid "``user_preferences.notifications``"
 msgstr ""
 
@@ -10507,7 +10575,7 @@ msgstr ""
 msgid "Customers can't receive ticket notifications at all."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:280
+#: ../manage/roles/permissions.rst:282
 msgid "``user_preferences.out_of_office``"
 msgstr ""
 
@@ -10531,7 +10599,7 @@ msgstr ""
 msgid "they're replacing."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:286
+#: ../manage/roles/permissions.rst:288
 msgid "``user_preferences.overview_sorting``"
 msgstr ""
 
@@ -10559,11 +10627,11 @@ msgstr ""
 msgid "overviews has no effect on custom orders."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:293
+#: ../manage/roles/permissions.rst:295
 msgid "``user_preferences.password``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:294
+#: ../manage/roles/permissions.rst:296
 msgid "Change account password"
 msgstr ""
 
@@ -10603,7 +10671,7 @@ msgstr ""
 msgid "that users can setup and configure it."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:315
+#: ../manage/roles/permissions.rst:317
 msgid "``knowledge_base.editor``"
 msgstr ""
 
@@ -10615,11 +10683,11 @@ msgstr ""
 msgid "for knowledge base articles"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:318
+#: ../manage/roles/permissions.rst:320
 msgid "The editor permission always includes the reader permission."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:319
+#: ../manage/roles/permissions.rst:321
 msgid "``knowledge_base.reader``"
 msgstr ""
 
@@ -10647,11 +10715,11 @@ msgstr ""
 msgid "as reader permission provides access to internal answers!"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:327
+#: ../manage/roles/permissions.rst:329
 msgid "``report``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:328
+#: ../manage/roles/permissions.rst:330
 msgid ":user-docs:`Reporting (user docs)</extras/reporting.html>`"
 msgstr ""
 
@@ -10671,12 +10739,12 @@ msgstr ""
 msgid "supervisors and limit the access via :doc:`/manage/report-profiles` first."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:333
+#: ../manage/roles/permissions.rst:335
 #: ../settings/security/base.rst:142
 msgid "``ticket.customer``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:334
+#: ../manage/roles/permissions.rst:336
 msgid "Allows a user to be set as customer of a ticket"
 msgstr ""
 
@@ -12505,7 +12573,7 @@ msgstr ""
 msgid "Additional pre-defined webhook fields"
 msgstr ""
 
-#: ../manage/webhook/add.rst:127
+#: ../manage/webhook/add.rst:130
 msgid "Custom Payload"
 msgstr ""
 
@@ -12518,10 +12586,14 @@ msgid "The usage of variables is limited compared to other places. Some features
 msgstr ""
 
 #: ../manage/webhook/add.rst:110
-msgid "The custom payload must have a valid JSON syntax! The code editor will highlight if there is an issue with the syntax. Also, it will not be possible to save an invalid JSON structure."
+msgid "A custom payload can use ``#{ticket.organization.shared}`` and ``#{ticket.organization.sharing_mode}``. The selected roles and members are not available."
 msgstr ""
 
 #: ../manage/webhook/add.rst:113
+msgid "The custom payload must have a valid JSON syntax! The code editor will highlight if there is an issue with the syntax. Also, it will not be possible to save an invalid JSON structure."
+msgstr ""
+
+#: ../manage/webhook/add.rst:116
 msgid "Pre-defined webhooks will always provide an initial custom payload, specific for the associated service."
 msgstr ""
 
@@ -12529,19 +12601,19 @@ msgstr ""
 msgid "Custom payload code editor with variable auto completion"
 msgstr ""
 
-#: ../manage/webhook/add.rst:119
+#: ../manage/webhook/add.rst:122
 msgid "A basic example for the structure looks like this:"
 msgstr ""
 
-#: ../manage/webhook/add.rst:130
+#: ../manage/webhook/add.rst:133
 msgid "If required you can leave useful information for other Zammad admins to understand the webhook in question better."
 msgstr ""
 
-#: ../manage/webhook/add.rst:134
+#: ../manage/webhook/add.rst:137
 msgid "If set to ``inactive``, you can no longer select the webhook in the trigger or scheduler configuration. Inactive webhooks will not be fired. If triggers or schedulers have other actions configured as well, they will still be executed."
 msgstr ""
 
-#: ../manage/webhook/add.rst:139
+#: ../manage/webhook/add.rst:142
 msgid "After you set up your webhook, make sure to invoke it via trigger or scheduler. In case something doesn't work, have a look at the :doc:`troubleshooting <log>` section."
 msgstr ""
 
@@ -13713,63 +13785,67 @@ msgstr ""
 msgid "Regular Webhooks (example)"
 msgstr ""
 
-#: ../manage/webhook/payload.rst:346
+#: ../manage/webhook/payload.rst:347
 msgid "For better readability, all empty and ``null`` values have been omitted from the sample payload above. That means the webhooks you receive *will include additional fields not shown here*."
 msgstr ""
 
-#: ../manage/webhook/payload.rst:349
+#: ../manage/webhook/payload.rst:350
 msgid "Webhooks will also include fields for any relevant :doc:`custom objects </system/objects>` defined in your system."
 msgstr ""
 
-#: ../manage/webhook/payload.rst:351
+#: ../manage/webhook/payload.rst:352
 msgid "Attachments are *not included*; links to attachments *are* (authentication required)."
 msgstr ""
 
-#: ../manage/webhook/payload.rst:353
+#: ../manage/webhook/payload.rst:354
 msgid "Linked tickets are *not included*."
 msgstr ""
 
-#: ../manage/webhook/payload.rst:354
-msgid "None of the following **user attributes** are included:"
-msgstr ""
-
-#: ../manage/webhook/payload.rst:356
-msgid "``last_login``"
+#: ../manage/webhook/payload.rst:355
+msgid "The organization carries its ``shared`` flag and its ``sharing_mode``. The roles and members selected for the ticket sharing are *not included*."
 msgstr ""
 
 #: ../manage/webhook/payload.rst:357
-msgid "``login_failed``"
-msgstr ""
-
-#: ../manage/webhook/payload.rst:358
-msgid "``password``"
+msgid "None of the following **user attributes** are included:"
 msgstr ""
 
 #: ../manage/webhook/payload.rst:359
-msgid "``preferences``"
+msgid "``last_login``"
 msgstr ""
 
 #: ../manage/webhook/payload.rst:360
-msgid "``group_ids``"
+msgid "``login_failed``"
 msgstr ""
 
 #: ../manage/webhook/payload.rst:361
-msgid "``groups``"
+msgid "``password``"
 msgstr ""
 
 #: ../manage/webhook/payload.rst:362
-msgid "``authorization_ids``"
+msgid "``preferences``"
 msgstr ""
 
 #: ../manage/webhook/payload.rst:363
-msgid "``authorizations``"
+msgid "``group_ids``"
+msgstr ""
+
+#: ../manage/webhook/payload.rst:364
+msgid "``groups``"
+msgstr ""
+
+#: ../manage/webhook/payload.rst:365
+msgid "``authorization_ids``"
 msgstr ""
 
 #: ../manage/webhook/payload.rst:366
+msgid "``authorizations``"
+msgstr ""
+
+#: ../manage/webhook/payload.rst:369
 msgid "Pre-defined Webhooks"
 msgstr ""
 
-#: ../manage/webhook/payload.rst:368
+#: ../manage/webhook/payload.rst:371
 msgid "Each pre-defined webhook template provides a special payload designed for a particular service. See :doc:`/manage/webhook/examples` for more information."
 msgstr ""
 
@@ -16147,7 +16223,6 @@ msgstr ""
 #: ../misc/variables/current-user.rst:1
 #: ../misc/variables/current-user.rst:1
 #: ../misc/variables/current-user.rst:1
-#: ../misc/variables/current-user.rst:1
 msgid "``true`` or ``false``"
 msgstr ""
 
@@ -16902,11 +16977,29 @@ msgid "``A note to the organization of the user`` or empty if not set"
 msgstr ""
 
 #: ../misc/variables/current-user.rst:1
-msgid "Current User > Organization > Shared organization"
+msgid "Current User > Organization > Shared"
 msgstr ""
 
 #: ../misc/variables/current-user.rst:1
 msgid "``#{user.organization.shared}``"
+msgstr ""
+
+#: ../misc/variables/current-user.rst:1
+#: ../misc/variables/ticket.rst:1
+msgid "``false`` for *None*, ``true`` for every other mode"
+msgstr ""
+
+#: ../misc/variables/current-user.rst:1
+msgid "Current User > Organization > Ticket sharing"
+msgstr ""
+
+#: ../misc/variables/current-user.rst:1
+msgid "``#{user.organization.sharing_mode}``"
+msgstr ""
+
+#: ../misc/variables/current-user.rst:1
+#: ../misc/variables/ticket.rst:1
+msgid "``none``, ``per_role``, ``per_member`` or ``everyone``"
 msgstr ""
 
 #: ../misc/variables/current-user.rst:1
@@ -17038,7 +17131,6 @@ msgstr ""
 #: ../misc/variables/ticket.rst:1
 #: ../misc/variables/ticket.rst:1
 #: ../misc/variables/ticket.rst:1
-#: ../misc/variables/ticket.rst:1
 msgid "``false`` or ``true``"
 msgstr ""
 
@@ -17064,6 +17156,11 @@ msgstr ""
 
 #: ../misc/variables/current-user.rst:1
 msgid "``#{user.web}``"
+msgstr ""
+
+#: ../misc/variables/current-user.rst:69
+#: ../misc/variables/ticket.rst:99
+msgid "The ticket sharing variables are resolved for whoever receives the result. In the legacy interface, text modules and signatures show them only to agents with the ``admin.organization`` permission. Other users see ``-`` instead."
 msgstr ""
 
 #: ../misc/variables/ticket.rst:8
@@ -17496,11 +17593,19 @@ msgid "``#{ticket.organization.note}``"
 msgstr ""
 
 #: ../misc/variables/ticket.rst:1
-msgid "Ticket > Organization > Shared organization"
+msgid "Ticket > Organization > Shared"
 msgstr ""
 
 #: ../misc/variables/ticket.rst:1
 msgid "``#{ticket.organization.shared}``"
+msgstr ""
+
+#: ../misc/variables/ticket.rst:1
+msgid "Ticket > Organization > Ticket sharing"
+msgstr ""
+
+#: ../misc/variables/ticket.rst:1
+msgid "``#{ticket.organization.sharing_mode}``"
 msgstr ""
 
 #: ../misc/variables/ticket.rst:1
@@ -20610,7 +20715,7 @@ msgid "**Use with care!**"
 msgstr ""
 
 #: ../settings/ticket.rst:92
-msgid "Using this option may lead to inconsistencies in the system as the ticket organization may become decoupled from the ticket customer. However, you may use this option if you wish to maintain :ref:`the shared access <organization-details-reference>` to the ticket for all organization members of the original organization of the customer."
+msgid "Using this option may lead to inconsistencies in the system as the ticket organization may become decoupled from the ticket customer. However, you may use this option if you wish to keep the :ref:`ticket sharing <organization-details-reference>` of the old organization of the customer. Which of its members actually see the ticket depends on the sharing mode of that organization."
 msgstr ""
 
 #: ../settings/ticket.rst:99
@@ -22977,7 +23082,7 @@ msgid "The configuration of Clearbit is really easy and done fast! Just login to
 msgstr ""
 
 #: ../system/integrations/clearbit.rst:40
-msgid "Now switch to your Zammad instance and go to *System > Integrations > Clearbit* in the admin settings. Paste your API key into the **API Key** field and decide if Zammad should create unknown organizations automatically, if the user does not have one already (and Clearbit knows it). The shared option decides if the new organizations should be shared ones."
+msgid "Now switch to your Zammad instance and go to *System > Integrations > Clearbit* in the admin settings. Paste your API key into the **API Key** field and decide if Zammad should create unknown organizations automatically, if the user does not have one already (and Clearbit knows it). The **Shared** option decides the ticket sharing of the new organizations: *yes* creates them with *Everyone*, *no* with *None*."
 msgstr ""
 
 #: ../system/integrations/clearbit.rst:49
