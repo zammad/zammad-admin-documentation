@@ -52,9 +52,8 @@ Special Fields
 There are built in functions in Zammad which are selectable while creating or
 editing a condition. Find them in the following table.
 
-.. just edited already present functions. TODO: check and add missing ones.
-
 .. list-table::
+   :class: wrapping-table
    :widths: auto
    :header-rows: 1
 
@@ -135,6 +134,15 @@ editing a condition. Find them in the following table.
        - is not
      - - yes
        - no
+   * - Existing tickets (open)
+     - Ticket customer/owner
+     - Checks if open tickets are assigned.
+
+       Only available in scheduler.
+     - - is
+       - is not
+     - - yes
+       - no
    * - Group
      - Ticket
      - Checks affected group.
@@ -157,6 +165,37 @@ editing a condition. Find them in the following table.
      - `-`
      - - yes
        - no
+   * - Last contact
+     - Ticket customer
+     - Checks the last contact in tickets where the user is the
+       customer.
+
+       Only available in scheduler.
+     - See :ref:`Date & Time Field <date-time-field>` below.
+     - Date and time
+   * - Last contact (agent)
+     - Ticket customer
+     - Checks the last contact by an agent in tickets where the user
+       is the customer.
+
+       Only available in scheduler.
+     - See :ref:`Date & Time Field <date-time-field>` below.
+     - Date and time
+   * - Last contact (customer)
+     - Ticket customer
+     - Checks the last contact by the customer in tickets where the
+       user is the customer.
+
+       Only available in scheduler.
+     - See :ref:`Date & Time Field <date-time-field>` below.
+     - Date and time
+   * - Last login
+     - User
+     - Checks the last login of the user.
+
+       Only available in scheduler.
+     - See :ref:`Date & Time Field <date-time-field>` below.
+     - Date and time
    * - Organization
      - Ticket,
 
@@ -167,6 +206,17 @@ editing a condition. Find them in the following table.
      - - current user organization
        - specific organization
        - not set
+   * - Out of office replacement
+     - Ticket
+     - Checks if the ticket owner is out of office and replaced by
+       the selected user.
+
+       Only available in overviews.
+     - - is
+       - is not
+     - - current user
+       - specific user
+       - not set (not defined)
    * - Owner
      - Ticket
      - Checks the owner.
@@ -175,6 +225,14 @@ editing a condition. Find them in the following table.
      - - current user
        - specific user
        - not set (not defined)
+   * - Role
+     - User
+     - Checks the roles of the user.
+
+       Only available in scheduler.
+     - - is
+       - is not
+     - All configured roles.
    * - Sender
      - Article
      - Checks the type of sender.
@@ -225,6 +283,14 @@ editing a condition. Find them in the following table.
      - All available
 
        article types.
+   * - Updated at
+     - Ticket customer
+     - Checks the last update of tickets where the user is the
+       customer.
+
+       Only available in scheduler.
+     - See :ref:`Date & Time Field <date-time-field>` below.
+     - Date and time
    * - Visibility
      - Article
      - Checks the visibility
@@ -306,6 +372,8 @@ seconds, minutes, hours, days, weeks, months or years.
 
 Available operators for matching:
 
+- | **today**:
+  | Matches if the date field's value is today.
 - | **before (absolute)**:
   | If the date field's value is before the configured date,
     the condition will be met.
@@ -338,6 +406,8 @@ might also be helpful to you.
 
 .. include:: /misc/object-conditions/time-conditions-mermaid.include.rst
 
+.. _date-time-field:
+
 Date & Time Field
 ^^^^^^^^^^^^^^^^^
 
@@ -347,6 +417,8 @@ a time period in seconds, minutes, hours, days, weeks, months or years.
 
 Available operators for matching:
 
+- | **today**:
+  | Matches if the date and time field's value is today.
 - | **before (absolute)**:
   | If the date & time field's value is before the configured date and
     time, the condition will be met.
