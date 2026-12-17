@@ -91,10 +91,10 @@ Ticket Organization Reassignment
 
          Using this option may lead to inconsistencies in the system as the
          ticket organization may become decoupled from the ticket customer.
-         However, you may use this option if you wish to maintain
-         :ref:`the shared access <organization-details-reference>` to the ticket
-         for all organization members of the original organization of the
-         customer.
+         However, you may use this option if you wish to keep the
+         :ref:`ticket sharing <organization-details-reference>` of the old
+         organization of the customer. Which of its members actually see the
+         ticket depends on the sharing mode of that organization.
 
    Default: ``Update the most recent tickets.``
 

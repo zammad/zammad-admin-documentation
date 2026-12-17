@@ -54,22 +54,74 @@ The ones that aren't are described below.
 
    User details can be set in the **New/Edit Organization** dialog.
 
-Shared Organization
-   If you set this option to ``yes``, all organization members will be able
-   to **view** and **update** tickets of their organizational members in
-   addition to their own.
+Ticket sharing
+   Selects which users of the organization can see and update the tickets of
+   its other members. It applies to primary and secondary members alike, and
+   users always see and update their own tickets.
+
+   - **None** (default): users see and update their own tickets only. A typical
+     use is an organization that only groups customers, for example a company
+     whose departments handle their tickets independently of each other.
+   - **Per role**: users in a selected role see and update all tickets of the
+     whole organization. All selected roles form one single group, so a member
+     of one role also sees the tickets of the members in the other selected
+     roles. The picker offers the active roles with ``ticket.customer``, each
+     with the number of this organization's members holding it, for example
+     ``Customer (12)``. A typical use is an organization whose support staff
+     works as one team, while the other employees only see their own tickets.
+   - **Per member**: only the selected members form the group. They see and
+     update all tickets of the whole organization. The picker offers the
+     primary and secondary members of the organization. The desktop and mobile
+     apps offer a search among the members instead of a full list. A typical
+     use is a small team or a single coordinator, for which roles would be too
+     broad.
+   - **Everyone**: every member sees and updates all tickets of the whole
+     organization. This replaces the former *Shared organization* option with
+     the value ``yes``. A typical use is a small company in which everybody
+     answers tickets.
+
+   Members who are not part of the group see their own tickets only. Neither
+   picker is required, and an empty selection grants nothing. A role
+   or member that no longer qualifies stays in the list and grants nothing,
+   for example a role that was deactivated or lost ``ticket.customer``, or a
+   member who left the organization. Switching the mode discards the
+   selection of the other mode. Zammad records changes of the mode and of the
+   selections in the history of the organization.
+
+   Only users with the ``admin.organization`` permission see the mode and the
+   pickers and can change them. Agents without it see neither, and saving an
+   organization leaves its ticket sharing untouched. The members of the
+   organization cannot change the setting themselves.
+
+   Organizations that existed before this setting was introduced migrate
+   automatically: ``yes`` becomes *Everyone*, ``no`` becomes *None*. New
+   organizations, including the example organization of a new installation,
+   start with *None*.
+
+   Users can belong to a primary and a secondary organization, and both count
+   for the ticket sharing: the role picker counts the members of both
+   relations, the member picker offers both, and Zammad grants access through
+   both.
 
    .. danger::
 
-      This can cause serious issues if you have e.g. human resources working
-      in the same Zammad instance. Shared organizations usually are relevant
-      for Support companies with fairly big customers and support contingents.
+      Wider ticket visibility can cause serious issues if you have e.g. human
+      resources working in the same Zammad instance. Ticket sharing usually is
+      relevant for support companies with fairly big customers and support
+      contingents.
 
-   Setting this option to yes also provides access to overviews being
-   available to shared organizations only. Learn more on
-   :doc:`/manage/overviews`.
+   Users with a ticket sharing grant also get access to the overviews that are
+   reserved for shared organizations, such as the seeded **My Organization
+   Tickets** overview. Learn more on :doc:`/manage/overviews`.
 
-   The default value on creation dialogs is ``yes``.
+   The organization list shows a **Ticket sharing** column, and the search
+   offers a **Shared organizations** shortcut with the query
+   ``sharing_mode:(per_role OR per_member OR everyone)``.
+
+   Conditions in overviews, triggers, SLAs, scheduler jobs, core workflows,
+   report profiles and other settings offer **Ticket sharing** with the four
+   modes. Conditions that were stored on the former *Shared organization*
+   attribute are migrated automatically.
 
    If you want to provide ticket access to agents, please see the
    :ref:`permission-guide`.
@@ -80,7 +132,8 @@ Shared Organization
       :alt: Screenshot showing "My Organization Tickets" overview with tickets
             belonging to all organization members
 
-      Members of shared organization have access to organization based overviews
+      Members of an organization with a ticket sharing grant have access to
+      organization based overviews
 
 Domain based assignment
    Activating domain based assignment will cause Zammad to automatically add

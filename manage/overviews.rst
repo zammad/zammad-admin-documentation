@@ -30,17 +30,25 @@ Available for the following roles / Restrict to only the following users
 
    The setting "available for the following roles" is mandatory.
 
-Only available for users with shared organization
-   This is important if the available role is a customer.
-   Whether you select "Yes" or "No" depends on whether you want one of your
-   customer's contacts to see all of their organization's tickets.
+Only available for users with shared organizations
+   This is important if the available role is a customer. Select "Yes" if
+   customers who hold a ticket sharing grant in one of their organizations
+   should see the overview, otherwise "No".
+
+   A customer holds a ticket sharing grant when the ticket sharing of one of
+   their organizations is set to *Everyone*, when one of their roles is
+   selected under *Per role* (an active role with ``ticket.customer``), or
+   when they are selected under *Per member*. Customers without a grant do
+   not see the overview.
 
    .. hint::
 
-      Shared organization is a setting in the organization management.
+      Ticket sharing is a setting in the organization management.
       See :doc:`/manage/organizations/index` for more information.
 
       "Users" also refers to the customer role in this case.
+
+   The seeded **My Organization Tickets** overview uses this setting.
 
 Only available for users which are absence replacements for other users
    This selection refers to the setting in the user preferences

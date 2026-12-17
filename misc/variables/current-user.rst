@@ -45,7 +45,8 @@ a trigger to run.
    "Current User > Organization > Domain",                  "``#{user.organization.domain}``",             "``zammad.com`` or empty if not set"
    "Current User > Organization > Name",                    "``#{user.organization.name}``",               "``Zammad GmbH``"
    "Current User > Organization > Note",                    "``#{user.organization.note}``",               "``A note to the organization of the user`` or empty if not set"
-   "Current User > Organization > Shared organization",     "``#{user.organization.shared}``",             "``true`` or ``false``"
+   "Current User > Organization > Shared",                  "``#{user.organization.shared}``",             "``false`` for *None*, ``true`` for every other mode"
+   "Current User > Organization > Ticket sharing",          "``#{user.organization.sharing_mode}``",       "``none``, ``per_role``, ``per_member`` or ``everyone``"
    "Current User > Organization > VIP",                     "``#{user.organization.vip}``",                "``true`` or ``false``"
    "Current User > Phone",                                  "``#{user.phone}``",                           "``004930123456789`` or empty if not set"
    "Current User > Updated at",                             "``#{user.updated_at}``",                      "``2019-10-07 16:25:00 UTC``"
@@ -64,3 +65,7 @@ a trigger to run.
    "Current User > Updated by > Web",                       "``#{user.updated_by.web}``",                  "``https://zammad.org`` or empty if not set"
    "Current User > VIP",                                    "``#{user.vip}``",                             "``false`` or ``true``"
    "Current User > Web",                                    "``#{user.web}``",                             "``https://zammad.org`` or empty if not set"
+
+The ticket sharing variables are resolved for whoever receives the result. In
+the legacy interface, text modules and signatures show them only to agents
+with the ``admin.organization`` permission. Other users see ``-`` instead.

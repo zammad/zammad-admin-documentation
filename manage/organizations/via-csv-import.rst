@@ -18,6 +18,10 @@ Use the link at the bottom of the CSV import dialog
 (**Example CSV file for download**)
 to see how Zammad expects you to format your organization data.
 
+The file contains the organizations of your instance, one row each, and
+carries their ticket sharing mode. It contains neither the selections of a
+mode nor a column for them, and there is no other export of organizations.
+
 Step 2: Export Your Organization Data to .csv
 ---------------------------------------------
 
@@ -32,13 +36,27 @@ For instance:
 
 .. code-block:: none
 
-   name,shared,domain,domain_assignment,active,members
-   Chrispresso Inc.,true,"",false,true,emma@chrispresso.com~~~jacob@chrispresso.com~~~chris@chrispresso.com
-   Awesome Customer Inc.,true,"",false,true,emily@example.com~~~samuel@example.com~~~anna@example.com
-   Zammad Foundation,true,"",false,true,nicole.braun@zammad.org
+   name,sharing_mode,domain,domain_assignment,active,members
+   Chrispresso Inc.,everyone,"",false,true,emma@chrispresso.com~~~jacob@chrispresso.com~~~chris@chrispresso.com
+   Awesome Customer Inc.,everyone,"",false,true,emily@example.com~~~samuel@example.com~~~anna@example.com
+   Zammad Foundation,none,"",false,true,nicole.braun@zammad.org
 
 Several *organization members* can be added. Separate multiple values for one
 field with ``~~~`` as above.
+
+The ``sharing_mode`` column takes ``none``, ``per_role``, ``per_member`` or
+``everyone``. The former ``shared`` column is still accepted: ``true`` sets
+*Everyone* and ``false`` sets *None*.
+
+To set the selections of a mode, add a ``sharing_role_ids`` or a
+``sharing_member_ids`` column with the IDs of the roles or members. Separate
+several values with ``~~~`` as well.
+
+A row whose ``sharing_mode`` equals the stored one leaves the existing
+selections alone, and a row without a selection column does not touch them.
+Only an importing user with the ``admin.organization`` permission can change
+the ticket sharing. Rows that would change it are rejected for any other
+importing user.
 
 Step 3: Import Your .csv to Zammad
 ----------------------------------

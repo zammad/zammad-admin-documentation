@@ -155,6 +155,8 @@ tickets, check the section above and learn more about
      - | Agents can access existing organizations from the
        | search bar, even without this permission. They can even
        | edit an organization's name, domain, and notes!
+       | The ticket sharing of an organization is only
+       | visible and editable with this permission.
    * - ``admin.overview``
      - :doc:`Manage > Overviews</manage/overviews>`
      -
