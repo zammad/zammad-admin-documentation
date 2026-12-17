@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Zammad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-31 15:40+0200\n"
-"PO-Revision-Date: 2026-12-08 06:07+0000\n"
+"PO-Revision-Date: 2026-12-17 13:51+0000\n"
 "Last-Translator: Ralf Schmid <rsc@zammad.com>\n"
 "Language-Team: German <https://translations.zammad.org/projects/"
 "documentations/admin-documentation-latest/de/>\n"
@@ -929,7 +929,7 @@ msgstr ""
 "Anbieters"
 
 #: ../ai/provider.rst:73 ../channels/email/accounts/account-setup.rst:122
-#: ../misc/object-conditions/basics.rst:220 ../system/objects.rst:158
+#: ../misc/object-conditions/basics.rst:278 ../system/objects.rst:158
 msgid "Type"
 msgstr "Typ"
 
@@ -2724,7 +2724,9 @@ msgstr ""
 #: ../channels/email/accounts/account-setup.rst:133
 #: ../channels/email/accounts/account-setup.rst:229
 #: ../channels/email/accounts/email-notification.rst:31
-#: ../misc/object-conditions/basics.rst:27 ../system/sessions.rst:18
+#: ../misc/object-conditions/basics.rst:27
+#: ../misc/object-conditions/basics.rst:193
+#: ../misc/object-conditions/basics.rst:229 ../system/sessions.rst:18
 msgid "User"
 msgstr "Benutzer"
 
@@ -4266,7 +4268,7 @@ msgstr "**Von:** *passt auf regex:* ``(\\.|@)amazon\\.com``"
 #: ../channels/email/filters.rst:172 ../channels/email/filters.rst:186
 #: ../manage/trigger.rst:54 ../manage/trigger.rst:108
 #: ../manage/webhook/examples/generic-notifications-trigger.rst:32
-#: ../misc/object-conditions/basics.rst:66 ../system/audit-logs.rst:66
+#: ../misc/object-conditions/basics.rst:65 ../system/audit-logs.rst:66
 #: ../system/core-workflows/how-do-they-work.rst:60
 #: ../system/core-workflows/learn-by-example.rst:58
 #: ../system/core-workflows/learn-by-example.rst:113
@@ -5525,7 +5527,7 @@ msgstr ""
 msgid "Signatures"
 msgstr "Signaturen"
 
-#: ../channels/email/signatures.rst:9 ../misc/object-conditions/basics.rst:464
+#: ../channels/email/signatures.rst:9 ../misc/object-conditions/basics.rst:536
 #: ../system/monitoring.rst:9
 msgid "General"
 msgstr "Allgemein"
@@ -6475,7 +6477,7 @@ msgid "Default value"
 msgstr "Standardwert"
 
 #: ../channels/form.rst:250 ../manage/public-links.rst:43
-#: ../misc/object-conditions/basics.rst:63 ../misc/variables.rst:101
+#: ../misc/object-conditions/basics.rst:62 ../misc/variables.rst:101
 #: ../system/core-workflows/condition-operators.rst:22
 #: ../system/objects/permissions.rst:36 ../system/subscription.rst:196
 msgid "Description"
@@ -7196,7 +7198,7 @@ msgstr ""
 #: ../channels/microsoft365/accounts/register-app.rst:44
 msgid "Accounts in this organizational directory only (single tenant)"
 msgstr ""
-"Konten ausschließlich in diesem Organisationsverzeichnis (Single-Tenant)"
+"Konten ausschließlich in diesem Organisationsverzeichnis (einzelner Mandant)"
 
 #: ../channels/microsoft365-graph/accounts.rst:36
 #: ../channels/microsoft365/accounts/register-app.rst:45
@@ -7205,7 +7207,7 @@ msgid ""
 "multitenant)"
 msgstr ""
 "Konten in einem beliebigen Organisationsverzeichnis (beliebiger Microsoft "
-"Entra ID-Tenant, Multitenant)"
+"Entra ID-Mandant, mehrere Mandanten)"
 
 #: ../channels/microsoft365-graph/accounts.rst:38
 #: ../channels/microsoft365/accounts/register-app.rst:51
@@ -7241,9 +7243,9 @@ msgid ""
 "Only required for single tenant setup: copy the **Directory (tenant) ID** "
 "and paste it in the **Tenant UUID/Name** field in Zammad."
 msgstr ""
-"Nur für die Einrichtung eines einzelnen Tenants erforderlich: Kopieren Sie "
-"die **Directory (Tenant) ID** und fügen Sie sie in das Feld **Tenant UUID/"
-"Name** in Zammad ein."
+"Nur für die Einrichtung eines einzelnen Mandanten erforderlich: Kopieren Sie "
+"die **Directory (tenant) ID** und fügen Sie sie in das Feld **Verzeichnis-"
+"UUID/Name (Mandant)** in Zammad ein."
 
 #: ../channels/microsoft365-graph/accounts.rst:52
 #: ../channels/microsoft365/accounts/register-app.rst:56
@@ -7449,8 +7451,8 @@ msgid ""
 "**Tenant UUID/Name**: *Directory (tenant) ID* (not required for shared "
 "mailboxes)"
 msgstr ""
-"**Tenant UUID/Name**: *Directory (tenant) ID* (nicht erforderlich für "
-"freigegebene Postfächer)"
+"**Verzeichnis-UUID/Name (Mandant)**: *Directory (tenant) ID* (nicht "
+"erforderlich für freigegebene Postfächer)"
 
 #: ../channels/microsoft365-graph/accounts.rst:121
 #: ../channels/microsoft365/accounts/register-app.rst:157
@@ -8080,7 +8082,7 @@ msgid ""
 "from your administrators. This is required in some tenants."
 msgstr ""
 "Klicken Sie in Zammad auf ``Administrator Zustimmung beantragen``. Das ist "
-"in manchen Tenants notwendig."
+"in manchen Mandanten notwendig."
 
 #: ../channels/microsoft365/accounts/account-setup.rst:48
 msgid ""
@@ -8447,8 +8449,8 @@ msgid ""
 "multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)"
 msgstr ""
 "Konten in einem beliebigen Organisationsverzeichnis (beliebiger Microsoft "
-"Entra ID-Tenant, Multitenant) sowie persönliche Microsoft-Konten (z.B. "
-"Skype, Xbox)"
+"Entra ID-Mandant, mehrere Mandanten) sowie persönliche Microsoft-Konten "
+"(z.B. Skype, Xbox)"
 
 #: ../channels/microsoft365/accounts/register-app.rst:49
 msgid "\"Personal Microsoft accounts only\" are not supported."
@@ -8478,9 +8480,9 @@ msgid ""
 "consent adds another layer of security for your tenants users and allows "
 "administrators to define who may share user information."
 msgstr ""
-"Dieser Schritt ist nur bei Tenants erforderlich, bei denen eine "
+"Dieser Schritt ist nur bei Mandanten erforderlich, bei denen eine "
 "Administrator-Zustimmung eingerichtet ist. Die Zustimmung des Administrators "
-"bietet eine weitere Sicherheitsebene für die Benutzer Ihres Tenants und "
+"bietet eine weitere Sicherheitsebene für die Benutzer Ihres Mandanten und "
 "ermöglicht es Administratoren zu definieren, wer Benutzerinformationen "
 "weitergeben darf."
 
@@ -8516,7 +8518,7 @@ msgid ""
 "This step will protect your tenant users from -to admins- unwanted "
 "permission changes (e.g. requesting more permissions than originally noted)."
 msgstr ""
-"Dieser Schritt schützt Ihre Tenant-Benutzer vor unerwünschten Anpassungen "
+"Dieser Schritt schützt Ihre Mandanten-Benutzer vor unerwünschten Anpassungen "
 "der Berechtigungen (z.B. der Anforderung von mehr Berechtigungen als "
 "ursprünglich angegeben)."
 
@@ -8706,7 +8708,7 @@ msgstr ""
 
 #: ../channels/microsoft365/common-errors.rst:42
 msgid "Wrong Tenant"
-msgstr "Falscher Tenant"
+msgstr "Falscher Mandant"
 
 #: ../channels/microsoft365/common-errors.rst:44
 msgid ""
@@ -8723,10 +8725,10 @@ msgid ""
 "please check if the tenant is entered correctly in Zammad, or remove the "
 "tenant completely."
 msgstr ""
-"Wenn ein falscher Tenant in Zammad verwendet wird oder das E-Mail-Konto kein "
-"Mitglied des in Zammad erstellten Tenants ist, tritt diese Fehlermeldung "
-"auf. Überprüfen Sie in diesem Fall, ob der Tenant korrekt in Zammad "
-"hinterlegt ist oder entfernen Sie diesen vollständig."
+"Wenn ein falscher Mandant in Zammad verwendet wird oder das E-Mail-Konto "
+"kein Mitglied des in Zammad erstellten Mandanten ist, tritt diese "
+"Fehlermeldung auf. Überprüfen Sie in diesem Fall, ob der Mandant korrekt in "
+"Zammad hinterlegt ist oder entfernen Sie diesen vollständig."
 
 #: ../channels/microsoft365/common-errors.rst:57
 msgid ""
@@ -8734,9 +8736,9 @@ msgid ""
 "accounts can be created in Zammad regardless of which tenant the email "
 "account is a member of."
 msgstr ""
-"**Wichtiger Hinweis:** Sobald der Tenant vollständig entfernt wurde, können "
+"**Wichtiger Hinweis:** Sobald der Mandant vollständig entfernt wurde, können "
 "alle E-Mail-Konten in Zammad erstellt werden, unabhängig davon, welchem "
-"Tenant das E-Mail-Konto angehört."
+"Mandanten das E-Mail-Konto angehört."
 
 #: ../channels/microsoft365/common-errors.rst:64
 msgid "**Prompt:** approval required"
@@ -10002,7 +10004,7 @@ msgstr ""
 "einfügen. Lassen Sie das Feld leer, um die Standardnachricht beizubehalten."
 
 #: ../channels/whatsapp/setup.rst:94 ../misc/object-conditions/basics.rst:29
-#: ../misc/object-conditions/basics.rst:138
+#: ../misc/object-conditions/basics.rst:146
 #: ../system/integrations/checkmk/admin-settings.rst:14
 msgid "Group"
 msgstr "Gruppe"
@@ -10680,7 +10682,7 @@ msgstr "Kanäle"
 msgid "AI"
 msgstr "KI"
 
-#: ../index.rst:86 ../misc/object-conditions/basics.rst:183
+#: ../index.rst:86 ../misc/object-conditions/basics.rst:241
 #: ../settings/system/index.rst:2
 msgid "System"
 msgstr "System"
@@ -11536,17 +11538,18 @@ msgstr ""
 "oder Benutzeroberfläche)."
 
 #: ../manage/groups/settings.rst:50 ../manage/groups/settings.rst:71
-#: ../misc/object-conditions/basics.rst:121
-#: ../misc/object-conditions/basics.rst:136
-#: ../misc/object-conditions/basics.rst:158
-#: ../misc/object-conditions/basics.rst:528
-#: ../misc/object-conditions/basics.rst:531
-#: ../misc/object-conditions/basics.rst:562
-#: ../misc/object-conditions/basics.rst:568
-#: ../misc/object-conditions/basics.rst:605
-#: ../misc/object-conditions/basics.rst:608
-#: ../misc/object-conditions/basics.rst:637
+#: ../misc/object-conditions/basics.rst:120
+#: ../misc/object-conditions/basics.rst:135
+#: ../misc/object-conditions/basics.rst:144
+#: ../misc/object-conditions/basics.rst:166
+#: ../misc/object-conditions/basics.rst:600
+#: ../misc/object-conditions/basics.rst:603
+#: ../misc/object-conditions/basics.rst:634
 #: ../misc/object-conditions/basics.rst:640
+#: ../misc/object-conditions/basics.rst:677
+#: ../misc/object-conditions/basics.rst:680
+#: ../misc/object-conditions/basics.rst:709
+#: ../misc/object-conditions/basics.rst:712
 #: ../system/core-workflows/condition-operators.rst:184
 #: ../system/core-workflows/condition-operators.rst:187
 #: ../system/core-workflows/condition-operators.rst:190
@@ -11630,17 +11633,18 @@ msgstr ""
 "Das Ticket verbleibt beim letzten Agenten, dem es zugewiesen ist. Dies ist "
 "der Standardwert."
 
-#: ../manage/groups/settings.rst:74 ../misc/object-conditions/basics.rst:122
-#: ../misc/object-conditions/basics.rst:137
-#: ../misc/object-conditions/basics.rst:159
-#: ../misc/object-conditions/basics.rst:534
-#: ../misc/object-conditions/basics.rst:537
-#: ../misc/object-conditions/basics.rst:565
-#: ../misc/object-conditions/basics.rst:571
-#: ../misc/object-conditions/basics.rst:599
-#: ../misc/object-conditions/basics.rst:602
-#: ../misc/object-conditions/basics.rst:631
-#: ../misc/object-conditions/basics.rst:634
+#: ../manage/groups/settings.rst:74 ../misc/object-conditions/basics.rst:121
+#: ../misc/object-conditions/basics.rst:136
+#: ../misc/object-conditions/basics.rst:145
+#: ../misc/object-conditions/basics.rst:167
+#: ../misc/object-conditions/basics.rst:606
+#: ../misc/object-conditions/basics.rst:609
+#: ../misc/object-conditions/basics.rst:637
+#: ../misc/object-conditions/basics.rst:643
+#: ../misc/object-conditions/basics.rst:671
+#: ../misc/object-conditions/basics.rst:674
+#: ../misc/object-conditions/basics.rst:703
+#: ../misc/object-conditions/basics.rst:706
 #: ../system/core-workflows/condition-operators.rst:199
 #: ../system/core-workflows/condition-operators.rst:230
 #: ../system/core-workflows/condition-operators.rst:239
@@ -13497,7 +13501,7 @@ msgstr ""
 msgid "Use this to describe the link. This value is optional."
 msgstr "Beschreiben Sie hier den Link. Dieser Wert ist optional."
 
-#: ../manage/public-links.rst:79 ../misc/object-conditions/basics.rst:62
+#: ../manage/public-links.rst:79 ../misc/object-conditions/basics.rst:61
 #: ../system/core-workflows/how-do-they-work.rst:14
 #: ../system/core-workflows/learn-by-example.rst:43
 #: ../system/core-workflows/learn-by-example.rst:98
@@ -14072,7 +14076,7 @@ msgstr ""
 "Belieben mischen. Stellen Sie nur sicher, dass Sie die Übersicht über Ihre "
 "Berechtigungen behalten."
 
-#: ../manage/roles/permissions.rst:11 ../misc/object-conditions/basics.rst:184
+#: ../manage/roles/permissions.rst:11 ../misc/object-conditions/basics.rst:242
 msgid "Agent"
 msgstr "Agent"
 
@@ -15504,7 +15508,7 @@ msgstr ""
 "Tickets und/oder Tickets kurz vor der Eskalation zu bearbeiten."
 
 #: ../manage/slas.rst:24 ../manage/slas.rst:70
-#: ../misc/object-conditions/basics.rst:79
+#: ../misc/object-conditions/basics.rst:78
 msgid "Calendar"
 msgstr "Kalender"
 
@@ -15838,7 +15842,7 @@ msgstr ""
 "anzeigt, die entweder eskaliert sind oder innerhalb der nächsten 10 Minuten "
 "eskalieren werden: ``Eskalierte Tickets``."
 
-#: ../manage/tags.rst:2 ../misc/object-conditions/basics.rst:204
+#: ../manage/tags.rst:2 ../misc/object-conditions/basics.rst:262
 msgid "Tags"
 msgstr "Tags"
 
@@ -16586,8 +16590,8 @@ msgstr "Nummer"
 #: ../manage/time-accounting.rst:150 ../manage/time-accounting.rst:164
 #: ../manage/time-accounting.rst:181 ../manage/time-accounting.rst:179
 #: ../misc/object-conditions/basics.rst:37
-#: ../misc/object-conditions/basics.rst:89
-#: ../misc/object-conditions/basics.rst:185
+#: ../misc/object-conditions/basics.rst:88
+#: ../misc/object-conditions/basics.rst:243
 msgid "Customer"
 msgstr "Kunde"
 
@@ -16614,14 +16618,15 @@ msgid "Created at"
 msgstr "Erstellt am"
 
 #: ../manage/time-accounting.rst:170 ../misc/object-conditions/basics.rst:26
-#: ../misc/object-conditions/basics.rst:90
-#: ../misc/object-conditions/basics.rst:126
-#: ../misc/object-conditions/basics.rst:139
+#: ../misc/object-conditions/basics.rst:89
+#: ../misc/object-conditions/basics.rst:125
 #: ../misc/object-conditions/basics.rst:147
-#: ../misc/object-conditions/basics.rst:171
-#: ../misc/object-conditions/basics.rst:187
-#: ../misc/object-conditions/basics.rst:195
-#: ../misc/object-conditions/basics.rst:205 ../misc/variables/ticket.rst:2
+#: ../misc/object-conditions/basics.rst:155
+#: ../misc/object-conditions/basics.rst:210
+#: ../misc/object-conditions/basics.rst:221
+#: ../misc/object-conditions/basics.rst:245
+#: ../misc/object-conditions/basics.rst:253
+#: ../misc/object-conditions/basics.rst:263 ../misc/variables/ticket.rst:2
 #: ../settings/ticket.rst:2 ../system/core-workflows/learn-by-example.rst:40
 #: ../system/core-workflows/learn-by-example.rst:95
 #: ../system/core-workflows/learn-by-example.rst:143
@@ -16661,8 +16666,8 @@ msgstr ""
 "verbucht wurde (aus allen Tickets)."
 
 #: ../manage/time-accounting.rst:188 ../misc/object-conditions/basics.rst:28
-#: ../misc/object-conditions/basics.rst:115
-#: ../misc/object-conditions/basics.rst:160 ../settings/branding.rst:16
+#: ../misc/object-conditions/basics.rst:114
+#: ../misc/object-conditions/basics.rst:199 ../settings/branding.rst:16
 msgid "Organization"
 msgstr "Organisation"
 
@@ -20667,11 +20672,11 @@ msgstr ""
 "erstellen möchten:"
 
 #: ../misc/object-conditions/basics.rst:36
-#: ../misc/object-conditions/basics.rst:101
-#: ../misc/object-conditions/basics.rst:179
-#: ../misc/object-conditions/basics.rst:215
-#: ../misc/object-conditions/basics.rst:221
-#: ../misc/object-conditions/basics.rst:229
+#: ../misc/object-conditions/basics.rst:100
+#: ../misc/object-conditions/basics.rst:237
+#: ../misc/object-conditions/basics.rst:273
+#: ../misc/object-conditions/basics.rst:279
+#: ../misc/object-conditions/basics.rst:295
 msgid "Article"
 msgstr "Artikel"
 
@@ -20712,326 +20717,446 @@ msgstr ""
 "einer Bedingung ausgewählt werden können. Sie finden sie in der folgenden "
 "Tabelle."
 
-#: ../misc/object-conditions/basics.rst:61
+#: ../misc/object-conditions/basics.rst:60
 msgid "Field"
 msgstr "Feld"
 
-#: ../misc/object-conditions/basics.rst:64
+#: ../misc/object-conditions/basics.rst:63
 msgid "Operators"
 msgstr "Operatoren"
 
-#: ../misc/object-conditions/basics.rst:65
+#: ../misc/object-conditions/basics.rst:64
 msgid "Offered values"
 msgstr "Mögliche Werte"
 
-#: ../misc/object-conditions/basics.rst:67
+#: ../misc/object-conditions/basics.rst:66
 msgid "Article,"
 msgstr "Artikel,"
 
-#: ../misc/object-conditions/basics.rst:69
+#: ../misc/object-conditions/basics.rst:68
 msgid "ticket"
 msgstr "Ticket"
 
-#: ../misc/object-conditions/basics.rst:70
+#: ../misc/object-conditions/basics.rst:69
 msgid "Checks performed action."
 msgstr "Prüft die durchgeführte Aktion."
 
-#: ../misc/object-conditions/basics.rst:72
+#: ../misc/object-conditions/basics.rst:71
 msgid "Only available in triggers."
 msgstr "Nur in Triggern verfügbar."
+
+#: ../misc/object-conditions/basics.rst:72
+#: ../misc/object-conditions/basics.rst:91
+#: ../misc/object-conditions/basics.rst:102
+#: ../misc/object-conditions/basics.rst:118
+#: ../misc/object-conditions/basics.rst:133
+#: ../misc/object-conditions/basics.rst:142
+#: ../misc/object-conditions/basics.rst:149
+#: ../misc/object-conditions/basics.rst:204
+#: ../misc/object-conditions/basics.rst:215
+#: ../misc/object-conditions/basics.rst:223
+#: ../misc/object-conditions/basics.rst:233
+#: ../misc/object-conditions/basics.rst:239
+#: ../misc/object-conditions/basics.rst:247
+#: ../misc/object-conditions/basics.rst:257
+#: ../misc/object-conditions/basics.rst:281
+#: ../misc/object-conditions/basics.rst:299
+#: ../system/core-workflows/condition-operators.rst:64
+msgid "is"
+msgstr "ist"
 
 #: ../misc/object-conditions/basics.rst:73
 #: ../misc/object-conditions/basics.rst:92
 #: ../misc/object-conditions/basics.rst:103
 #: ../misc/object-conditions/basics.rst:119
 #: ../misc/object-conditions/basics.rst:134
-#: ../misc/object-conditions/basics.rst:141
-#: ../misc/object-conditions/basics.rst:165
-#: ../misc/object-conditions/basics.rst:173
-#: ../misc/object-conditions/basics.rst:181
-#: ../misc/object-conditions/basics.rst:189
-#: ../misc/object-conditions/basics.rst:199
-#: ../misc/object-conditions/basics.rst:223
-#: ../misc/object-conditions/basics.rst:233
-#: ../system/core-workflows/condition-operators.rst:64
-msgid "is"
-msgstr "ist"
-
-#: ../misc/object-conditions/basics.rst:74
-#: ../misc/object-conditions/basics.rst:93
-#: ../misc/object-conditions/basics.rst:104
-#: ../misc/object-conditions/basics.rst:120
-#: ../misc/object-conditions/basics.rst:135
-#: ../misc/object-conditions/basics.rst:142
-#: ../misc/object-conditions/basics.rst:166
-#: ../misc/object-conditions/basics.rst:174
-#: ../misc/object-conditions/basics.rst:182
-#: ../misc/object-conditions/basics.rst:190
-#: ../misc/object-conditions/basics.rst:200
+#: ../misc/object-conditions/basics.rst:143
+#: ../misc/object-conditions/basics.rst:150
+#: ../misc/object-conditions/basics.rst:205
+#: ../misc/object-conditions/basics.rst:216
 #: ../misc/object-conditions/basics.rst:224
 #: ../misc/object-conditions/basics.rst:234
+#: ../misc/object-conditions/basics.rst:240
+#: ../misc/object-conditions/basics.rst:248
+#: ../misc/object-conditions/basics.rst:258
+#: ../misc/object-conditions/basics.rst:282
+#: ../misc/object-conditions/basics.rst:300
 #: ../system/core-workflows/condition-operators.rst:86
 msgid "is not"
 msgstr "ist nicht"
 
-#: ../misc/object-conditions/basics.rst:75
+#: ../misc/object-conditions/basics.rst:74
 msgid "created"
 msgstr "erstellt"
 
-#: ../misc/object-conditions/basics.rst:76
+#: ../misc/object-conditions/basics.rst:75
 msgid "updated"
 msgstr "aktualisiert"
 
-#: ../misc/object-conditions/basics.rst:77
+#: ../misc/object-conditions/basics.rst:76
 msgid "merged into"
 msgstr "zusammengefasst zu"
 
-#: ../misc/object-conditions/basics.rst:78
+#: ../misc/object-conditions/basics.rst:77
 msgid "received merge"
 msgstr "hierauf zusammengefasst"
 
-#: ../misc/object-conditions/basics.rst:80
+#: ../misc/object-conditions/basics.rst:79
 msgid "Execution"
 msgstr "Ausführung"
 
-#: ../misc/object-conditions/basics.rst:82
+#: ../misc/object-conditions/basics.rst:81
 msgid "time"
 msgstr "Zeit"
 
-#: ../misc/object-conditions/basics.rst:83
+#: ../misc/object-conditions/basics.rst:82
 msgid "Checks if event is in working time."
 msgstr "Prüft, ob das Ereignis in der Arbeitszeit liegt."
 
-#: ../misc/object-conditions/basics.rst:85
+#: ../misc/object-conditions/basics.rst:84
 msgid "Only available in triggers and scheduler."
 msgstr "Nur in Triggern und in Automatisierung verfügbar."
 
-#: ../misc/object-conditions/basics.rst:86
+#: ../misc/object-conditions/basics.rst:85
 msgid "is in working time"
 msgstr "ist innerhalb der Arbeitszeit"
 
-#: ../misc/object-conditions/basics.rst:87
+#: ../misc/object-conditions/basics.rst:86
 msgid "is not in working time"
 msgstr "ist außerhalb der Arbeitszeit"
 
-#: ../misc/object-conditions/basics.rst:88
+#: ../misc/object-conditions/basics.rst:87
 msgid "Pre-defined calendars"
 msgstr "Vordefinierte Kalender"
 
-#: ../misc/object-conditions/basics.rst:91
+#: ../misc/object-conditions/basics.rst:90
 msgid "Checks ticket customer."
 msgstr "Prüft Ticket-Kunde."
 
-#: ../misc/object-conditions/basics.rst:94
+#: ../misc/object-conditions/basics.rst:93
 msgid "has changed"
 msgstr "wurde verändert"
 
-#: ../misc/object-conditions/basics.rst:95
-#: ../misc/object-conditions/basics.rst:175
-#: ../misc/object-conditions/basics.rst:201
+#: ../misc/object-conditions/basics.rst:94
+#: ../misc/object-conditions/basics.rst:217
+#: ../misc/object-conditions/basics.rst:225
+#: ../misc/object-conditions/basics.rst:259
 msgid "current user"
 msgstr "aktueller Benutzer"
 
-#: ../misc/object-conditions/basics.rst:96
-#: ../misc/object-conditions/basics.rst:176
-#: ../misc/object-conditions/basics.rst:202
+#: ../misc/object-conditions/basics.rst:95
+#: ../misc/object-conditions/basics.rst:218
+#: ../misc/object-conditions/basics.rst:226
+#: ../misc/object-conditions/basics.rst:260
 msgid "specific user"
 msgstr "spezifischer Benutzer"
 
-#: ../misc/object-conditions/basics.rst:97
-#: ../misc/object-conditions/basics.rst:169
-#: ../misc/object-conditions/basics.rst:218
+#: ../misc/object-conditions/basics.rst:96
+#: ../misc/object-conditions/basics.rst:208
+#: ../misc/object-conditions/basics.rst:276
 #: ../system/core-workflows/condition-operators.rst:100
 msgid "not set"
 msgstr "ist nicht gesetzt"
 
-#: ../misc/object-conditions/basics.rst:98
+#: ../misc/object-conditions/basics.rst:97
 msgid "Detected"
 msgstr "Ermittelt"
 
-#: ../misc/object-conditions/basics.rst:100
+#: ../misc/object-conditions/basics.rst:99
 msgid "Language"
 msgstr "Sprache"
 
-#: ../misc/object-conditions/basics.rst:102
+#: ../misc/object-conditions/basics.rst:101
 msgid "Checks the language of the article."
 msgstr "Prüft die Sprache des Artikels."
 
-#: ../misc/object-conditions/basics.rst:105
+#: ../misc/object-conditions/basics.rst:104
 msgid "All languages which"
 msgstr "Alle Sprachen, die"
 
-#: ../misc/object-conditions/basics.rst:107
+#: ../misc/object-conditions/basics.rst:106
 msgid "are supported by the"
 msgstr "unterstützt werden"
 
-#: ../misc/object-conditions/basics.rst:109
+#: ../misc/object-conditions/basics.rst:108
 msgid "language detection"
 msgstr "vom Spracherkennungs-"
 
-#: ../misc/object-conditions/basics.rst:111
+#: ../misc/object-conditions/basics.rst:110
 msgid "service."
 msgstr "Service."
 
-#: ../misc/object-conditions/basics.rst:112
-#: ../misc/object-conditions/basics.rst:123
+#: ../misc/object-conditions/basics.rst:111
+#: ../misc/object-conditions/basics.rst:122
 msgid "Existing"
 msgstr "Bestehend"
 
-#: ../misc/object-conditions/basics.rst:114
+#: ../misc/object-conditions/basics.rst:113
 msgid "members"
 msgstr "Mitglieder"
 
-#: ../misc/object-conditions/basics.rst:116
+#: ../misc/object-conditions/basics.rst:115
 msgid "Checks if organization"
 msgstr "Prüft, ob die Organisation"
 
-#: ../misc/object-conditions/basics.rst:118
+#: ../misc/object-conditions/basics.rst:117
 msgid "has members."
 msgstr "Mitglieder hat."
 
-#: ../misc/object-conditions/basics.rst:125
+#: ../misc/object-conditions/basics.rst:124
 msgid "tickets"
 msgstr "Tickets"
 
-#: ../misc/object-conditions/basics.rst:128
+#: ../misc/object-conditions/basics.rst:127
 msgid "customer/"
 msgstr "Kunde/"
 
-#: ../misc/object-conditions/basics.rst:130
+#: ../misc/object-conditions/basics.rst:129
 #: ../system/integrations/checkmk/api-reference.rst:138
 #: ../system/integrations/checkmk/api-reference.rst:173
 msgid "owner"
 msgstr "Besitzer"
 
-#: ../misc/object-conditions/basics.rst:131
+#: ../misc/object-conditions/basics.rst:130
 msgid "Checks if tickets are assigned."
 msgstr "Prüft, ob Tickets zugewiesen sind."
 
-#: ../misc/object-conditions/basics.rst:133
+#: ../misc/object-conditions/basics.rst:132
+#: ../misc/object-conditions/basics.rst:141
+#: ../misc/object-conditions/basics.rst:173
+#: ../misc/object-conditions/basics.rst:181
+#: ../misc/object-conditions/basics.rst:189
+#: ../misc/object-conditions/basics.rst:196
+#: ../misc/object-conditions/basics.rst:232
+#: ../misc/object-conditions/basics.rst:291
 msgid "Only available in scheduler."
 msgstr "Nur in der Automatisierung verfügbar."
 
-#: ../misc/object-conditions/basics.rst:140
+#: ../misc/object-conditions/basics.rst:137
+msgid "Existing tickets (open)"
+msgstr "Vorhandene Tickets (offen)"
+
+#: ../misc/object-conditions/basics.rst:138
+msgid "Ticket customer/owner"
+msgstr "Ticket-Kunde/Besitzer"
+
+#: ../misc/object-conditions/basics.rst:139
+msgid "Checks if open tickets are assigned."
+msgstr "Prüft, ob offene Tickets zugewiesen sind."
+
+#: ../misc/object-conditions/basics.rst:148
 msgid "Checks affected group."
 msgstr "Prüft die betroffene Gruppe."
 
-#: ../misc/object-conditions/basics.rst:143
+#: ../misc/object-conditions/basics.rst:151
 msgid "All configured and"
 msgstr "Alle konfigurierten und"
 
-#: ../misc/object-conditions/basics.rst:145
+#: ../misc/object-conditions/basics.rst:153
 msgid "active groups."
 msgstr "aktiven Gruppen."
 
-#: ../misc/object-conditions/basics.rst:146
+#: ../misc/object-conditions/basics.rst:154
 msgid "Has checklist"
 msgstr "Hat Checkliste"
 
-#: ../misc/object-conditions/basics.rst:148
+#: ../misc/object-conditions/basics.rst:156
 msgid "Checks if the ticket"
 msgstr "Prüft, ob das Ticket"
 
-#: ../misc/object-conditions/basics.rst:150
+#: ../misc/object-conditions/basics.rst:158
 msgid "has a checklist with"
 msgstr "eine Checkliste mit mindestens"
 
-#: ../misc/object-conditions/basics.rst:152
+#: ../misc/object-conditions/basics.rst:160
 msgid "at least one item."
 msgstr "einem Element enthält."
 
-#: ../misc/object-conditions/basics.rst:154
+#: ../misc/object-conditions/basics.rst:162
 msgid "Only available in triggers"
 msgstr "Nur in Triggern verfügbar"
 
-#: ../misc/object-conditions/basics.rst:156
+#: ../misc/object-conditions/basics.rst:164
 msgid "and scheduler."
 msgstr "und Automatisierung."
 
-#: ../misc/object-conditions/basics.rst:157
-#: ../misc/object-conditions/basics.rst:219
+#: ../misc/object-conditions/basics.rst:165
+#: ../misc/object-conditions/basics.rst:277
 msgid "`-`"
 msgstr "`-`"
 
-#: ../misc/object-conditions/basics.rst:161
+#: ../misc/object-conditions/basics.rst:168
+msgid "Last contact"
+msgstr "Letzter Kontakt"
+
+#: ../misc/object-conditions/basics.rst:169
+#: ../misc/object-conditions/basics.rst:177
+#: ../misc/object-conditions/basics.rst:185
+#: ../misc/object-conditions/basics.rst:287
+msgid "Ticket customer"
+msgstr "Ticket-Kunde"
+
+#: ../misc/object-conditions/basics.rst:170
+msgid "Checks the last contact in tickets where the user is the customer."
+msgstr ""
+"Prüft den letzten Kontakt in Tickets, bei denen der Benutzer der Kunde ist."
+
+#: ../misc/object-conditions/basics.rst:174
+#: ../misc/object-conditions/basics.rst:182
+#: ../misc/object-conditions/basics.rst:190
+#: ../misc/object-conditions/basics.rst:197
+#: ../misc/object-conditions/basics.rst:292
+msgid "See :ref:`Date & Time Field <date-time-field>` below."
+msgstr "Siehe :ref:`Datum & Zeit-Feld <date-time-field>` unten."
+
+#: ../misc/object-conditions/basics.rst:175
+#: ../misc/object-conditions/basics.rst:183
+#: ../misc/object-conditions/basics.rst:191
+#: ../misc/object-conditions/basics.rst:198
+#: ../misc/object-conditions/basics.rst:293
+msgid "Date and time"
+msgstr "Datum und Uhrzeit"
+
+#: ../misc/object-conditions/basics.rst:176
+msgid "Last contact (agent)"
+msgstr "Letzter Kontakt (Agent)"
+
+#: ../misc/object-conditions/basics.rst:178
+msgid ""
+"Checks the last contact by an agent in tickets where the user is the "
+"customer."
+msgstr ""
+"Prüft den letzten Kontakt durch einen Agenten in Tickets, bei denen der "
+"Benutzer der Kunde ist."
+
+#: ../misc/object-conditions/basics.rst:184
+msgid "Last contact (customer)"
+msgstr "Letzter Kontakt (Kunde)"
+
+#: ../misc/object-conditions/basics.rst:186
+msgid ""
+"Checks the last contact by the customer in tickets where the user is the "
+"customer."
+msgstr ""
+"Prüft den letzten Kontakt durch den Kunden in Tickets, bei denen der "
+"Benutzer der Kunde ist."
+
+#: ../misc/object-conditions/basics.rst:192
+msgid "Last login"
+msgstr "Letzte Anmeldung"
+
+#: ../misc/object-conditions/basics.rst:194
+msgid "Checks the last login of the user."
+msgstr "Prüft die letzte Anmeldung des Benutzers."
+
+#: ../misc/object-conditions/basics.rst:200
 msgid "Ticket,"
 msgstr "Ticket,"
 
-#: ../misc/object-conditions/basics.rst:163
+#: ../misc/object-conditions/basics.rst:202
 #: ../system/integrations/checkmk/api-reference.rst:150
 msgid "customer"
 msgstr "customer"
 
-#: ../misc/object-conditions/basics.rst:164
+#: ../misc/object-conditions/basics.rst:203
 msgid "Checks affected organization."
 msgstr "Prüft die betroffene Organisation."
 
-#: ../misc/object-conditions/basics.rst:167
+#: ../misc/object-conditions/basics.rst:206
 msgid "current user organization"
 msgstr "Organisation des aktuellen Benutzers"
 
-#: ../misc/object-conditions/basics.rst:168
+#: ../misc/object-conditions/basics.rst:207
 msgid "specific organization"
 msgstr "spezifische Organisation"
 
-#: ../misc/object-conditions/basics.rst:170
-msgid "Owner"
-msgstr "Besitzer"
+#: ../misc/object-conditions/basics.rst:209
+msgid "Out of office replacement"
+msgstr "Vertreter in Abwesenheit"
 
-#: ../misc/object-conditions/basics.rst:172
-msgid "Checks the owner."
-msgstr "Prüft den Besitzer."
+#: ../misc/object-conditions/basics.rst:211
+msgid ""
+"Checks if the ticket owner is out of office and replaced by the selected "
+"user."
+msgstr ""
+"Prüft, ob der Ticket-Besitzer abwesend und durch den ausgewählten Benutzer "
+"vertreten ist."
 
-#: ../misc/object-conditions/basics.rst:177
-#: ../misc/object-conditions/basics.rst:203
+#: ../misc/object-conditions/basics.rst:214
+msgid "Only available in overviews."
+msgstr "Nur in Übersichten verfügbar."
+
+#: ../misc/object-conditions/basics.rst:219
+#: ../misc/object-conditions/basics.rst:227
+#: ../misc/object-conditions/basics.rst:261
 msgid "not set (not defined)"
 msgstr "nicht gesetzt (nicht definiert)"
 
-#: ../misc/object-conditions/basics.rst:178
+#: ../misc/object-conditions/basics.rst:220
+msgid "Owner"
+msgstr "Besitzer"
+
+#: ../misc/object-conditions/basics.rst:222
+msgid "Checks the owner."
+msgstr "Prüft den Besitzer."
+
+#: ../misc/object-conditions/basics.rst:228
+msgid "Role"
+msgstr "Rolle"
+
+#: ../misc/object-conditions/basics.rst:230
+msgid "Checks the roles of the user."
+msgstr "Prüft die Rollen des Benutzers."
+
+#: ../misc/object-conditions/basics.rst:235
+msgid "All configured roles."
+msgstr "Alle konfigurierten Rollen."
+
+#: ../misc/object-conditions/basics.rst:236
 msgid "Sender"
 msgstr "Absender"
 
-#: ../misc/object-conditions/basics.rst:180
+#: ../misc/object-conditions/basics.rst:238
 msgid "Checks the type of sender."
 msgstr "Prüft den Typ des Absenders."
 
-#: ../misc/object-conditions/basics.rst:186
+#: ../misc/object-conditions/basics.rst:244
 msgid "State"
 msgstr "Status"
 
-#: ../misc/object-conditions/basics.rst:188
+#: ../misc/object-conditions/basics.rst:246
 msgid "Checks ticket state."
 msgstr "Prüft den Status des Tickets."
 
-#: ../misc/object-conditions/basics.rst:191
+#: ../misc/object-conditions/basics.rst:249
 msgid "All configured"
 msgstr "Alle konfigurierten"
 
-#: ../misc/object-conditions/basics.rst:193
+#: ../misc/object-conditions/basics.rst:251
 msgid "ticket states."
 msgstr "Ticket-Status."
 
-#: ../misc/object-conditions/basics.rst:194
+#: ../misc/object-conditions/basics.rst:252
 msgid "Subscribe"
 msgstr "Abonniert"
 
-#: ../misc/object-conditions/basics.rst:196
+#: ../misc/object-conditions/basics.rst:254
 msgid "Checks if user is a"
 msgstr "Prüft, ob der Benutzer ein"
 
-#: ../misc/object-conditions/basics.rst:198
+#: ../misc/object-conditions/basics.rst:256
 msgid "ticket subscriber"
 msgstr "Ticket Abonnent"
 
-#: ../misc/object-conditions/basics.rst:206
+#: ../misc/object-conditions/basics.rst:264
 msgid "Checks tags of a ticket."
 msgstr "Prüft die Tags eines Tickets."
 
-#: ../misc/object-conditions/basics.rst:207
-#: ../misc/object-conditions/basics.rst:530
-#: ../misc/object-conditions/basics.rst:564
-#: ../misc/object-conditions/basics.rst:601
-#: ../misc/object-conditions/basics.rst:633
+#: ../misc/object-conditions/basics.rst:265
+#: ../misc/object-conditions/basics.rst:602
+#: ../misc/object-conditions/basics.rst:636
+#: ../misc/object-conditions/basics.rst:673
+#: ../misc/object-conditions/basics.rst:705
 #: ../system/core-workflows/condition-operators.rst:38
 #: ../system/core-workflows/condition-operators.rst:150
 #: ../system/core-workflows/condition-operators.rst:189
@@ -21041,11 +21166,11 @@ msgstr "Prüft die Tags eines Tickets."
 msgid "contains all"
 msgstr "enthält alle"
 
-#: ../misc/object-conditions/basics.rst:208
-#: ../misc/object-conditions/basics.rst:527
-#: ../misc/object-conditions/basics.rst:561
-#: ../misc/object-conditions/basics.rst:598
-#: ../misc/object-conditions/basics.rst:630
+#: ../misc/object-conditions/basics.rst:266
+#: ../misc/object-conditions/basics.rst:599
+#: ../misc/object-conditions/basics.rst:633
+#: ../misc/object-conditions/basics.rst:670
+#: ../misc/object-conditions/basics.rst:702
 #: ../system/core-workflows/condition-operators.rst:49
 #: ../system/core-workflows/condition-operators.rst:147
 #: ../system/core-workflows/condition-operators.rst:186
@@ -21055,11 +21180,11 @@ msgstr "enthält alle"
 msgid "contains one"
 msgstr "enthält eins"
 
-#: ../misc/object-conditions/basics.rst:209
-#: ../misc/object-conditions/basics.rst:533
-#: ../misc/object-conditions/basics.rst:567
-#: ../misc/object-conditions/basics.rst:604
-#: ../misc/object-conditions/basics.rst:636
+#: ../misc/object-conditions/basics.rst:267
+#: ../misc/object-conditions/basics.rst:605
+#: ../misc/object-conditions/basics.rst:639
+#: ../misc/object-conditions/basics.rst:676
+#: ../misc/object-conditions/basics.rst:708
 #: ../system/core-workflows/condition-operators.rst:41
 #: ../system/core-workflows/condition-operators.rst:160
 #: ../system/core-workflows/condition-operators.rst:198
@@ -21069,11 +21194,11 @@ msgstr "enthält eins"
 msgid "contains all not"
 msgstr "enthält alle nicht"
 
-#: ../misc/object-conditions/basics.rst:210
-#: ../misc/object-conditions/basics.rst:536
-#: ../misc/object-conditions/basics.rst:570
-#: ../misc/object-conditions/basics.rst:607
-#: ../misc/object-conditions/basics.rst:639
+#: ../misc/object-conditions/basics.rst:268
+#: ../misc/object-conditions/basics.rst:608
+#: ../misc/object-conditions/basics.rst:642
+#: ../misc/object-conditions/basics.rst:679
+#: ../misc/object-conditions/basics.rst:711
 #: ../system/core-workflows/condition-operators.rst:52
 #: ../system/core-workflows/condition-operators.rst:157
 #: ../system/core-workflows/condition-operators.rst:195
@@ -21083,64 +21208,74 @@ msgstr "enthält alle nicht"
 msgid "contains one not"
 msgstr "enthält eins nicht"
 
-#: ../misc/object-conditions/basics.rst:211
+#: ../misc/object-conditions/basics.rst:269
 msgid "Text input field"
 msgstr "Text-Eingabefeld"
 
-#: ../misc/object-conditions/basics.rst:212
+#: ../misc/object-conditions/basics.rst:270
 msgid "Time"
 msgstr "Zeit"
 
-#: ../misc/object-conditions/basics.rst:214
+#: ../misc/object-conditions/basics.rst:272
 msgid "Accounting"
 msgstr "Erfassung"
 
-#: ../misc/object-conditions/basics.rst:216
+#: ../misc/object-conditions/basics.rst:274
 msgid "Checks if time is accounted."
 msgstr "Prüft, ob Zeit erfasst ist."
 
-#: ../misc/object-conditions/basics.rst:217
+#: ../misc/object-conditions/basics.rst:275
 #: ../system/core-workflows/condition-operators.rst:88
 msgid "is set"
 msgstr "ist gesetzt"
 
-#: ../misc/object-conditions/basics.rst:222
+#: ../misc/object-conditions/basics.rst:280
 msgid "Checks the type of the article."
 msgstr "Prüft den Typ des Artikels."
 
-#: ../misc/object-conditions/basics.rst:225
+#: ../misc/object-conditions/basics.rst:283
 msgid "All available"
 msgstr "Alle verfügbaren"
 
-#: ../misc/object-conditions/basics.rst:227
+#: ../misc/object-conditions/basics.rst:285
 msgid "article types."
 msgstr "Artikel-Typen."
 
-#: ../misc/object-conditions/basics.rst:228
+#: ../misc/object-conditions/basics.rst:286
+msgid "Updated at"
+msgstr "Aktualisiert am"
+
+#: ../misc/object-conditions/basics.rst:288
+msgid "Checks the last update of tickets where the user is the customer."
+msgstr ""
+"Prüft die letzte Aktualisierung von Tickets, bei denen der Benutzer der "
+"Kunde ist."
+
+#: ../misc/object-conditions/basics.rst:294
 msgid "Visibility"
 msgstr "Sichtbarkeit"
 
-#: ../misc/object-conditions/basics.rst:230
+#: ../misc/object-conditions/basics.rst:296
 msgid "Checks the visibility"
 msgstr "Prüft die Sichtbarkeit"
 
-#: ../misc/object-conditions/basics.rst:232
+#: ../misc/object-conditions/basics.rst:298
 msgid "of the article."
 msgstr "des Artikels."
 
-#: ../misc/object-conditions/basics.rst:235
+#: ../misc/object-conditions/basics.rst:301
 msgid "internal"
 msgstr "intern"
 
-#: ../misc/object-conditions/basics.rst:236
+#: ../misc/object-conditions/basics.rst:302
 msgid "public"
 msgstr "öffentlich"
 
-#: ../misc/object-conditions/basics.rst:239 ../system/objects/types.rst:116
+#: ../misc/object-conditions/basics.rst:305 ../system/objects/types.rst:116
 msgid "Text Field"
 msgstr "Textfeld"
 
-#: ../misc/object-conditions/basics.rst:241
+#: ../misc/object-conditions/basics.rst:307
 msgid ""
 "Checks if any field of type text contains a specific string. The configured "
 "\"Type\" of input fields has no impact on the available options."
@@ -21149,16 +21284,16 @@ msgstr ""
 "konfigurierte \"Typ\" von Eingabefeldern hat keinen Einfluss auf die "
 "verfügbaren Optionen."
 
-#: ../misc/object-conditions/basics.rst:244
-#: ../misc/object-conditions/basics.rst:268
-#: ../misc/object-conditions/basics.rst:279
-#: ../misc/object-conditions/basics.rst:290
-#: ../misc/object-conditions/basics.rst:307
-#: ../misc/object-conditions/basics.rst:348
-#: ../misc/object-conditions/basics.rst:395
-#: ../misc/object-conditions/basics.rst:406
-#: ../misc/object-conditions/basics.rst:435
-#: ../misc/object-conditions/basics.rst:446
+#: ../misc/object-conditions/basics.rst:310
+#: ../misc/object-conditions/basics.rst:334
+#: ../misc/object-conditions/basics.rst:345
+#: ../misc/object-conditions/basics.rst:356
+#: ../misc/object-conditions/basics.rst:373
+#: ../misc/object-conditions/basics.rst:418
+#: ../misc/object-conditions/basics.rst:467
+#: ../misc/object-conditions/basics.rst:478
+#: ../misc/object-conditions/basics.rst:507
+#: ../misc/object-conditions/basics.rst:518
 msgid "Available operators for matching:"
 msgstr "Verfügbare Operatoren für die Prüfung:"
 
@@ -21231,82 +21366,82 @@ msgstr ""
 "Prüft, ob der Text nicht mit dem angegebenen regulären Ausdruck "
 "übereinstimmt."
 
-#: ../misc/object-conditions/basics.rst:264 ../system/objects/types.rst:102
+#: ../misc/object-conditions/basics.rst:330 ../system/objects/types.rst:102
 msgid "Textarea Field"
 msgstr "Textbereich-Feld"
 
-#: ../misc/object-conditions/basics.rst:266
+#: ../misc/object-conditions/basics.rst:332
 msgid "Checks if any field of type textarea contains a specific string."
 msgstr ""
 "Prüft, ob ein Feld vom Typ Textbereich eine bestimmte Zeichenkette enthält."
 
-#: ../misc/object-conditions/basics.rst:270
+#: ../misc/object-conditions/basics.rst:336
 msgid "**contains**"
 msgstr "**enthält**"
 
-#: ../misc/object-conditions/basics.rst:271
+#: ../misc/object-conditions/basics.rst:337
 msgid "**contains not**"
 msgstr "**enthält nicht**"
 
-#: ../misc/object-conditions/basics.rst:272
-#: ../misc/object-conditions/basics.rst:283
-#: ../misc/object-conditions/basics.rst:298
-#: ../misc/object-conditions/basics.rst:399
-#: ../misc/object-conditions/basics.rst:439
+#: ../misc/object-conditions/basics.rst:338
+#: ../misc/object-conditions/basics.rst:349
+#: ../misc/object-conditions/basics.rst:364
+#: ../misc/object-conditions/basics.rst:471
+#: ../misc/object-conditions/basics.rst:511
 msgid "**has changed**"
 msgstr "**wurde verändert**"
 
-#: ../misc/object-conditions/basics.rst:275 ../system/objects/types.rst:14
+#: ../misc/object-conditions/basics.rst:341 ../system/objects/types.rst:14
 msgid "Boolean Field"
 msgstr "Boolean-Feld"
 
-#: ../misc/object-conditions/basics.rst:277
+#: ../misc/object-conditions/basics.rst:343
 msgid "Checks if any field of type boolean is true."
 msgstr "Prüft, ob ein Feld vom Typ Boolean wahr ist."
 
-#: ../misc/object-conditions/basics.rst:281
-#: ../misc/object-conditions/basics.rst:292
-#: ../misc/object-conditions/basics.rst:397
-#: ../misc/object-conditions/basics.rst:437
+#: ../misc/object-conditions/basics.rst:347
+#: ../misc/object-conditions/basics.rst:358
+#: ../misc/object-conditions/basics.rst:469
+#: ../misc/object-conditions/basics.rst:509
 msgid "**is**"
 msgstr "**ist**"
 
-#: ../misc/object-conditions/basics.rst:282
-#: ../misc/object-conditions/basics.rst:293
-#: ../misc/object-conditions/basics.rst:398
-#: ../misc/object-conditions/basics.rst:438
+#: ../misc/object-conditions/basics.rst:348
+#: ../misc/object-conditions/basics.rst:359
+#: ../misc/object-conditions/basics.rst:470
+#: ../misc/object-conditions/basics.rst:510
 msgid "**is not**"
 msgstr "**ist nicht**"
 
-#: ../misc/object-conditions/basics.rst:286 ../system/objects/types.rst:52
+#: ../misc/object-conditions/basics.rst:352 ../system/objects/types.rst:52
 msgid "Integer Field"
 msgstr "Zahlen-Feld"
 
-#: ../misc/object-conditions/basics.rst:288
+#: ../misc/object-conditions/basics.rst:354
 msgid "Checks if any field of type integer has a specific value."
 msgstr "Prüft, ob ein Zahlenfeld einen bestimmten Wert enthält oder nicht."
 
-#: ../misc/object-conditions/basics.rst:294
+#: ../misc/object-conditions/basics.rst:360
 msgid "**is less than**"
 msgstr "**ist kleiner als**"
 
-#: ../misc/object-conditions/basics.rst:295
+#: ../misc/object-conditions/basics.rst:361
 msgid "**is less than or equal to**"
 msgstr "**ist kleiner als oder gleich**"
 
-#: ../misc/object-conditions/basics.rst:296
+#: ../misc/object-conditions/basics.rst:362
 msgid "**is greater than**"
 msgstr "**ist größer als**"
 
-#: ../misc/object-conditions/basics.rst:297
+#: ../misc/object-conditions/basics.rst:363
 msgid "**is greater than or equal to**"
 msgstr "**ist größer als oder gleich**"
 
-#: ../misc/object-conditions/basics.rst:301 ../system/objects/types.rst:23
+#: ../misc/object-conditions/basics.rst:367 ../system/objects/types.rst:23
 msgid "Date Field"
 msgstr "Datumsfeld"
 
-#: ../misc/object-conditions/basics.rst:303
+#: ../misc/object-conditions/basics.rst:369
 msgid ""
 "Checks if a date is before or past (both absolute or relative) a specific "
 "point in time or time period. Relative operators allow you to define a time "
@@ -21316,6 +21451,14 @@ msgstr ""
 "liegt (sowohl absolut als auch relativ). Mit relativen Operatoren können Sie "
 "eine Zeitspanne in Sekunden, Minuten, Stunden, Tagen, Wochen, Monaten oder "
 "Jahren definieren."
+
+#: ../misc/object-conditions/basics.rst:0
+msgid "**today**:"
+msgstr "**heute**:"
+
+#: ../misc/object-conditions/basics.rst:0
+msgid "Matches if the date field's value is today."
+msgstr "Trifft zu, wenn der Wert des Datumsfelds heute ist."
 
 #: ../misc/object-conditions/basics.rst:0
 msgid "**before (absolute)**:"
@@ -21421,7 +21564,7 @@ msgstr "**wurde verändert**:"
 msgid "The field has been changed during a ticket update."
 msgstr "Das Feld wurde während einer Ticketaktualisierung geändert."
 
-#: ../misc/object-conditions/basics.rst:336
+#: ../misc/object-conditions/basics.rst:404
 msgid ""
 "To help you understand the time conditions of Zammad better, below diagram "
 "might also be helpful to you."
@@ -21429,11 +21572,11 @@ msgstr ""
 "Damit Sie die zeitlichen Bedingungen von Zammad besser verstehen, können Sie "
 "sich das folgende Diagramm anschauen."
 
-#: ../misc/object-conditions/basics.rst:342 ../system/objects/types.rst:36
+#: ../misc/object-conditions/basics.rst:412 ../system/objects/types.rst:36
 msgid "Date & Time Field"
 msgstr "Datum & Zeit-Feld"
 
-#: ../misc/object-conditions/basics.rst:344
+#: ../misc/object-conditions/basics.rst:414
 msgid ""
 "Checks if a date and time is before or past (both absolute or relative) a "
 "specific point in time or time period. Relative operators allow you to "
@@ -21444,6 +21587,10 @@ msgstr ""
 "oder Zeitraum liegt (sowohl absolut als auch relativ). Mit relativen "
 "Operatoren können Sie eine Zeitspanne in Sekunden, Minuten, Stunden, Tagen, "
 "Wochen, Monaten oder Jahren definieren."
+
+#: ../misc/object-conditions/basics.rst:0
+msgid "Matches if the date and time field's value is today."
+msgstr "Trifft zu, wenn der Wert des Datums-/Zeitfelds heute ist."
 
 #: ../misc/object-conditions/basics.rst:0
 msgid ""
@@ -21541,7 +21688,7 @@ msgstr ""
 "Diese Option ist nur für die Ticket-Eskalationszeit in Trigger-Bedingungen "
 "verfügbar."
 
-#: ../misc/object-conditions/basics.rst:385
+#: ../misc/object-conditions/basics.rst:457
 msgid ""
 "Have a look at the diagram above. It applies also for date & time but you "
 "additionally have hours and minutes on top to use."
@@ -21549,11 +21696,11 @@ msgstr ""
 "Sehen Sie sich das Diagramm oben an. Es gilt auch für Datum und Uhrzeit, "
 "aber Sie können zusätzlich Stunden und Minuten verwenden."
 
-#: ../misc/object-conditions/basics.rst:389 ../system/objects/types.rst:83
+#: ../misc/object-conditions/basics.rst:461 ../system/objects/types.rst:83
 msgid "Single Selection Field"
 msgstr "Einfachauswahl-Feld"
 
-#: ../misc/object-conditions/basics.rst:391
+#: ../misc/object-conditions/basics.rst:463
 msgid ""
 "Checks if selected field values match the attribute value. It allows you to "
 "select one or more values of the attribute in question. Selecting more than "
@@ -21564,11 +21711,11 @@ msgstr ""
 "Die Auswahl von mehr als einem Wert in der Bedingung wirkt wie eine \"ODER\"-"
 "Verknüpfung."
 
-#: ../misc/object-conditions/basics.rst:402 ../system/objects/types.rst:64
+#: ../misc/object-conditions/basics.rst:474 ../system/objects/types.rst:64
 msgid "Multiple Selection Field"
 msgstr "Mehrfachauswahl-Feld"
 
-#: ../misc/object-conditions/basics.rst:404
+#: ../misc/object-conditions/basics.rst:476
 msgid "Checks if selected field values match the attribute value(s)."
 msgstr ""
 "Prüft, ob die Werte des ausgewählten Feldes mit dem/den Attribut(en) "
@@ -21619,7 +21766,7 @@ msgstr ""
 "Trifft zu, wenn **keiner** der angegebenen Feldwerte vorhanden ist. Dies "
 "bedeutet \"keiner von\", nicht \"nicht alle von\"."
 
-#: ../misc/object-conditions/basics.rst:422
+#: ../misc/object-conditions/basics.rst:494
 msgid ""
 "In :doc:`core workflows </system/core-workflows>`, these operators have "
 "different semantics. See :ref:`core workflow condition operators <core-"
@@ -21633,11 +21780,11 @@ msgstr ""
 "examples>` . Beispielszenarien für die hier beschriebenen Operatoren finden "
 "Sie unter :ref:`multi-select-operator-examples` weiter unten."
 
-#: ../misc/object-conditions/basics.rst:430 ../system/objects/types.rst:135
+#: ../misc/object-conditions/basics.rst:502 ../system/objects/types.rst:135
 msgid "Single Tree Selection Field"
 msgstr "Einfach-Baumauswahl-Feld"
 
-#: ../misc/object-conditions/basics.rst:432
+#: ../misc/object-conditions/basics.rst:504
 msgid ""
 "Checks if a selected field value match the attribute value. Selecting more "
 "than one value in the condition will act like an \"OR\" clause."
@@ -21646,11 +21793,11 @@ msgstr ""
 "Auswahl von mehr als einem Wert in der Bedingung wirkt wie eine \"ODER\"-"
 "Verknüpfung."
 
-#: ../misc/object-conditions/basics.rst:442 ../system/objects/types.rst:149
+#: ../misc/object-conditions/basics.rst:514 ../system/objects/types.rst:149
 msgid "Multiple Tree Selection Field"
 msgstr "Mehrfach-Baumauswahl-Feld"
 
-#: ../misc/object-conditions/basics.rst:444
+#: ../misc/object-conditions/basics.rst:516
 msgid "Checks if selected field value(s) match the attribute value(s)."
 msgstr ""
 "Prüft, ob der/die ausgewählte(n) Feldwert(e) mit dem/den Attributwert(en) "
@@ -21672,23 +21819,23 @@ msgstr "**enthält alle nicht**"
 msgid "**contains one not**"
 msgstr "**enthält eins nicht**"
 
-#: ../misc/object-conditions/basics.rst:461
+#: ../misc/object-conditions/basics.rst:533
 msgid "Additional Information and Remarks"
 msgstr "Zusätzliche Informationen und Bemerkungen"
 
-#: ../misc/object-conditions/basics.rst:470
+#: ../misc/object-conditions/basics.rst:542
 msgid "Ticket context conditions do not support:"
 msgstr "Bedingungen im Ticket-Kontext unterstützen nicht:"
 
-#: ../misc/object-conditions/basics.rst:467
+#: ../misc/object-conditions/basics.rst:539
 msgid "regular expressions"
 msgstr "reguläre Ausdrücke"
 
-#: ../misc/object-conditions/basics.rst:468
+#: ../misc/object-conditions/basics.rst:540
 msgid "case sensitive string conditions"
 msgstr "Groß- und Kleinschreibung bei Zeichenketten"
 
-#: ../misc/object-conditions/basics.rst:469
+#: ../misc/object-conditions/basics.rst:541
 msgid ""
 "Basic conditions do not support the same attribute to be selected more than "
 "once"
@@ -21696,36 +21843,36 @@ msgstr ""
 "Die Standard-Bedingungen erlauben es nicht, dass dasselbe Attribut mehrmals "
 "ausgewählt werden kann"
 
-#: ../misc/object-conditions/basics.rst:478
+#: ../misc/object-conditions/basics.rst:550
 msgid "**has changed** conditions:"
 msgstr "**wurde verändert** Bedingungen:"
 
-#: ../misc/object-conditions/basics.rst:473
+#: ../misc/object-conditions/basics.rst:545
 msgid "Are only available for ticket attributes and don't affect:"
 msgstr ""
 "Sind nur für Ticket-Attribute verfügbar und haben keine Auswirkung auf:"
 
-#: ../misc/object-conditions/basics.rst:475
+#: ../misc/object-conditions/basics.rst:547
 msgid "Ticket articles attributes"
 msgstr "Ticket Artikel-Attribute"
 
-#: ../misc/object-conditions/basics.rst:476
+#: ../misc/object-conditions/basics.rst:548
 msgid "Organization attributes"
 msgstr "Organisationsattribute"
 
-#: ../misc/object-conditions/basics.rst:477
+#: ../misc/object-conditions/basics.rst:549
 msgid "User attributes"
 msgstr "Benutzerattribute"
 
-#: ../misc/object-conditions/basics.rst:478
+#: ../misc/object-conditions/basics.rst:550
 msgid "Group attributes"
 msgstr "Gruppenattribute"
 
-#: ../misc/object-conditions/basics.rst:491
+#: ../misc/object-conditions/basics.rst:563
 msgid "Differences in input fields:"
 msgstr "Unterschiede in den Eingabefeldern:"
 
-#: ../misc/object-conditions/basics.rst:481
+#: ../misc/object-conditions/basics.rst:553
 msgid ""
 "Please note that the input field for tokens doesn't support the comma as "
 "separator (as in the input field for tags). If you use the comma in the "
@@ -21735,7 +21882,7 @@ msgstr ""
 "nicht unterstützt (wie im Eingabefeld für Tags). Wenn Sie das Komma im Token-"
 "Eingabefeld verwenden, ist das Komma in Ihrem Token enthalten."
 
-#: ../misc/object-conditions/basics.rst:485
+#: ../misc/object-conditions/basics.rst:557
 msgid "**Example**:"
 msgstr "**Beispiel**:"
 
@@ -21743,7 +21890,7 @@ msgstr "**Beispiel**:"
 msgid "Example of comma usage in token input field"
 msgstr "Beispiel für die Verwendung eines Kommas im Token-Eingabefeld"
 
-#: ../misc/object-conditions/basics.rst:490
+#: ../misc/object-conditions/basics.rst:562
 msgid ""
 "``A`` added with enter/tab, ``B`` and ``C`` separated with comma (resulting "
 "in one token)."
@@ -21751,11 +21898,11 @@ msgstr ""
 "``A`` mit Enter/Tab hinzugefügt, ``B`` und ``C`` mit Komma getrennt (ergibt "
 "ein Token/Wort)."
 
-#: ../misc/object-conditions/basics.rst:496
+#: ../misc/object-conditions/basics.rst:568
 msgid "Multi-Select Operator Examples"
 msgstr "Beispiele für Mehrfachauswahl-Operatoren"
 
-#: ../misc/object-conditions/basics.rst:498
+#: ../misc/object-conditions/basics.rst:570
 msgid ""
 "The ``contains`` family of operators for multi-select fields compares two "
 "sets of values: the values currently in the field and the values specified "
@@ -21768,7 +21915,7 @@ msgstr ""
 "Bedingungswerte als orangefarbene Kreise und die Feldwerte als blaue Kreise "
 "dargestellt."
 
-#: ../misc/object-conditions/basics.rst:503
+#: ../misc/object-conditions/basics.rst:575
 msgid ""
 "Be aware that these operators behave **differently** in :doc:`core workflows "
 "</system/core-workflows>`. See :ref:`core workflow condition operators <core-"
@@ -21779,12 +21926,12 @@ msgstr ""
 "finden Sie unter :ref:`Core Workflow Bedingungs-Operatoren <core-workflow-"
 "condition-examples>`."
 
-#: ../misc/object-conditions/basics.rst:509
+#: ../misc/object-conditions/basics.rst:581
 #: ../system/core-workflows/condition-operators.rst:165
 msgid "Example 1: Condition A, B - Field A, B, C"
 msgstr "Beispiel 1: Bedingung A, B – Feld A, B, C"
 
-#: ../misc/object-conditions/basics.rst:511
+#: ../misc/object-conditions/basics.rst:583
 #: ../system/core-workflows/condition-operators.rst:167
 msgid ""
 "In this scenario, the field holds the values A, B and C, while the condition "
@@ -21793,7 +21940,7 @@ msgstr ""
 "In diesem Szenario enthält das Feld die Werte A, B und C, während die "
 "Bedingung die Werte A und B abfragt."
 
-#: ../misc/object-conditions/basics.rst:517
+#: ../misc/object-conditions/basics.rst:589
 #: ../system/core-workflows/condition-operators.rst:173
 msgid ""
 "Venn diagram of condition values A, B and field values A, B, C. A and B are "
@@ -21802,17 +21949,17 @@ msgstr ""
 "Venn-Diagramm der Bedingungswerte A, B und der Feldwerte A, B, C. A und B "
 "befinden sich in beiden Kreisen, C nur im Feld-Kreis."
 
-#: ../misc/object-conditions/basics.rst:517
+#: ../misc/object-conditions/basics.rst:589
 #: ../system/core-workflows/condition-operators.rst:173
 msgid "Condition values ``A, B`` overlap with field values ``A, B, C``."
 msgstr ""
 "Die Bedingungswerte ``A, B`` überschneiden sich mit den Feldwerten ``A, B, "
 "C``."
 
-#: ../misc/object-conditions/basics.rst:524
-#: ../misc/object-conditions/basics.rst:558
-#: ../misc/object-conditions/basics.rst:595
-#: ../misc/object-conditions/basics.rst:627
+#: ../misc/object-conditions/basics.rst:596
+#: ../misc/object-conditions/basics.rst:630
+#: ../misc/object-conditions/basics.rst:667
+#: ../misc/object-conditions/basics.rst:699
 #: ../system/core-workflows/condition-operators.rst:21
 #: ../system/core-workflows/condition-operators.rst:141
 #: ../system/core-workflows/condition-operators.rst:180
@@ -21822,10 +21969,10 @@ msgstr ""
 msgid "Operator"
 msgstr "Operator"
 
-#: ../misc/object-conditions/basics.rst:525
-#: ../misc/object-conditions/basics.rst:559
-#: ../misc/object-conditions/basics.rst:596
-#: ../misc/object-conditions/basics.rst:628
+#: ../misc/object-conditions/basics.rst:597
+#: ../misc/object-conditions/basics.rst:631
+#: ../misc/object-conditions/basics.rst:668
+#: ../misc/object-conditions/basics.rst:700
 #: ../system/core-workflows/condition-operators.rst:181
 #: ../system/core-workflows/condition-operators.rst:221
 #: ../system/core-workflows/condition-operators.rst:264
@@ -21833,10 +21980,10 @@ msgstr "Operator"
 msgid "Matches?"
 msgstr "Treffer"
 
-#: ../misc/object-conditions/basics.rst:526
-#: ../misc/object-conditions/basics.rst:560
-#: ../misc/object-conditions/basics.rst:597
-#: ../misc/object-conditions/basics.rst:629
+#: ../misc/object-conditions/basics.rst:598
+#: ../misc/object-conditions/basics.rst:632
+#: ../misc/object-conditions/basics.rst:669
+#: ../misc/object-conditions/basics.rst:701
 #: ../system/core-workflows/condition-operators.rst:182
 #: ../system/core-workflows/condition-operators.rst:222
 #: ../system/core-workflows/condition-operators.rst:265
@@ -21844,30 +21991,30 @@ msgstr "Treffer"
 msgid "Why"
 msgstr "Warum"
 
-#: ../misc/object-conditions/basics.rst:529
+#: ../misc/object-conditions/basics.rst:601
 #: ../system/core-workflows/condition-operators.rst:185
 msgid "``A`` and ``B`` are in both sets (OR logic)."
 msgstr "``A`` und ``B`` gehören zu beiden Mengen (OR-Logik)."
 
-#: ../misc/object-conditions/basics.rst:532
+#: ../misc/object-conditions/basics.rst:604
 #: ../system/core-workflows/condition-operators.rst:191
 msgid "Both ``A`` and ``B`` are present (AND logic)."
 msgstr "Sowohl ``A`` als auch ``B`` sind vorhanden (AND-Logik)."
 
-#: ../misc/object-conditions/basics.rst:535
+#: ../misc/object-conditions/basics.rst:607
 msgid "All condition values are present in the field."
 msgstr "Alle Bedingungswerte sind im Feld vorhanden."
 
-#: ../misc/object-conditions/basics.rst:538
+#: ../misc/object-conditions/basics.rst:610
 msgid "The field has values in common with the condition."
 msgstr "Das Feld weist gemeinsame Werte mit der Bedingung auf."
 
-#: ../misc/object-conditions/basics.rst:541
+#: ../misc/object-conditions/basics.rst:613
 #: ../system/core-workflows/condition-operators.rst:203
 msgid "Example 2: Condition A, B, C - Field C, D"
 msgstr "Beispiel 2: Bedingung A, B, C – Feld C, D"
 
-#: ../misc/object-conditions/basics.rst:543
+#: ../misc/object-conditions/basics.rst:615
 #: ../system/core-workflows/condition-operators.rst:205
 msgid ""
 "In this scenario, the field holds the values C and D. The condition value C "
@@ -21876,7 +22023,7 @@ msgstr ""
 "In diesem Szenario enthält das Feld die Werte C und D. Der Bedingungswert C "
 "ist im Feld vorhanden, während A und B nicht vorhanden sind."
 
-#: ../misc/object-conditions/basics.rst:550
+#: ../misc/object-conditions/basics.rst:622
 #: ../system/core-workflows/condition-operators.rst:212
 msgid ""
 "Venn diagram of condition values A, B, C and field values C, D.\n"
@@ -21885,7 +22032,7 @@ msgstr ""
 "Venn-Diagramm der Bedingungswerte A, B, C und der Feldwerte C, D.\n"
 "Nur C befindet sich in beiden Kreisen."
 
-#: ../misc/object-conditions/basics.rst:550
+#: ../misc/object-conditions/basics.rst:622
 #: ../system/core-workflows/condition-operators.rst:212
 msgid ""
 "Condition values ``A, B, C`` partially overlap with field values ``C, D``."
@@ -21893,26 +22040,26 @@ msgstr ""
 "Die Bedingungswerte ``A, B, C`` überschneiden sich teilweise mit den "
 "Feldwerten ``C, D``."
 
-#: ../misc/object-conditions/basics.rst:563
+#: ../misc/object-conditions/basics.rst:635
 #: ../system/core-workflows/condition-operators.rst:225
 msgid "``C`` is in both sets (OR logic)."
 msgstr "``C`` gehört zu beiden Mengen (OR-Logik)."
 
-#: ../misc/object-conditions/basics.rst:566
+#: ../misc/object-conditions/basics.rst:638
 #: ../system/core-workflows/condition-operators.rst:231
 msgid "Only ``C`` of the three condition values is present."
 msgstr "Nur ``C`` aus den drei Bedingungswerten ist vorhanden."
 
-#: ../misc/object-conditions/basics.rst:569
-#: ../misc/object-conditions/basics.rst:606
+#: ../misc/object-conditions/basics.rst:641
+#: ../misc/object-conditions/basics.rst:678
 msgid "``A`` and ``B`` are missing from the field."
 msgstr "``A`` und ``B`` fehlen in dem Feld."
 
-#: ../misc/object-conditions/basics.rst:572
+#: ../misc/object-conditions/basics.rst:644
 msgid "``C`` is in both the field and the condition."
 msgstr "``C`` kommt sowohl im Feld als auch in der Bedingung vor."
 
-#: ../misc/object-conditions/basics.rst:574
+#: ../misc/object-conditions/basics.rst:646
 msgid ""
 "This partial overlap is where the two \"not\" operators part ways: "
 "``contains all not`` matches because a single condition value is missing, "
@@ -21925,12 +22072,12 @@ msgstr ""
 "Übereinstimmung ergibt, da der eine gemeinsame Wert ausreicht, um die "
 "Übereinstimmung zu verhindern."
 
-#: ../misc/object-conditions/basics.rst:580
+#: ../misc/object-conditions/basics.rst:652
 #: ../system/core-workflows/condition-operators.rst:248
 msgid "Example 3: Condition A, B - Field C, D"
 msgstr "Beispiel 3: Bedingung A, B – Feld C, D"
 
-#: ../misc/object-conditions/basics.rst:582
+#: ../misc/object-conditions/basics.rst:654
 #: ../system/core-workflows/condition-operators.rst:250
 msgid ""
 "In this scenario, the field holds the values C and D, which have nothing in "
@@ -21939,7 +22086,7 @@ msgstr ""
 "In diesem Szenario enthält das Feld die Werte C und D, die sich nicht mit "
 "den Bedingungswerten A und B überschneiden."
 
-#: ../misc/object-conditions/basics.rst:588
+#: ../misc/object-conditions/basics.rst:660
 #: ../system/core-workflows/condition-operators.rst:256
 msgid ""
 "Venn diagram of condition values A, B and field values C, D. The two circles "
@@ -21948,37 +22095,37 @@ msgstr ""
 "Venn-Diagramm der Bedingungswerte A, B und der Feldwerte C, D. Die beiden "
 "Kreise überschneiden sich nicht."
 
-#: ../misc/object-conditions/basics.rst:588
+#: ../misc/object-conditions/basics.rst:660
 #: ../system/core-workflows/condition-operators.rst:256
 msgid "Condition values ``A, B`` have no overlap with field values ``C, D``."
 msgstr ""
 "Die Bedingungswerte ``A, B`` überschneiden sich nicht mit den Feldwerten "
 "``C, D``."
 
-#: ../misc/object-conditions/basics.rst:600
+#: ../misc/object-conditions/basics.rst:672
 #: ../system/core-workflows/condition-operators.rst:268
 msgid "No value is in both sets."
 msgstr "Kein Wert ist in beiden Mengen enthalten."
 
-#: ../misc/object-conditions/basics.rst:603
+#: ../misc/object-conditions/basics.rst:675
 #: ../system/core-workflows/condition-operators.rst:274
 msgid "Neither ``A`` nor ``B`` is present."
 msgstr "Weder ``A`` noch ``B`` ist vorhanden."
 
-#: ../misc/object-conditions/basics.rst:609
-#: ../misc/object-conditions/basics.rst:641
+#: ../misc/object-conditions/basics.rst:681
+#: ../misc/object-conditions/basics.rst:713
 #: ../system/core-workflows/condition-operators.rst:159
 #: ../system/core-workflows/condition-operators.rst:161
 #: ../system/core-workflows/condition-operators.rst:283
 msgid "The field has no value in common with the condition."
 msgstr "Das Feld weist keinen gemeinsamen Wert mit der Bedingung auf."
 
-#: ../misc/object-conditions/basics.rst:612
+#: ../misc/object-conditions/basics.rst:684
 #: ../system/core-workflows/condition-operators.rst:288
 msgid "Example 4: Condition A, B - Field is empty"
 msgstr "Beispiel 4: Bedingung A, B – Feld ist leer"
 
-#: ../misc/object-conditions/basics.rst:614
+#: ../misc/object-conditions/basics.rst:686
 #: ../system/core-workflows/condition-operators.rst:290
 msgid ""
 "In this scenario, the field holds no values at all, while the condition asks "
@@ -21987,7 +22134,7 @@ msgstr ""
 "In diesem Szenario enthält das Feld überhaupt keine Werte, während die "
 "Bedingung die Werte A und B abfragt."
 
-#: ../misc/object-conditions/basics.rst:620
+#: ../misc/object-conditions/basics.rst:692
 #: ../system/core-workflows/condition-operators.rst:296
 msgid ""
 "Venn diagram of condition values A, B and an empty field. The two circles do "
@@ -21996,31 +22143,31 @@ msgstr ""
 "Venn-Diagramm der Bedingungswerte A, B und eines leeren Feldes. Die beiden "
 "Kreise überschneiden sich nicht."
 
-#: ../misc/object-conditions/basics.rst:620
+#: ../misc/object-conditions/basics.rst:692
 #: ../system/core-workflows/condition-operators.rst:296
 msgid "The field holds no values at all."
 msgstr "Das Feld enthält überhaupt keine Werte."
 
-#: ../misc/object-conditions/basics.rst:632
-#: ../misc/object-conditions/basics.rst:635
+#: ../misc/object-conditions/basics.rst:704
+#: ../misc/object-conditions/basics.rst:707
 #: ../system/core-workflows/condition-operators.rst:308
 #: ../system/core-workflows/condition-operators.rst:314
 msgid "No value is present."
 msgstr "Es ist kein Wert vorhanden."
 
-#: ../misc/object-conditions/basics.rst:638
+#: ../misc/object-conditions/basics.rst:710
 msgid "No condition value is present in the field."
 msgstr "Kein Wert aus der Bedingung ist im Feld vorhanden."
 
-#: ../misc/object-conditions/basics.rst:646
+#: ../misc/object-conditions/basics.rst:718
 msgid "Regex"
 msgstr "Regex"
 
-#: ../misc/object-conditions/basics.rst:651
+#: ../misc/object-conditions/basics.rst:723
 msgid "Regex support"
 msgstr "Regex-Unterstützung"
 
-#: ../misc/object-conditions/basics.rst:649
+#: ../misc/object-conditions/basics.rst:721
 msgid ""
 "**matches regex** and **does not match regex** are supported only in "
 "Triggers, Time Accounting selector, Postmaster Filters, Automatic ticket "
@@ -22030,11 +22177,11 @@ msgstr ""
 "der Auswahl für die Zeiterfassung, Email-Filtern, automatischer Ticket-"
 "Zuweisung und Core Workflows unterstützt."
 
-#: ../misc/object-conditions/basics.rst:656
+#: ../misc/object-conditions/basics.rst:728
 msgid "\"Old\" style ``regex:...`` conditions"
 msgstr "\"Alte\" ``regex:...`` Bedingungen"
 
-#: ../misc/object-conditions/basics.rst:654
+#: ../misc/object-conditions/basics.rst:726
 msgid ""
 "If you update your Zammad from 6.0 or prior and you have already conditions "
 "with **contains** or **contains not** including a regex filter (i.e. "
@@ -27027,7 +27174,7 @@ msgid ""
 "tenant."
 msgstr ""
 "**Single tenant only**: Anmeldung beschränkt auf Benutzer (oder Gäste) in "
-"Ihrem eigenen Tenant."
+"Ihrem eigenen Mandanten."
 
 #: ../settings/security/third-party/microsoft.rst:23
 msgid ""
@@ -27035,7 +27182,7 @@ msgid ""
 "sign in."
 msgstr ""
 "**Multiple Entra ID tenants**: Ermöglicht Benutzern in beliebigen Microsoft "
-"Entra-Tenants die Anmeldung."
+"Entra-Mandanten die Anmeldung."
 
 #: ../settings/security/third-party/microsoft.rst:25
 msgid ""
@@ -27044,7 +27191,7 @@ msgid ""
 "(e.g. Skype, Xbox), to sign in."
 msgstr ""
 "**Any Entra ID tenant + personal Microsoft accounts**: Ermöglicht Benutzern "
-"in beliebigen Microsoft Entra-Tenants sowie Benutzern mit persönlichen "
+"in beliebigen Microsoft Entra-Mandanten sowie Benutzern mit persönlichen "
 "Microsoft-Konten (z.B. Skype, Xbox) die Anmeldung."
 
 #: ../settings/security/third-party/microsoft.rst:30
@@ -27224,13 +27371,14 @@ msgid ""
 "email domain** to make Zammad insist on that signal before it links a "
 "Microsoft login to an existing Zammad user by email address."
 msgstr ""
-"In Multi-Tenant-Umgebungen (``/common``) kann jeder, der sich anmeldet, eine "
-"E-Mail-Adresse aus einer beliebigen Domain angeben. Microsoft signalisiert "
-"über den Claim ``xms_edov`` (\"email domain owner verified\") im ID-Token, "
-"ob die Domäne dieser Adresse für den Tenant des Kontos verifiziert ist. "
-"Aktivieren Sie **Erfordert eine verifizierte E-Mail-Domain**, damit Zammad "
-"diese Kennzeichnung prüft, bevor eine Microsoft-Anmeldung über die E-Mail-"
-"Adresse mit einem bestehenden Zammad-Benutzer verknüpft wird."
+"In Umgebungen mit mehreren Mandanten (``/common``) kann jeder, der sich "
+"anmeldet, eine E-Mail-Adresse aus einer beliebigen Domain angeben. Microsoft "
+"signalisiert über den Claim ``xms_edov`` (\"email domain owner verified\") "
+"im ID-Token, ob die Domäne dieser Adresse für den Mandanten des Kontos "
+"verifiziert ist. Aktivieren Sie **Erfordert eine verifizierte E-Mail-"
+"Domain**, damit Zammad diese Kennzeichnung prüft, bevor eine Microsoft-"
+"Anmeldung über die E-Mail-Adresse mit einem bestehenden Zammad-Benutzer "
+"verknüpft wird."
 
 #: ../settings/security/third-party/microsoft.rst:101
 msgid ""
@@ -43733,9 +43881,6 @@ msgstr "Zeigt die aktuelle Zammad-Version Ihrer Instanz an."
 #~ "Diese Einstellung hilft dem Benutzer, indem sie einen Tag hervorhebt, der "
 #~ "dem aktuellen Datum plus der Differenz entspricht. Das Feld wird *nicht* "
 #~ "vorausgefüllt."
-
-#~ msgid "Date & time field"
-#~ msgstr "Datum & Zeit-Feld"
 
 #~ msgid "Provides a date and time picker – does not allow default values"
 #~ msgstr ""
