@@ -1178,7 +1178,7 @@ msgstr ""
 #: ../channels/email/filters.rst:96
 #: ../manage/groups/settings.rst:129
 #: ../manage/macros.rst:66
-#: ../manage/organizations/index.rst:163
+#: ../manage/organizations/index.rst:173
 #: ../manage/roles/index.rst:89
 #: ../manage/roles/permissions.rst:21
 #: ../manage/roles/permissions.rst:49
@@ -1216,7 +1216,7 @@ msgstr ""
 #: ../channels/email/filters.rst:103
 #: ../manage/groups/settings.rst:150
 #: ../manage/macros.rst:72
-#: ../manage/organizations/index.rst:178
+#: ../manage/organizations/index.rst:188
 #: ../manage/overviews.rst:0
 #: ../manage/report-profiles.rst:59
 #: ../manage/roles/index.rst:94
@@ -8978,7 +8978,7 @@ msgstr ""
 msgid "User details can be set in the **New/Edit Organization** dialog."
 msgstr ""
 
-#: ../manage/organizations/index.rst:126
+#: ../manage/organizations/index.rst:136
 msgid "Ticket sharing"
 msgstr ""
 
@@ -8987,54 +8987,54 @@ msgid "Selects which users of the organization can see and update the tickets of
 msgstr ""
 
 #: ../manage/organizations/index.rst:62
-msgid "**None** (default): users see and update their own tickets only."
+msgid "**None** (default): users see and update their own tickets only. A typical use is an organization that only groups customers, for example a company whose departments handle their tickets independently of each other."
 msgstr ""
 
-#: ../manage/organizations/index.rst:63
-msgid "**Per role**: users holding one of the selected roles see and update the tickets of all other members. The picker offers the active roles with ``ticket.customer``, each with the number of this organization's members holding it, for example ``Customer (12)``."
+#: ../manage/organizations/index.rst:65
+msgid "**Per role**: users in a selected role see and update all tickets of the whole organization. All selected roles form one single group, so a member of one role also sees the tickets of the members in the other selected roles. The picker offers the active roles with ``ticket.customer``, each with the number of this organization's members holding it, for example ``Customer (12)``. A typical use is an organization whose support staff works as one team, while the other employees only see their own tickets."
 msgstr ""
 
-#: ../manage/organizations/index.rst:67
-msgid "**Per member**: the selected members see and update the tickets of all other members. The picker offers the primary and secondary members of the organization. The desktop and mobile apps offer a search among the members instead of a full list."
+#: ../manage/organizations/index.rst:72
+msgid "**Per member**: only the selected members form the group. They see and update all tickets of the whole organization. The picker offers the primary and secondary members of the organization. The desktop and mobile apps offer a search among the members instead of a full list. A typical use is a small team or a single coordinator, for which roles would be too broad."
 msgstr ""
 
-#: ../manage/organizations/index.rst:71
-msgid "**Everyone**: every member sees and updates the tickets of all other members. This replaces the former *Shared organization* option with the value ``yes``."
+#: ../manage/organizations/index.rst:78
+msgid "**Everyone**: every member sees and updates all tickets of the whole organization. This replaces the former *Shared organization* option with the value ``yes``. A typical use is a small company in which everybody answers tickets."
 msgstr ""
 
-#: ../manage/organizations/index.rst:75
-msgid "Neither picker is required, and an empty selection grants nothing. A role or member that no longer qualifies stays in the list and grants nothing, for example a role that was deactivated or lost ``ticket.customer``, or a member who left the organization. Switching the mode discards the selection of the other mode. Zammad records changes of the mode and of the selections in the history of the organization."
-msgstr ""
-
-#: ../manage/organizations/index.rst:82
-msgid "Only users with the ``admin.organization`` permission see the mode and the pickers and can change them. Agents without it see neither, and saving an organization leaves its ticket sharing untouched."
-msgstr ""
-
-#: ../manage/organizations/index.rst:86
-msgid "Organizations that existed before this setting was introduced migrate automatically: ``yes`` becomes *Everyone*, ``no`` becomes *None*. New organizations, including the example organization of a new installation, start with *None*."
+#: ../manage/organizations/index.rst:83
+msgid "Members who are not part of the group see their own tickets only. Neither picker is required, and an empty selection grants nothing. A role or member that no longer qualifies stays in the list and grants nothing, for example a role that was deactivated or lost ``ticket.customer``, or a member who left the organization. Switching the mode discards the selection of the other mode. Zammad records changes of the mode and of the selections in the history of the organization."
 msgstr ""
 
 #: ../manage/organizations/index.rst:91
+msgid "Only users with the ``admin.organization`` permission see the mode and the pickers and can change them. Agents without it see neither, and saving an organization leaves its ticket sharing untouched. The members of the organization cannot change the setting themselves."
+msgstr ""
+
+#: ../manage/organizations/index.rst:96
+msgid "Organizations that existed before this setting was introduced migrate automatically: ``yes`` becomes *Everyone*, ``no`` becomes *None*. New organizations, including the example organization of a new installation, start with *None*."
+msgstr ""
+
+#: ../manage/organizations/index.rst:101
 msgid "Users can belong to a primary and a secondary organization, and both count for the ticket sharing: the role picker counts the members of both relations, the member picker offers both, and Zammad grants access through both."
 msgstr ""
 
-#: ../manage/organizations/index.rst:98
+#: ../manage/organizations/index.rst:108
 msgid "Wider ticket visibility can cause serious issues if you have e.g. human resources working in the same Zammad instance. Ticket sharing usually is relevant for support companies with fairly big customers and support contingents."
 msgstr ""
 
-#: ../manage/organizations/index.rst:103
+#: ../manage/organizations/index.rst:113
 msgid "Users with a ticket sharing grant also get access to the overviews that are reserved for shared organizations, such as the seeded **My Organization Tickets** overview. Learn more on :doc:`/manage/overviews`."
 msgstr ""
 
-#: ../manage/organizations/index.rst:107
+#: ../manage/organizations/index.rst:117
 msgid "The organization list shows a **Ticket sharing** column, and the search offers a **Shared organizations** shortcut with the query ``sharing_mode:(per_role OR per_member OR everyone)``."
 msgstr ""
 
-#: ../manage/organizations/index.rst:111
+#: ../manage/organizations/index.rst:121
 msgid "Conditions in overviews, triggers, SLAs, scheduler jobs, core workflows, report profiles and other settings offer **Ticket sharing** with the four modes. Conditions that were stored on the former *Shared organization* attribute are migrated automatically."
 msgstr ""
 
-#: ../manage/organizations/index.rst:116
+#: ../manage/organizations/index.rst:126
 msgid "If you want to provide ticket access to agents, please see the :ref:`permission-guide`."
 msgstr ""
 
@@ -9043,39 +9043,39 @@ msgid "Screenshot showing \"My Organization Tickets\" overview with tickets\n"
 "belonging to all organization members"
 msgstr ""
 
-#: ../manage/organizations/index.rst:125
+#: ../manage/organizations/index.rst:135
 msgid "Members of an organization with a ticket sharing grant have access to organization based overviews"
 msgstr ""
 
-#: ../manage/organizations/index.rst:134
+#: ../manage/organizations/index.rst:144
 msgid "Domain based assignment"
 msgstr ""
 
-#: ../manage/organizations/index.rst:129
+#: ../manage/organizations/index.rst:139
 msgid "Activating domain based assignment will cause Zammad to automatically add *newly created* users to said organization. This can greatly reduce your maintenance effort and is seen as workaround for not being able to map organizations via LDAP."
 msgstr ""
 
-#: ../manage/organizations/index.rst:134
+#: ../manage/organizations/index.rst:144
 msgid "The default value on creation dialogs is ``no``"
 msgstr ""
 
-#: ../manage/organizations/index.rst:143
+#: ../manage/organizations/index.rst:153
 msgid "Domain"
 msgstr ""
 
-#: ../manage/organizations/index.rst:137
+#: ../manage/organizations/index.rst:147
 msgid "Add the email domain of the organization with this option. It's being used on user creation to determine the assignment. This option belongs to domain based assignment and is required if set to ``yes``."
 msgstr ""
 
-#: ../manage/organizations/index.rst:141
+#: ../manage/organizations/index.rst:151
 msgid "Currently, Zammad allows *one* domain per organization. You may also want to ensure to not use free mailer domains like ``gmail.com`` for these assignments."
 msgstr ""
 
-#: ../manage/organizations/index.rst:156
+#: ../manage/organizations/index.rst:166
 msgid "VIP"
 msgstr ""
 
-#: ../manage/organizations/index.rst:146
+#: ../manage/organizations/index.rst:156
 msgid "This flag is a way for your team to indicate high-status organizations. Just as with customers, you can set up special :doc:`/manage/trigger`, :doc:`/manage/scheduler` jobs, :doc:`/manage/slas`, and :doc:`/manage/overviews` just for VIPs."
 msgstr ""
 
@@ -9083,28 +9083,28 @@ msgstr ""
 msgid "Ticket view showing a VIP organization's avatar with a crown on it"
 msgstr ""
 
-#: ../manage/organizations/index.rst:156
+#: ../manage/organizations/index.rst:166
 msgid "VIP organizations are displayed with a crown above their avatars."
 msgstr ""
 
-#: ../manage/organizations/index.rst:159
+#: ../manage/organizations/index.rst:169
 #: ../manage/users/index.rst:108
 msgid "Notes are visible to all staff members, **including agents**."
 msgstr ""
 
-#: ../manage/organizations/index.rst:161
+#: ../manage/organizations/index.rst:171
 msgid "Are you using the **Note** field to keep track of specific organization individual information? Consider creating a separate field for this! Learn more in the :doc:`/system/objects` section."
 msgstr ""
 
-#: ../manage/organizations/index.rst:166
+#: ../manage/organizations/index.rst:176
 msgid "Disabling this flag is a soft alternative to deleting an organization. So what's the difference?"
 msgstr ""
 
-#: ../manage/organizations/index.rst:169
+#: ../manage/organizations/index.rst:179
 msgid "There is no way to restore a deleted organization; inactive organizations can be reactivated at any time."
 msgstr ""
 
-#: ../manage/organizations/index.rst:172
+#: ../manage/organizations/index.rst:182
 msgid "Inactive organizations still appear in search results:"
 msgstr ""
 
@@ -9112,7 +9112,7 @@ msgstr ""
 msgid "An inactive organization displayed in a quick search list"
 msgstr ""
 
-#: ../manage/organizations/index.rst:178
+#: ../manage/organizations/index.rst:188
 msgid "A slashed-out 🏢 icon indicates an inactive organization. In other cases, inactive organizations are grayed out."
 msgstr ""
 

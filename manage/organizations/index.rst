@@ -59,20 +59,29 @@ Ticket sharing
    its other members. It applies to primary and secondary members alike, and
    users always see and update their own tickets.
 
-   - **None** (default): users see and update their own tickets only.
-   - **Per role**: users holding one of the selected roles see and update the
-     tickets of all other members. The picker offers the active roles with
-     ``ticket.customer``, each with the number of this organization's members
-     holding it, for example ``Customer (12)``.
-   - **Per member**: the selected members see and update the tickets of all
-     other members. The picker offers the primary and secondary members of
-     the organization. The desktop and mobile apps offer a search among the
-     members instead of a full list.
-   - **Everyone**: every member sees and updates the tickets of all other
-     members. This replaces the former *Shared organization* option with the
-     value ``yes``.
+   - **None** (default): users see and update their own tickets only. A typical
+     use is an organization that only groups customers, for example a company
+     whose departments handle their tickets independently of each other.
+   - **Per role**: users in a selected role see and update all tickets of the
+     whole organization. All selected roles form one single group, so a member
+     of one role also sees the tickets of the members in the other selected
+     roles. The picker offers the active roles with ``ticket.customer``, each
+     with the number of this organization's members holding it, for example
+     ``Customer (12)``. A typical use is an organization whose support staff
+     works as one team, while the other employees only see their own tickets.
+   - **Per member**: only the selected members form the group. They see and
+     update all tickets of the whole organization. The picker offers the
+     primary and secondary members of the organization. The desktop and mobile
+     apps offer a search among the members instead of a full list. A typical
+     use is a small team or a single coordinator, for which roles would be too
+     broad.
+   - **Everyone**: every member sees and updates all tickets of the whole
+     organization. This replaces the former *Shared organization* option with
+     the value ``yes``. A typical use is a small company in which everybody
+     answers tickets.
 
-   Neither picker is required, and an empty selection grants nothing. A role
+   Members who are not part of the group see their own tickets only. Neither
+   picker is required, and an empty selection grants nothing. A role
    or member that no longer qualifies stays in the list and grants nothing,
    for example a role that was deactivated or lost ``ticket.customer``, or a
    member who left the organization. Switching the mode discards the
@@ -81,7 +90,8 @@ Ticket sharing
 
    Only users with the ``admin.organization`` permission see the mode and the
    pickers and can change them. Agents without it see neither, and saving an
-   organization leaves its ticket sharing untouched.
+   organization leaves its ticket sharing untouched. The members of the
+   organization cannot change the setting themselves.
 
    Organizations that existed before this setting was introduced migrate
    automatically: ``yes`` becomes *Everyone*, ``no`` becomes *None*. New
