@@ -394,6 +394,151 @@ msgid ""
 "creates tickets with generic titles (e.g. from a web form)."
 msgstr ""
 
+#: ../ai/article-translation.rst:2
+msgid "Article Translation"
+msgstr ""
+
+#: ../ai/article-translation.rst:4
+msgid ""
+"Zammad can translate the articles of a ticket for your agents. An agent "
+"picks a target language out of the languages active in your instance and "
+"Zammad translates the article with the configured translation service. "
+"Configure the feature under *AI > Article Translation*, which requires the "
+"``admin.ai_assistance_translation`` permission."
+msgstr ""
+
+#: ../ai/article-translation.rst:10
+msgid ""
+"You can translate with your AI provider, with DeepL or with LibreTranslate. "
+"DeepL and LibreTranslate are integrations and are configured under *System > "
+"Integrations*. Exactly one translation service is active at a time, and all "
+"of them share the article settings described below. Zammad stores every "
+"translation it produced, so an unchanged article is not sent to the "
+"translation service again for the same target language."
+msgstr ""
+
+#: ../ai/article-translation.rst:18
+msgid "Activating the Service"
+msgstr ""
+
+#: ../ai/article-translation.rst:20
+msgid ""
+"Turn on the switch next to the page title to activate article translation. "
+"The switch enables the service together with the article translation, "
+"including the settings described below. Turning it off disables article "
+"translation for your agents, while the settings themselves stay as they are. "
+"The AI provider, DeepL and LibreTranslate each have their own switch, and "
+"only one of them can be on. If another service is active, Zammad asks for "
+"confirmation before it switches: the dialog names both services and points "
+"out that the configuration and the logs of the other one are kept, so "
+"switching back later needs no new entries."
+msgstr ""
+
+#: ../ai/article-translation.rst:31
+msgid "AI Provider"
+msgstr ""
+
+#: ../ai/article-translation.rst:33
+msgid ""
+"The AI service translates with the AI provider configured "
+"under :doc:`Providers <provider>`. Without a configured provider, a warning "
+"at the top of the page reminds you to set one up first. To send the "
+"translation requests to a different provider connection than the default "
+"one, use the ``Provider`` button in the page header. It works like the per-"
+"feature routing of the other AI features, see :ref:`per-feature-provider-"
+"config`, and is only visible to admins with the ``admin.ai_provider`` "
+"permission. The ``Legal Information`` button next to it opens a note about "
+"the limits of AI generated content, for example that the results need a "
+"human review."
+msgstr ""
+
+#: ../ai/article-translation.rst:46
+msgid "Article Settings"
+msgstr ""
+
+#: ../ai/article-translation.rst:48
+msgid ""
+"Below the service configuration, all three pages show the same block with "
+"the settings that apply to every translation service. Zammad keeps them once "
+"for all services instead of per service, so DeepL and LibreTranslate show "
+"the very values you set here, and switching the active service keeps them. "
+"Only the credentials and the switch belong to a single service."
+msgstr ""
+
+#: ../ai/article-translation.rst:55
+msgid "Whole Ticket Translation"
+msgstr ""
+
+#: ../ai/article-translation.rst:57
+msgid ""
+"Turn on **Allow translation of all articles at once** to let agents "
+"translate a whole ticket in one step. An agent who may use it turns the "
+"whole ticket translation on in a ticket, and from then on every ticket the "
+"agent opens is translated at once until it is turned off again."
+msgstr ""
+
+#: ../ai/article-translation.rst:62
+msgid ""
+"The switch decides whether agents may use the whole ticket translation at "
+"all, the **Available for the following roles** field restricts it on top. "
+"Roles you move to the left may use it, roles that stay on the right may not. "
+"Without a selection, every agent may use it."
+msgstr ""
+
+#: ../ai/article-translation.rst:67
+msgid ""
+"Be careful with this setting, because it can result in a large number of "
+"translation calls and additional costs. Individual articles can be "
+"translated by every agent regardless of this setting and the selected roles."
+msgstr ""
+
+#: ../ai/article-translation.rst:72
+msgid "Language Detection"
+msgstr ""
+
+#: ../ai/article-translation.rst:74
+msgid ""
+"If the article language detection is turned off in :ref:`the ticket settings "
+"<ticket_articles>`, a warning appears above these settings. The whole ticket "
+"translation skips articles that are already in the target language or in a "
+"language the agent excluded, which needs the detected language. Without "
+"language detection those articles are translated as well."
+msgstr ""
+
+#: ../ai/article-translation.rst:81
+msgid "DeepL and LibreTranslate"
+msgstr ""
+
+#: ../ai/article-translation.rst:83
+msgid ""
+"Pick a dedicated machine translation service if you prefer one over the AI "
+"provider. Both are configured under *System > Integrations* and use the same "
+"article settings block, so you configure them in the same way as described "
+"here."
+msgstr ""
+
+#: ../ai/article-translation.rst:88
+msgid ":doc:`DeepL </system/integrations/deepl>`"
+msgstr ""
+
+#: ../ai/article-translation.rst:89
+msgid ":doc:`LibreTranslate </system/integrations/libre_translate>`"
+msgstr ""
+
+#: ../ai/article-translation.rst:92 ../system/integrations/deepl.rst:38
+#: ../system/integrations/libre_translate.rst:40
+msgid "Feedback"
+msgstr ""
+
+#: ../ai/article-translation.rst:94
+msgid ""
+"Agents can rate a translation with a thumbs up or a thumbs down and add a "
+"comment to explain a negative rating. The feedback of the AI provider is "
+"part of :doc:`Feedback & Logs <feedback-and-logs>`, together with the "
+"requests sent to the AI provider. DeepL and LibreTranslate have their own "
+"feedback report and recent logs on their integration pages."
+msgstr ""
+
 #: ../ai/feedback-and-logs.rst:2
 msgid "Feedback & Logs"
 msgstr ""
@@ -438,7 +583,9 @@ msgstr ""
 #: ../ai/feedback-and-logs.rst:28
 #: ../system/integrations/checkmk/admin-settings.rst:32
 #: ../system/integrations/cti/includes/recent-logs.include.rst:2
+#: ../system/integrations/deepl.rst:31
 #: ../system/integrations/ldap/index.rst:164
+#: ../system/integrations/libre_translate.rst:33
 msgid "Recent Logs"
 msgstr ""
 
@@ -691,7 +838,7 @@ msgid "Screenshot shows the dialog for adding or editing a provider"
 msgstr ""
 
 #: ../ai/provider.rst:73 ../channels/email/accounts/account-setup.rst:122
-#: ../misc/object-conditions/basics.rst:238 ../system/objects.rst:158
+#: ../misc/object-conditions/basics.rst:296 ../system/objects.rst:158
 msgid "Type"
 msgstr ""
 
@@ -876,6 +1023,7 @@ msgid ""
 msgstr ""
 
 #: ../ai/provider.rst:139 ../manage/knowledge-base.rst:139
+#: ../system/integrations/libre_translate.rst:17
 msgid "URL"
 msgstr ""
 
@@ -1535,7 +1683,7 @@ msgstr ""
 #: ../manage/groups/settings.rst:129 ../manage/macros.rst:66
 #: ../manage/organizations/index.rst:120 ../manage/roles/index.rst:89
 #: ../manage/roles/permissions.rst:21 ../manage/roles/permissions.rst:49
-#: ../manage/roles/permissions.rst:241 ../manage/roles/permissions.rst:311
+#: ../manage/roles/permissions.rst:244 ../manage/roles/permissions.rst:314
 #: ../manage/scheduler.rst:165 ../manage/webhook/add.rst:131
 #: ../misc/variables.rst:102 ../system/core-workflows/learn-by-example.rst:37
 #: ../system/core-workflows/learn-by-example.rst:92
@@ -1920,8 +2068,8 @@ msgstr ""
 #: ../channels/email/accounts/account-setup.rst:73
 #: ../channels/email/accounts/secondary-addresses.rst:39
 #: ../channels/email/index.rst:2 ../channels/form.rst:21
-#: ../misc/object-conditions/basics.rst:112
-#: ../misc/object-conditions/basics.rst:115 ../system/objects/types.rst:123
+#: ../misc/object-conditions/basics.rst:111
+#: ../misc/object-conditions/basics.rst:114 ../system/objects/types.rst:123
 msgid "Email"
 msgstr ""
 
@@ -1945,7 +2093,7 @@ msgstr ""
 #: ../channels/email/accounts/account-setup.rst:76
 #: ../channels/email/accounts/account-setup.rst:136
 #: ../channels/email/accounts/account-setup.rst:234
-#: ../channels/email/accounts/email-notification.rst:34
+#: ../channels/email/accounts/email-notification.rst:38
 #: ../manage/webhook/add.rst:66 ../settings/security/password.rst:2
 msgid "Password"
 msgstr ""
@@ -1953,7 +2101,7 @@ msgstr ""
 #: ../channels/email/accounts/account-setup.rst:76
 #: ../channels/email/accounts/account-setup.rst:136
 #: ../channels/email/accounts/account-setup.rst:232
-#: ../channels/email/accounts/email-notification.rst:34
+#: ../channels/email/accounts/email-notification.rst:38
 msgid "Your account password."
 msgstr ""
 
@@ -2042,7 +2190,7 @@ msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:127
 #: ../channels/email/accounts/account-setup.rst:224
-#: ../channels/email/accounts/email-notification.rst:25
+#: ../channels/email/accounts/email-notification.rst:29
 msgid "Host"
 msgstr ""
 
@@ -2057,8 +2205,10 @@ msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:133
 #: ../channels/email/accounts/account-setup.rst:229
-#: ../channels/email/accounts/email-notification.rst:31
-#: ../misc/object-conditions/basics.rst:27 ../system/sessions.rst:18
+#: ../channels/email/accounts/email-notification.rst:35
+#: ../misc/object-conditions/basics.rst:27
+#: ../misc/object-conditions/basics.rst:211
+#: ../misc/object-conditions/basics.rst:247 ../system/sessions.rst:18
 msgid "User"
 msgstr ""
 
@@ -2122,7 +2272,7 @@ msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:160
 #: ../channels/email/accounts/account-setup.rst:239
-#: ../channels/email/accounts/email-notification.rst:39
+#: ../channels/email/accounts/email-notification.rst:43
 msgid "Port"
 msgstr ""
 
@@ -2293,12 +2443,12 @@ msgid "Configuration dialog of email channel outbound"
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:221
-#: ../channels/email/accounts/email-notification.rst:22
+#: ../channels/email/accounts/email-notification.rst:26
 msgid "Send mails via"
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:218
-#: ../channels/email/accounts/email-notification.rst:22
+#: ../channels/email/accounts/email-notification.rst:23
 msgid "Choose from **SMTP** and **local MTA** (e.g. Sendmail)."
 msgstr ""
 
@@ -2309,12 +2459,12 @@ msgid ""
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:224
-#: ../channels/email/accounts/email-notification.rst:25
+#: ../channels/email/accounts/email-notification.rst:29
 msgid "Your email server's hostname or IP address (e.g. ``smtp.gmail.com``)."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:227
-#: ../channels/email/accounts/email-notification.rst:28
+#: ../channels/email/accounts/email-notification.rst:32
 msgid "Your account login/username."
 msgstr ""
 
@@ -2324,17 +2474,17 @@ msgid "Leave blank to use the same value from incoming account setup."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:237
-#: ../channels/email/accounts/email-notification.rst:37
+#: ../channels/email/accounts/email-notification.rst:41
 msgid "Your email server's port (usually ``587`` or ``465``)."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:239
-#: ../channels/email/accounts/email-notification.rst:39
+#: ../channels/email/accounts/email-notification.rst:43
 msgid "Zammad will detect and enable SSL/STARTTLS support automatically."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:251
-#: ../channels/email/accounts/email-notification.rst:42
+#: ../channels/email/accounts/email-notification.rst:77
 msgid "Verification"
 msgstr ""
 
@@ -2391,9 +2541,9 @@ msgid "Otherwise, the agents in this group will not be able to send e-mails."
 msgstr ""
 
 #: ../channels/email/accounts/account-setup.rst:282
-#: ../channels/google/basic-setup.rst:173
+#: ../channels/google/basic-setup.rst:231
 #: ../channels/microsoft365/accounts/account-setup.rst:161
-#: ../channels/whatsapp/setup.rst:131
+#: ../channels/microsoft365/hve.rst:95 ../channels/whatsapp/setup.rst:131
 #: ../settings/security/third-party/saml.rst:175
 #: ../system/integrations/cti/includes/troubleshooting.include.rst:2
 #: ../system/integrations/github.rst:28 ../system/integrations/gitlab.rst:35
@@ -2430,20 +2580,78 @@ msgstr ""
 #: ../channels/email/accounts/email-notification.rst:13
 msgid ""
 "Use the **Email Notification** panel to configure how Zammad dispatches "
-"these notifications."
+"these notifications. Exactly one delivery method is active at a time."
 msgstr ""
 
 #: ../channels/email/accounts/email-notification.rst:None
 msgid "Screenshots shows email notification channel editing"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:30
+#: ../channels/email/accounts/email-notification.rst:25
+msgid ""
+"A delivery through a Google or Microsoft 365 account is added on the page of "
+"the matching channel, see :ref:`email-notification-provider` below."
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:34
 msgid ""
 "The “From:” address on system notifications can be configured "
 "under :doc:`Channels > Email > Settings > Notification Sender <../settings>`."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:44
+#: ../channels/email/accounts/email-notification.rst:48
+msgid "Mail Provider Sign-In"
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:50
+msgid ""
+"Besides SMTP and the local MTA, Zammad can deliver its system notifications "
+"through a Google Workspace or Microsoft 365 mailbox. Such a delivery method "
+"signs in at the provider with OAuth and is set up on the page of the "
+"matching channel:"
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:55
+msgid ":ref:`Google <google-system-notifications>`"
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:56
+msgid ":ref:`Microsoft 365 IMAP <microsoft365-system-notifications>`"
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:57
+msgid ":ref:`Microsoft 365 Graph <microsoft365-graph-system-notifications>`"
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:58
+msgid ":doc:`High Volume Email (HVE) </channels/microsoft365/hve>`"
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:60
+msgid ""
+"The panel shows the delivery method that is currently active, on the Email "
+"page as well as on the three provider pages. Only the active method is "
+"listed, so the Email page is the way back to SMTP and the local MTA: click "
+"``Edit``, select the protocol and confirm. Zammad fills in the settings that "
+"are saved for it and keeps them while a provider delivers the notifications. "
+"To use a provider again, sign in again on the page of its channel."
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:67
+msgid ""
+"Each page asks for the permission of its channel. The Email page needs "
+"``admin.channel_email``, the three provider pages need "
+"``admin.channel_google``, ``admin.channel_microsoft365`` or "
+"``admin.channel_microsoft_graph``. The panel needs no further permission, so "
+"an admin who may open a provider page also sees a delivery method that "
+"another channel set up."
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:74
+msgid "On SaaS instances, notifications always come from the system address."
+msgstr ""
+
+#: ../channels/email/accounts/email-notification.rst:79
 msgid ""
 "Before the configuration is saved, Zammad sends a test email through your "
 "server to ``verify-external-smtp-sending@discard.zammad.org``, which "
@@ -2453,27 +2661,29 @@ msgid ""
 "saved."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:53
+#: ../channels/email/accounts/email-notification.rst:88
 #, fuzzy
 msgid "Internal-Only Email Servers"
 msgstr "General"
 
-#: ../channels/email/accounts/email-notification.rst:55
+#: ../channels/email/accounts/email-notification.rst:90
 msgid ""
 "Some email servers only deliver to recipients inside your organization, for "
 "example Microsoft 365 High Volume Email (HVE) accounts or a relay which is "
 "restricted to your own domains. Such a server refuses the test email to the "
-"external address, although host, port and login are correct."
+"external address, although host, port and login are correct. High Volume "
+"Email accounts can also be connected with OAuth, see :doc:`Notification "
+"Delivery via High Volume Email </channels/microsoft365/hve>`."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:60
+#: ../channels/email/accounts/email-notification.rst:98
 msgid ""
 "If your server was reached and the login worked, but the test email was "
 "refused, Zammad shows the reply of your server and asks: **Does this email "
 "server only deliver to internal recipients?**"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:64
+#: ../channels/email/accounts/email-notification.rst:102
 msgid ""
 "Answer with **Yes** to verify the server with a recipient of your choice. "
 "The field **Custom verification email** appears, pre-filled with your own "
@@ -2482,7 +2692,7 @@ msgid ""
 "check only and is not stored."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:70
+#: ../channels/email/accounts/email-notification.rst:108
 msgid ""
 "The configuration is saved only if your server accepts the email to this "
 "address. If it is refused as well, you see the reply of your server again "
@@ -2490,14 +2700,14 @@ msgid ""
 "an accepted test email."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:75
+#: ../channels/email/accounts/email-notification.rst:113
 msgid ""
 "A notification channel verified this way is saved as internal-only. The "
 "**Email Notification** panel shows this as **Internal email server: yes**. A "
 "server which passed the usual check has no such line."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:79
+#: ../channels/email/accounts/email-notification.rst:117
 msgid ""
 "An internal-only email server may fail to deliver password reset, new device "
 "and similar system emails to recipients outside your organization, for "
@@ -2506,17 +2716,17 @@ msgid ""
 "recipient, the email is not delivered."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:85
+#: ../channels/email/accounts/email-notification.rst:123
 msgid ""
 "Only use an internal-only email server if everybody who needs these emails "
 "has an address your server delivers to."
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:88
+#: ../channels/email/accounts/email-notification.rst:126
 msgid "🤔 **This looks familiar... Where have I seen it before?**"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:90
+#: ../channels/email/accounts/email-notification.rst:128
 msgid "This configuration step was part of the Getting Started wizard:"
 msgstr ""
 
@@ -2526,7 +2736,7 @@ msgid ""
 "notifications"
 msgstr ""
 
-#: ../channels/email/accounts/email-notification.rst:97
+#: ../channels/email/accounts/email-notification.rst:135
 msgid ""
 "The wizard verifies your server in the same way and asks the same question "
 "for an internal-only email server."
@@ -3371,7 +3581,7 @@ msgstr ""
 #: ../channels/email/filters.rst:207 ../manage/trigger.rst:54
 #: ../manage/trigger.rst:108
 #: ../manage/webhook/examples/generic-notifications-trigger.rst:32
-#: ../misc/object-conditions/basics.rst:66 ../system/audit-logs.rst:66
+#: ../misc/object-conditions/basics.rst:65 ../system/audit-logs.rst:66
 #: ../system/core-workflows/how-do-they-work.rst:60
 #: ../system/core-workflows/learn-by-example.rst:58
 #: ../system/core-workflows/learn-by-example.rst:113
@@ -4030,7 +4240,7 @@ msgid ""
 msgstr ""
 
 #: ../channels/email/index.rst:73 ../channels/email/index.rst:33
-msgid "Check the ✍️ :doc:`/misc/composer`."
+msgid "Check the ✍️ :ref:`composer settings <ticket_articles>`."
 msgstr ""
 
 #: ../channels/email/index.rst:78 ../channels/email/index.rst:39
@@ -4074,14 +4284,14 @@ msgstr ""
 #: ../channels/email/settings.rst:10
 msgid ""
 "Some email-related settings are ticket-based settings, which is why they can "
-"be found in the :doc:`/misc/composer`."
+"be found in the :ref:`composer settings <ticket_articles>`."
 msgstr ""
 
 #: ../channels/email/settings.rst:14
 msgid "List of Settings"
 msgstr ""
 
-#: ../channels/email/settings.rst:23
+#: ../channels/email/settings.rst:27
 msgid ""
 "Notification Sender: Default value ``Notification Master "
 "<noreply@#{config.fqdn}>``"
@@ -4101,54 +4311,61 @@ msgid ""
 "(also affects customers)."
 msgstr ""
 
-#: ../channels/email/settings.rst:53
+#: ../channels/email/settings.rst:25
+msgid ""
+"While a Google or Microsoft 365 account delivers the system notifications, a "
+"note below the setting names what that provider needs for another sender "
+"address, see :ref:`Mail Provider Sign-In <email-notification-provider>`."
+msgstr ""
+
+#: ../channels/email/settings.rst:57
 msgid "Additional follow-up detection: Default value ``Subject & References``"
 msgstr ""
 
-#: ../channels/email/settings.rst:26
+#: ../channels/email/settings.rst:30
 msgid ""
 "Adjust how Zammad checks if an incoming email is a follow-up or not. If you "
 "disable all checks, Zammad only checks if a matching ticket hook & number is "
 "present in the subject."
 msgstr ""
 
-#: ../channels/email/settings.rst:33
+#: ../channels/email/settings.rst:37
 msgid "Subject & References"
 msgstr ""
 
-#: ../channels/email/settings.rst:31
+#: ../channels/email/settings.rst:35
 msgid ""
 "Checks subject and message IDs of emails and searches for initial ticket "
 "articles with the same subject and message ID. When both are matching, it is "
 "considered as a follow-up."
 msgstr ""
 
-#: ../channels/email/settings.rst:37
+#: ../channels/email/settings.rst:41
 #, fuzzy
 msgid "References"
 msgstr "Malas experiencias"
 
-#: ../channels/email/settings.rst:36
+#: ../channels/email/settings.rst:40
 msgid ""
 "Additionally checks if a message ID from email matches an existing article."
 msgstr ""
 
-#: ../channels/email/settings.rst:42
+#: ../channels/email/settings.rst:46
 msgid "Attachment"
 msgstr ""
 
-#: ../channels/email/settings.rst:40
+#: ../channels/email/settings.rst:44
 msgid ""
 "Additionally checks attachments of emails. Useful if you often get emails "
 "forwarded as attachments and want to have them in existing tickets, if there "
 "is a reference included in an attached email."
 msgstr ""
 
-#: ../channels/email/settings.rst:49
+#: ../channels/email/settings.rst:53
 msgid "Body"
 msgstr ""
 
-#: ../channels/email/settings.rst:45
+#: ../channels/email/settings.rst:49
 msgid ""
 "Additionally checks the body of emails. If there is a ticket identifier "
 "(ticket hook & number) in the body, it is considered as a follow-up. Useful "
@@ -4157,48 +4374,48 @@ msgid ""
 "reference."
 msgstr ""
 
-#: ../channels/email/settings.rst:51
+#: ../channels/email/settings.rst:55
 msgid ""
 "Please note that activating additional checks can lead to false detection. "
 "In production environments, you should change this setting very carefully "
 "and monitor the behavior afterwards."
 msgstr ""
 
-#: ../channels/email/settings.rst:57
+#: ../channels/email/settings.rst:61
 msgid "Maximum Email Size: Default value ``10 MB``"
 msgstr ""
 
-#: ../channels/email/settings.rst:56
+#: ../channels/email/settings.rst:60
 msgid ""
 "Defines the maximum allowed size of an email Zammad fetches. Zammad will not "
 "fetch larger emails (*including attachments!*)."
 msgstr ""
 
-#: ../channels/email/settings.rst:73
+#: ../channels/email/settings.rst:77
 msgid "Send postmaster mail if mail too large: Default value ``yes (enabled)``"
 msgstr ""
 
-#: ../channels/email/settings.rst:65 ../channels/email/settings.rst:94
+#: ../channels/email/settings.rst:69 ../channels/email/settings.rst:98
 msgid "Option set to ``yes``"
 msgstr ""
 
-#: ../channels/email/settings.rst:61
+#: ../channels/email/settings.rst:65
 msgid ""
 "This setting will cause Zammad to automatically reply to emails that exceed "
 "the above email size limit with a postmaster style email. It tells the "
 "sender that you have not received their email."
 msgstr ""
 
-#: ../channels/email/settings.rst:65
+#: ../channels/email/settings.rst:69
 msgid ""
 "Nevertheless, Zammad will remove the email from the mailbox (if enabled)."
 msgstr ""
 
-#: ../channels/email/settings.rst:73 ../channels/email/settings.rst:97
+#: ../channels/email/settings.rst:77 ../channels/email/settings.rst:101
 msgid "Option set to ``no``"
 msgstr ""
 
-#: ../channels/email/settings.rst:68
+#: ../channels/email/settings.rst:72
 msgid ""
 "If the option is set to no, Zammad will not reply to emails that are too "
 "big. Your customer will **not notice** that the email was too large! "
@@ -4206,182 +4423,182 @@ msgid ""
 "that it can't fetch a too large email."
 msgstr ""
 
-#: ../channels/email/settings.rst:73
+#: ../channels/email/settings.rst:77
 msgid "Learn more about :doc:`/system/monitoring`."
 msgstr ""
 
-#: ../channels/email/settings.rst:87
+#: ../channels/email/settings.rst:91
 msgid "Sender based on Reply-To header: Default value ``not set (-)``"
 msgstr ""
 
-#: ../channels/email/settings.rst:76
+#: ../channels/email/settings.rst:80
 msgid ""
 "This setting decides how Zammad should recognize its customers from emails "
 "that contain a ``Reply-To`` header. This comes in useful if you're working "
 "with contact forms that need to use reply to headers."
 msgstr ""
 
-#: ../channels/email/settings.rst:82
+#: ../channels/email/settings.rst:86
 msgid "Option set to ``Take reply-to header as sender/from of email.``"
 msgstr ""
 
-#: ../channels/email/settings.rst:81
+#: ../channels/email/settings.rst:85
 msgid ""
 "This setting will overwrite the initial ``FROM`` to the value used in "
 "``Reply-To`` completely."
 msgstr ""
 
-#: ../channels/email/settings.rst:87
+#: ../channels/email/settings.rst:91
 msgid ""
 "Option set to ``-`` or ``Take Reply-To header as sender/from of email and "
 "use the real name of origin from.``"
 msgstr ""
 
-#: ../channels/email/settings.rst:85
+#: ../channels/email/settings.rst:89
 msgid ""
 "This setting will partially overwrite the initial ``FROM``. It uses the "
 "email address from the ``Reply-To`` header and uses the given name of the "
 "``FROM`` header, if given."
 msgstr ""
 
-#: ../channels/email/settings.rst:97
+#: ../channels/email/settings.rst:101
 msgid ""
 "Customer selection based on sender and receiver list: Default value ``yes``"
 msgstr ""
 
-#: ../channels/email/settings.rst:90
+#: ../channels/email/settings.rst:94
 msgid ""
 "This option decides how Zammad should react if an agent sends an email to it."
 msgstr ""
 
-#: ../channels/email/settings.rst:93
+#: ../channels/email/settings.rst:97
 msgid ""
 "The first user / email address from the recipient list will be used as the "
 "ticket customer."
 msgstr ""
 
-#: ../channels/email/settings.rst:97
+#: ../channels/email/settings.rst:101
 msgid "The agent will be set as ticket customer."
 msgstr ""
 
-#: ../channels/email/settings.rst:107
+#: ../channels/email/settings.rst:111
 msgid "Block Notifications"
 msgstr ""
 
-#: ../channels/email/settings.rst:100
+#: ../channels/email/settings.rst:104
 msgid ""
 "With the regex that can be defined here, you can ensure not to send any "
 "notifications to specific systems. By default this especially affects "
 "typical system addresses which can't receive emails anyway."
 msgstr ""
 
-#: ../channels/email/settings.rst:104
+#: ../channels/email/settings.rst:108
 msgid ""
 "The default value is: ``(mailer-daemon|postmaster|abuse|root|noreply|noreply."
 "+?|no-reply|no-reply.+?)@.+?``"
 msgstr ""
 
-#: ../channels/email/settings.rst:134
+#: ../channels/email/settings.rst:138
 msgid ""
 "Sender Format: Default value ``Agent Name + FromSeparator + System Address "
 "Display Name``"
 msgstr ""
 
-#: ../channels/email/settings.rst:110
+#: ../channels/email/settings.rst:114
 msgid ""
 "This configures the display name used in the ``FROM`` header of mails Zammad "
 "sends."
 msgstr ""
 
-#: ../channels/email/settings.rst:113
+#: ../channels/email/settings.rst:117
 msgid ""
 "This does not affect notification mails (to agents) and password reset "
 "mails. Emails that are not sent by agents (e.g. trigger-based notifications) "
 "will always fallback to ``System Address Display Name`` if needed."
 msgstr ""
 
-#: ../channels/email/settings.rst:122
+#: ../channels/email/settings.rst:126
 msgid ""
 "Option set to ``Agent Name + FromSeparator + System Address Display Name``"
 msgstr ""
 
-#: ../channels/email/settings.rst:119
+#: ../channels/email/settings.rst:123
 msgid ""
 "This will cause Zammad to set the ``FROM`` header to agent name and the "
 "channel's display name, divided by a separator (configured below)."
 msgstr ""
 
-#: ../channels/email/settings.rst:122
+#: ../channels/email/settings.rst:126
 msgid "Example: ``Christopher Miller via Chrispresso Inc.``."
 msgstr ""
 
-#: ../channels/email/settings.rst:128
+#: ../channels/email/settings.rst:132
 msgid "Option set to ``System Address Display Name``"
 msgstr ""
 
-#: ../channels/email/settings.rst:125
+#: ../channels/email/settings.rst:129
 msgid ""
 "This will cause Zammad to always use the display name of the used channel in "
 "the ``FROM`` header."
 msgstr ""
 
-#: ../channels/email/settings.rst:128
+#: ../channels/email/settings.rst:132
 msgid "Example: ``Chrispresso Inc.``"
 msgstr ""
 
-#: ../channels/email/settings.rst:134
+#: ../channels/email/settings.rst:138
 msgid "Option set to ``Agent Name``"
 msgstr ""
 
-#: ../channels/email/settings.rst:131
+#: ../channels/email/settings.rst:135
 msgid "Zammad will use the agent's name which is very personal."
 msgstr ""
 
-#: ../channels/email/settings.rst:133
+#: ../channels/email/settings.rst:137
 msgid ""
 "If you want to remove the ticket reference from the subject, you can learn "
 "more in :doc:`Settings > Ticket </settings/ticket>`."
 msgstr ""
 
-#: ../channels/email/settings.rst:138
+#: ../channels/email/settings.rst:142
 msgid "Sender Format Separator: Default value ``via``"
 msgstr ""
 
-#: ../channels/email/settings.rst:137
+#: ../channels/email/settings.rst:141
 msgid ""
 "This can be a string you can freely choose. It divides the agent's name and "
 "the display name of the channel whenever needed."
 msgstr ""
 
-#: ../channels/email/settings.rst:144
+#: ../channels/email/settings.rst:148
 msgid "Ticket Subject Forward: Default value ``FWD``"
 msgstr ""
 
-#: ../channels/email/settings.rst:141
+#: ../channels/email/settings.rst:145
 msgid ""
 "The above string will be used on the subject if you forward an email from "
 "Zammad."
 msgstr ""
 
-#: ../channels/email/settings.rst:144 ../channels/email/settings.rst:150
+#: ../channels/email/settings.rst:148 ../channels/email/settings.rst:154
 msgid "``:`` will be automatically appended to the above string."
 msgstr ""
 
-#: ../channels/email/settings.rst:150
+#: ../channels/email/settings.rst:154
 msgid "Ticket Subject Reply: Default value ``RE``"
 msgstr ""
 
-#: ../channels/email/settings.rst:147
+#: ../channels/email/settings.rst:151
 msgid ""
 "The above string will be used on the subject if you reply to an email from "
 "Zammad."
 msgstr ""
 
-#: ../channels/email/settings.rst:161
+#: ../channels/email/settings.rst:165
 msgid "Ticket Subject Size: Default value ``110``"
 msgstr ""
 
-#: ../channels/email/settings.rst:153
+#: ../channels/email/settings.rst:157
 msgid ""
 "This setting enforces a maximum length for subjects when replying. If the "
 "subject you're using for your reply is too long, Zammad will automatically "
@@ -4389,21 +4606,21 @@ msgid ""
 "subject."
 msgstr ""
 
-#: ../channels/email/settings.rst:158
+#: ../channels/email/settings.rst:162
 msgid ""
 "This does *not* limit ticket titles within the UI, just the subjects when "
 "replying to an email."
 msgstr ""
 
-#: ../channels/email/settings.rst:161
+#: ../channels/email/settings.rst:165
 msgid "Example: ``RE: Test somew[...] [Ticket#123456]``"
 msgstr ""
 
-#: ../channels/email/settings.rst:164
+#: ../channels/email/settings.rst:168
 msgid "Enhanced Settings"
 msgstr ""
 
-#: ../channels/email/settings.rst:166
+#: ../channels/email/settings.rst:170
 msgid ""
 "Some less relevant settings can be changed via rails console if needed. As "
 "an example, Zammad allows you to send all outgoing communication to a BCC "
@@ -4416,7 +4633,7 @@ msgstr ""
 msgid "Signatures"
 msgstr ""
 
-#: ../channels/email/signatures.rst:9 ../misc/object-conditions/basics.rst:482
+#: ../channels/email/signatures.rst:9 ../misc/object-conditions/basics.rst:554
 #: ../system/monitoring.rst:9
 #, fuzzy
 msgid "General"
@@ -5145,7 +5362,7 @@ msgid "Default value"
 msgstr ""
 
 #: ../channels/form.rst:250 ../manage/public-links.rst:43
-#: ../misc/object-conditions/basics.rst:63 ../misc/variables.rst:101
+#: ../misc/object-conditions/basics.rst:62 ../misc/variables.rst:101
 #: ../system/core-workflows/condition-operators.rst:22
 #: ../system/objects/permissions.rst:36 ../system/subscription.rst:196
 msgid "Description"
@@ -5338,7 +5555,7 @@ msgid ""
 msgstr ""
 
 #: ../channels/google/basic-setup.rst:43
-#: ../channels/microsoft365-graph/accounts.rst:124
+#: ../channels/microsoft365-graph/accounts.rst:127
 #: ../system/integrations/exchange.rst:118
 msgid "Add Account"
 msgstr ""
@@ -5475,45 +5692,142 @@ msgid ""
 "removed entirely after 7 days."
 msgstr ""
 
+#: ../channels/google/basic-setup.rst:175
+#: ../channels/microsoft365-graph/accounts.rst:207
+#: ../channels/microsoft365/accounts.rst:42 ../misc/system-notifications.rst:2
+#: ../system/integrations/pgp.rst:93 ../system/integrations/smime.rst:117
+msgid "System Notifications"
+msgstr ""
+
 #: ../channels/google/basic-setup.rst:177
+msgid ""
+"On self-hosted installations, a Google Workspace mailbox can also deliver "
+"Zammad's system notifications, such as ticket assignments, password resets "
+"and invitations. The sign-in uses the OAuth app of the Google channel and "
+"creates a delivery method of its own. Zammad neither reads nor changes the "
+"mailboxes of the Google channel with it."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:183
+msgid ""
+"The consent screen asks for the same permissions as the account sign-in, "
+"because Google accepts the SMTP sign-in only with the full mail scope "
+"``https://mail.google.com/``."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:187
+msgid ""
+"Go to *Channels > Google Email* and find the **Email Notification** panel "
+"below the account list."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:189
+msgid "Click ``Add Google notifications``."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:190
+msgid ""
+"Confirm with ``Sign in with Google``. Google asks for the account and the "
+"permissions. Your current delivery method stays in place until the sign-in "
+"has succeeded."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:193
+#: ../channels/microsoft365-graph/accounts.rst:227
+#: ../channels/microsoft365/accounts.rst:62
+msgid "After the sign-in, Zammad asks for the sender address, see below."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:195
+msgid ""
+"A mailbox has sending limits, and Google can delay or reject notifications "
+"once a busy system reaches them. Use a different mailbox than the one that "
+"sends ticket emails to your customers. For application mail, Google offers "
+"its Workspace SMTP relay service instead. Notifications sent from a mailbox "
+"may also be filtered more often."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:201
+msgid ""
+"Zammad has no setup of its own for the Workspace SMTP relay service. Enter "
+"it as an SMTP server in the **Email Notification** panel on the Email page, "
+"see :doc:`email notifications </channels/email/accounts/email-notification>`."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:206
+#: ../channels/microsoft365-graph/accounts.rst:259
+#: ../channels/microsoft365/accounts.rst:91
+#, fuzzy
+msgid "Notification Sender"
+msgstr "Configuración"
+
+#: ../channels/google/basic-setup.rst:208
+msgid ""
+"After the sign-in, Zammad suggests the address of the connected mailbox, "
+"with the product name as the display name. Zammad keeps the current sender "
+"as long as the mailbox may send from it. If the mailbox refuses that sender, "
+"Zammad switches to the mailbox address right away; the dialog still lets you "
+"change the sender. To send from another address, add it as a send-as alias "
+"in Google first. Otherwise Google sends the notifications from the mailbox "
+"address."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:216
+#: ../channels/microsoft365-graph/accounts.rst:269
+#: ../channels/microsoft365/accounts.rst:102
+msgid "Reauthenticating"
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:218
+msgid ""
+"The panel shows the delivery method with its protocol, the mailbox and the "
+"sender address. If the connection fails, for example because the consent was "
+"revoked, the mailbox was deleted or Google throttled the notifications, the "
+"panel shows the error in a red box below the delivery method. "
+"``Reauthenticate Google notifications`` repeats the sign-in."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:224
+msgid ""
+"To switch back to SMTP or the local MTA, open the **Email Notification** "
+"panel on the Email page and click ``Edit``. Select the protocol and confirm. "
+"Zammad fills in the settings that are saved for it and keeps them while the "
+"Google mailbox delivers the notifications. To return to the Google delivery, "
+"sign in again with ``Add Google notifications`` on this page."
+msgstr ""
+
+#: ../channels/google/basic-setup.rst:235
 msgid "My OAuth credentials stopped working"
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:176
+#: ../channels/google/basic-setup.rst:234
 msgid ""
 "Did you recently change your Google password? Google invalidates all your "
 "OAuth tokens whenever you change it."
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:191
+#: ../channels/google/basic-setup.rst:244
 msgid "How to use the Gmail account for outgoing system notifications?"
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:180
+#: ../channels/google/basic-setup.rst:238
 msgid ""
 "On **subscription/cloud-hosted instances**, you can't do that. Notifications "
 "will always come from “Notification Master <noreply\\@your.zammad.domain>”."
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:184
+#: ../channels/google/basic-setup.rst:242
 msgid ""
-"On **self-hosted instances**, we still don't recommend it. Using a Gmail "
-"account for automated, outgoing messages is risky: users who exceed Google's "
-"`email sending limits <https://support.google.com/a/answer/166852>`_ can "
-"have their accounts suspended."
+"On **self-hosted instances**, connect the mailbox in the **Email "
+"Notification** panel of the Google channel, see :ref:`google-system-"
+"notifications`."
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:190
-msgid ""
-"Set up a generic :doc:`email channel </channels/email/index>` instead and "
-"use the :ref:`Email Notification <email-notification>` setting."
-msgstr ""
-
-#: ../channels/google/basic-setup.rst:194
+#: ../channels/google/basic-setup.rst:247
 msgid "I successfully added my account, but Zammad isn't fetching new emails"
 msgstr ""
 
-#: ../channels/google/basic-setup.rst:194
+#: ../channels/google/basic-setup.rst:247
 msgid ""
 "If you specified a :ref:`custom folder/label to fetch from <google-folder>`, "
 "are you sure incoming mail is arriving in that folder?"
@@ -5782,16 +6096,22 @@ msgid "Add the following permissions:"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:78
+#: ../channels/microsoft365-graph/accounts.rst:251
+#: ../channels/microsoft365/accounts.rst:82
 #: ../channels/microsoft365/accounts/register-app.rst:85
 msgid "``offline_access``"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:79
+#: ../channels/microsoft365-graph/accounts.rst:252
+#: ../channels/microsoft365/accounts.rst:83
 #: ../channels/microsoft365/accounts/register-app.rst:83
 msgid "``openid``"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:80
+#: ../channels/microsoft365-graph/accounts.rst:253
+#: ../channels/microsoft365/accounts.rst:84
 #: ../channels/microsoft365/accounts/register-app.rst:84
 msgid "``profile``"
 msgstr ""
@@ -5801,6 +6121,7 @@ msgid "``Mail.ReadWrite``"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:82
+#: ../channels/microsoft365-graph/accounts.rst:249
 msgid "``Mail.Send``"
 msgstr ""
 
@@ -5809,6 +6130,7 @@ msgid "``Mail.ReadWrite.Shared``"
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:84
+#: ../channels/microsoft365-graph/accounts.rst:250
 msgid "``Mail.Send.Shared``"
 msgstr ""
 
@@ -5817,44 +6139,50 @@ msgstr ""
 msgid "Save it by clicking the ``Add permissions`` button."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:89
+#: ../channels/microsoft365-graph/accounts.rst:88
+msgid ""
+"An app that is only used for notification delivery needs fewer permissions, "
+"see :ref:`microsoft365-graph-system-notifications`."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:92
 msgid "Additional Steps for Shared Mailboxes"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:91
+#: ../channels/microsoft365-graph/accounts.rst:94
 msgid ""
 "If you want to fetch email from a shared mailbox, you have to perform "
 "additional steps:"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:94
+#: ../channels/microsoft365-graph/accounts.rst:97
 msgid ""
 "Log in to the `Exchange admin center <https://"
 "admin.exchange.microsoft.com>`_."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:95
+#: ../channels/microsoft365-graph/accounts.rst:98
 msgid ""
 "Go to *Recipients > Mailboxes*, select the mailbox and click on ``Mailboxes "
 "delegation``."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:97
+#: ../channels/microsoft365-graph/accounts.rst:100
 msgid ""
 "Under **Send as**, click on ``Edit`` and ``Add members``. Search and select "
 "the user from which you want to access the mailbox and ``Save`` it."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:99
+#: ../channels/microsoft365-graph/accounts.rst:102
 msgid "Do the same for **Read and manage (Full Access)**."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:102
+#: ../channels/microsoft365-graph/accounts.rst:105
 msgid "Configure the Channel in Zammad"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:105
-#: ../channels/microsoft365/accounts/register-app.rst:144
+#: ../channels/microsoft365-graph/accounts.rst:108
+#: ../channels/microsoft365/accounts/register-app.rst:147
 msgid "App Configuration"
 msgstr ""
 
@@ -5862,45 +6190,45 @@ msgstr ""
 msgid "Screenshot shows Zammad's app configuration dialog."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:111
+#: ../channels/microsoft365-graph/accounts.rst:114
 msgid ""
 "If you followed this guide, you already should have pasted your app "
 "information. If not, here is a short summary:"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:114
-#: ../channels/microsoft365/accounts/register-app.rst:150
-msgid "In Zammad's channel configuration, click on ``Configure App``."
-msgstr ""
-
-#: ../channels/microsoft365-graph/accounts.rst:115
-#: ../channels/microsoft365/accounts/register-app.rst:151
-msgid "Enter your app details:"
-msgstr ""
-
 #: ../channels/microsoft365-graph/accounts.rst:117
 #: ../channels/microsoft365/accounts/register-app.rst:153
-msgid "**Client ID**: *Application (client) ID*"
+msgid "In Zammad's channel configuration, click on ``Configure App``."
 msgstr ""
 
 #: ../channels/microsoft365-graph/accounts.rst:118
 #: ../channels/microsoft365/accounts/register-app.rst:154
+msgid "Enter your app details:"
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:120
+#: ../channels/microsoft365/accounts/register-app.rst:156
+msgid "**Client ID**: *Application (client) ID*"
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:121
+#: ../channels/microsoft365/accounts/register-app.rst:157
 msgid "**Client Secret**: *Value* (not the \"Secret ID\"!) from client secret"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:119
-#: ../channels/microsoft365/accounts/register-app.rst:155
+#: ../channels/microsoft365-graph/accounts.rst:122
+#: ../channels/microsoft365/accounts/register-app.rst:158
 msgid ""
 "**Tenant UUID/Name**: *Directory (tenant) ID* (not required for shared "
 "mailboxes)"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:121
-#: ../channels/microsoft365/accounts/register-app.rst:157
+#: ../channels/microsoft365-graph/accounts.rst:124
+#: ../channels/microsoft365/accounts/register-app.rst:160
 msgid "Click on ``Submit``."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:126
+#: ../channels/microsoft365-graph/accounts.rst:129
 msgid ""
 "Now you can add your account to Zammad. Do so by clicking the ``Add "
 "account`` button in the top right corner. Select the correct mailbox type. "
@@ -5914,7 +6242,7 @@ msgstr ""
 msgid "Screenshot shows Zammad's dialog for account configuration."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:136
+#: ../channels/microsoft365-graph/accounts.rst:139
 msgid ""
 "After that, Zammad will ask you to assign a destination group. Select a "
 "group which should (initially) handle the incoming tickets of this channel. "
@@ -5923,20 +6251,20 @@ msgid ""
 "email address*). Choose between:"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:142
+#: ../channels/microsoft365-graph/accounts.rst:145
 msgid ""
 "**Change to ...** to add this email address to the group for outgoing "
 "emails. This may overwrite an already assigned email address."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:145
+#: ../channels/microsoft365-graph/accounts.rst:148
 msgid ""
 "**Do not change email address** if you don't want assign an email address to "
 "the group or change it. If the group has no assigned email address, it stays "
 "empty. If the group already has an assigned email address, it stays the same."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:149
+#: ../channels/microsoft365-graph/accounts.rst:152
 msgid ""
 "You can also specify a folder from which Zammad should fetch emails from. If "
 "you do so, make sure that the emails are routed to this folder somehow. "
@@ -5945,74 +6273,42 @@ msgid ""
 "server or not."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:155
+#: ../channels/microsoft365-graph/accounts.rst:158
 msgid ""
 "Depending if there are already email messages in this account, the archive "
 "mode dialog may be shown."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:162
+#: ../channels/microsoft365-graph/accounts.rst:165
 msgid ""
 "Now your channel is ready and can be used! If something doesn't work, have a "
 "look at the :doc:`common errors section <common-errors>`, where you can find "
 "common errors related to the M365 configuration."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:166
-#: ../channels/microsoft365/accounts.rst:39
-msgid ""
-"🤔 **How do I use my Microsoft 365 account for outgoing system notifications?"
-"**"
-msgstr ""
-
-#: ../channels/microsoft365-graph/accounts.rst:168
-#: ../channels/microsoft365/accounts.rst:41
-msgid ""
-"On **subscription/cloud-hosted instances**, you can't. Notifications will "
-"always come from “Notification Master <noreply\\@your.zammad.domain>”."
-msgstr ""
-
-#: ../channels/microsoft365-graph/accounts.rst:172
-#: ../channels/microsoft365/accounts.rst:45
-msgid ""
-"On **self-hosted instances**, we still don't recommend it. Using a Microsoft "
-"account for automated, outgoing messages is risky: users who exceed "
-"Microsoft's `email sending limits <https://docs.microsoft.com/en-us/"
-"office365/servicedescriptions/exchange-online-service-description/exchange-"
-"online-limits#receiving-and-sending-limits>`_ can have their accounts "
-"suspended."
-msgstr ""
-
-#: ../channels/microsoft365-graph/accounts.rst:178
-#: ../channels/microsoft365/accounts.rst:51
-msgid ""
-"Set up a generic :doc:`email channel </channels/email/index>` instead, then "
-"use the :ref:`Email Notification <email-notification>` setting."
-msgstr ""
-
-#: ../channels/microsoft365-graph/accounts.rst:182
+#: ../channels/microsoft365-graph/accounts.rst:170
 msgid "Using Aliases"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:184
+#: ../channels/microsoft365-graph/accounts.rst:172
 msgid ""
 "In case you want to use secondary addresses (aliases), make sure to add the "
 "aliases to the desired mailbox first. You can find additional information in "
 "Microsoft's documentation:"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:188
+#: ../channels/microsoft365-graph/accounts.rst:176
 msgid ""
 "https://learn.microsoft.com/en-us/graph/outlook-send-mail-from-other-user"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:189
+#: ../channels/microsoft365-graph/accounts.rst:177
 msgid ""
 "https://learn.microsoft.com/en-us/microsoft-365/admin/email/add-another-"
 "email-alias-for-a-user"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:191
+#: ../channels/microsoft365-graph/accounts.rst:179
 msgid ""
 "To add an alias, click on ``+ Add`` in the **Email Address** section and "
 "provide the requested information. It works the same way as for other email "
@@ -6021,36 +6317,150 @@ msgid ""
 "for more information."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:198
+#: ../channels/microsoft365-graph/accounts.rst:186
 msgid "Re-Authenticate"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:200
+#: ../channels/microsoft365-graph/accounts.rst:188
 msgid ""
 "If your token got invalid, you have to replace the token due to other "
 "reasons, you want to use a shared mailbox with another user, you can use the "
 "``Re-Authenticate`` button."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:204
+#: ../channels/microsoft365-graph/accounts.rst:192
 msgid ""
 "In case you are using an user mailbox, the new user has to match the "
 "existing one, otherwise it will result in a user mismatch error. In this "
 "case, you should delete the channel and add a new account."
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:209
+#: ../channels/microsoft365-graph/accounts.rst:197
 #: ../channels/microsoft365/common-errors.rst:62
 msgid "Request Admin Consent"
 msgstr ""
 
-#: ../channels/microsoft365-graph/accounts.rst:211
+#: ../channels/microsoft365-graph/accounts.rst:199
 msgid ""
 "It is possible to request the permissions via admin consent. In this case "
 "Zammad will request necessary permissions for you from your admin, and then "
 "your admin (if it's not the same user as you) can accept them on Microsoft "
 "side. Trigger this process via the ``Request Admin Consent`` button in "
 "Zammad."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:209
+msgid ""
+"On self-hosted installations, a Microsoft 365 mailbox can also deliver "
+"Zammad's system notifications, such as ticket assignments, password resets "
+"and invitations. The sign-in uses the app that is configured for the "
+"Microsoft 365 Graph channel, creates a delivery method of its own and sends "
+"over Microsoft Graph instead of SMTP. Zammad neither reads nor changes the "
+"mailboxes of the channel with it."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:216
+msgid ""
+"For a shared mailbox, the account you sign in with needs the Send As "
+"permission for it."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:219
+msgid ""
+"Go to *Channels > Microsoft 365 Graph Email* and find the **Email "
+"Notification** panel below the account list."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:221
+#, fuzzy
+msgid "Click ``Add Graph notifications``."
+msgstr "Configuración"
+
+#: ../channels/microsoft365-graph/accounts.rst:222
+#: ../channels/microsoft365/accounts.rst:57
+msgid ""
+"Choose **User mailbox** or **Shared mailbox**. For a shared mailbox, enter "
+"its address."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:224
+#: ../channels/microsoft365/accounts.rst:59
+msgid ""
+"Confirm with ``Sign in with Microsoft``. Microsoft asks for the account and "
+"the permissions. Your current delivery method stays in place until the sign-"
+"in has succeeded."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:229
+#: ../channels/microsoft365/accounts.rst:64
+msgid ""
+"A mailbox has sending limits, and Microsoft can delay or reject "
+"notifications once a busy system reaches them. Use a different mailbox than "
+"the one that sends ticket emails to your customers. Notifications sent from "
+"a mailbox may also be filtered more often. For application mail, Microsoft "
+"offers High Volume Email and Azure Communication Services Email. High Volume "
+"Email delivers to recipients inside your tenant only."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:236
+#: ../channels/microsoft365/accounts.rst:71
+msgid ""
+"Zammad has no setup of its own for Azure Communication Services Email. Enter "
+"it as an SMTP server in the **Email Notification** panel on the Email page, "
+"see :doc:`email notifications </channels/email/accounts/email-notification>`."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:240
+msgid ""
+"High Volume Email is available on the Microsoft 365 IMAP channel only, see "
+"the :doc:`HVE page </channels/microsoft365/hve>`."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:244
+#: ../channels/microsoft365/accounts.rst:76
+msgid "Notification-Only Permissions"
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:246
+msgid ""
+"An app that is only used for notification delivery needs these delegated "
+"permissions of Microsoft Graph:"
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:255
+msgid ""
+"An app that also serves an email account channel keeps its full set. A "
+"tenant that already consented to the full set sees no additional consent "
+"request."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:261
+msgid ""
+"After the sign-in, Zammad suggests the address of the connected mailbox, "
+"with the product name as the display name. Zammad keeps the current sender "
+"as long as the mailbox may send from it. If the mailbox refuses that sender, "
+"Zammad switches to the mailbox address right away; the dialog still lets you "
+"change the sender. To send from another address, configure it as an alias of "
+"the mailbox on the Microsoft 365 side first."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:271
+msgid ""
+"The panel shows the delivery method with its protocol, the user and the "
+"shared mailbox, if one is set, and the sender address. If the connection "
+"fails, for example because the consent expired, the mailbox was deleted or "
+"Microsoft throttled the notifications, the panel shows the error in a red "
+"box below the delivery method. ``Reauthenticate Graph notifications`` "
+"repeats the sign-in."
+msgstr ""
+
+#: ../channels/microsoft365-graph/accounts.rst:277
+msgid ""
+"To switch back to SMTP or the local MTA, open the **Email Notification** "
+"panel on the Email page and click ``Edit``. Select the protocol and confirm. "
+"Zammad fills in the settings that are saved for it and keeps them while the "
+"Microsoft 365 mailbox delivers the notifications. To return to the Graph "
+"delivery, sign in again with ``Add Graph notifications`` on this page."
 msgstr ""
 
 #: ../channels/microsoft365-graph/common-errors.rst:2
@@ -6209,14 +6619,14 @@ msgid ""
 msgstr ""
 
 #: ../channels/microsoft365-graph/index.rst:22
-#: ../channels/microsoft365/index.rst:22
+#: ../channels/microsoft365/index.rst:23
 msgid ""
 "Microsoft 365 channels are a specialized kind of :doc:`📨 email channel </"
 "channels/email/index>`."
 msgstr ""
 
 #: ../channels/microsoft365-graph/index.rst:25
-#: ../channels/microsoft365/index.rst:25
+#: ../channels/microsoft365/index.rst:26
 msgid ""
 "If you're already familiar with email channels, you can skip most of this - "
 "but you should have a look at the **Accounts** section, which differs from a "
@@ -6224,12 +6634,12 @@ msgid ""
 msgstr ""
 
 #: ../channels/microsoft365-graph/index.rst:33
-#: ../channels/microsoft365/index.rst:33
+#: ../channels/microsoft365/index.rst:34
 msgid ":doc:`🛟 Common M365 errors </channels/microsoft365/common-errors>`"
 msgstr ""
 
 #: ../channels/microsoft365-graph/index.rst:34
-#: ../channels/microsoft365/index.rst:34
+#: ../channels/microsoft365/index.rst:35
 msgid "Here you can find common errors and how to fix them."
 msgstr ""
 
@@ -6286,6 +6696,88 @@ msgid ""
 "Migrate your existing email channels from standard IMAP to the dedicated "
 "M365 IMAP channel in Zammad to quickly move your mailboxes. You can roll "
 "back if something goes wrong!"
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:44
+msgid ""
+"On self-hosted installations, a Microsoft 365 mailbox can also deliver "
+"Zammad's system notifications, such as ticket assignments, password resets "
+"and invitations. The sign-in uses the app that is configured for the "
+"Microsoft 365 IMAP channel and creates a delivery method of its own. Zammad "
+"neither reads nor changes the mailboxes of the channel with it."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:50
+msgid ""
+"Authenticated SMTP has to be enabled for the mailbox in Microsoft 365. For a "
+"shared mailbox, the account you sign in with needs the Send As permission "
+"for it."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:54
+msgid ""
+"Go to *Channels > Microsoft 365 IMAP Email* and find the **Email "
+"Notification** panel below the account list."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:56
+msgid "Click ``Add IMAP notifications``."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:78
+msgid ""
+"An app that is only used for notification delivery needs these delegated "
+"permissions instead of the full set of an email account channel:"
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:81
+#: ../channels/microsoft365/accounts/register-app.rst:87
+msgid "``SMTP.Send``"
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:86
+msgid ""
+"An app that also serves an email account channel keeps its full set, see the "
+"permission list in :doc:`accounts/register-app`. A tenant that already "
+"consented to the full set sees no additional consent request."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:93
+msgid ""
+"After the sign-in, Zammad suggests the address of the connected mailbox, "
+"with the product name as the display name. Zammad keeps the current sender "
+"as long as the mailbox may send from it. If the mailbox refuses that sender, "
+"Zammad switches to the mailbox address right away; the dialog still lets you "
+"change the sender. To send from another address, give the mailbox the Send "
+"As permission for it in Microsoft 365 first. Otherwise Microsoft rejects the "
+"notifications."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:104
+msgid ""
+"The panel shows the delivery method with its protocol, the user and the "
+"shared mailbox, if one is set, and the sender address. If the connection "
+"fails, for example because the consent expired, the mailbox was deleted or "
+"Microsoft throttled the notifications, the panel shows the error in a red "
+"box below the delivery method. ``Reauthenticate IMAP notifications`` repeats "
+"the sign-in."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:110
+msgid ""
+"To switch back to SMTP or the local MTA, open the **Email Notification** "
+"panel on the Email page and click ``Edit``. Select the protocol and confirm. "
+"Zammad fills in the settings that are saved for it and keeps them while the "
+"Microsoft 365 mailbox delivers the notifications. To return to the IMAP "
+"delivery, sign in again with ``Add IMAP notifications`` on this page."
+msgstr ""
+
+#: ../channels/microsoft365/accounts.rst:116
+msgid ""
+"The panel also offers ``Add HVE notifications`` for a High Volume Email "
+"account of your tenant, which delivers to recipients inside your "
+"organization only. It uses the app that is registered for this channel, see "
+"the :doc:`HVE page <hve>`."
 msgstr ""
 
 #: ../channels/microsoft365/accounts/account-setup.rst:4
@@ -6642,29 +7134,31 @@ msgstr ""
 msgid "``IMAP.AccessAsUser.all``"
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:87
-msgid "``SMTP.Send``"
+#: ../channels/microsoft365/accounts/register-app.rst:91
+msgid ""
+"An app that is only used for notification delivery needs fewer permissions, "
+"see :ref:`microsoft365-system-notifications`."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:92
+#: ../channels/microsoft365/accounts/register-app.rst:95
 msgid "Admin Consent (optional)"
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:96
+#: ../channels/microsoft365/accounts/register-app.rst:99
 msgid ""
 "This step is only required for tenants that require admin consent. Admin "
 "consent adds another layer of security for your tenants users and allows "
 "administrators to define who may share user information."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:100
+#: ../channels/microsoft365/accounts/register-app.rst:103
 msgid ""
 "Within **Enterprise applications**, select your app. When creating an app "
 "within **App registrations**, Microsoft will automatically also create an "
 "enterprise application for you."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:104
+#: ../channels/microsoft365/accounts/register-app.rst:107
 msgid ""
 "Set **Assignment required** to ``Yes`` within the apps properties and hit "
 "``Save``. This generally activates your app requesting admin consent already."
@@ -6674,23 +7168,23 @@ msgstr ""
 msgid "Screenshot showing enabled assignment requirement"
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:112
+#: ../channels/microsoft365/accounts/register-app.rst:115
 msgid "Tightening your App (recommended, optional)"
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:114
+#: ../channels/microsoft365/accounts/register-app.rst:117
 msgid ""
 "This step will protect your tenant users from -to admins- unwanted "
 "permission changes (e.g. requesting more permissions than originally noted)."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:118
+#: ../channels/microsoft365/accounts/register-app.rst:121
 msgid ""
 "It also has another benefit: You can add the email account in question "
 "immediately without any administrator being forced to step in manually."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:122
+#: ../channels/microsoft365/accounts/register-app.rst:125
 msgid ""
 "Still within **Enterprise applications**, select **Users and groups**. In "
 "this section you can select specific users and / or groups (users must be "
@@ -6698,7 +7192,7 @@ msgid ""
 "Zammad."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:127
+#: ../channels/microsoft365/accounts/register-app.rst:130
 msgid ""
 "After adding users and groups, go back to the Entra admin center's home and "
 "select **App registrations**. Within your desired app, go to **API "
@@ -6706,7 +7200,7 @@ msgid ""
 "to generally allow connecting users you previously consented."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:134
+#: ../channels/microsoft365/accounts/register-app.rst:137
 msgid ""
 "Not adding users / groups nor providing the granted admin consent right away "
 "will cause Microsoft to enforce at least the first user to be requested to "
@@ -6714,7 +7208,7 @@ msgid ""
 "automatically grant the consent for your tenant."
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:139
+#: ../channels/microsoft365/accounts/register-app.rst:142
 msgid ""
 "Administrative accounts can also use the option **Consent on behalf of your "
 "organization** in above mentioned permission dialog."
@@ -6724,7 +7218,7 @@ msgstr ""
 msgid "Screenshot showing popup about connecting app"
 msgstr ""
 
-#: ../channels/microsoft365/accounts/register-app.rst:159
+#: ../channels/microsoft365/accounts/register-app.rst:162
 msgid ""
 "🍾 Congratulations! Now you're ready to connect Microsoft 365 accounts to "
 "Zammad."
@@ -7007,11 +7501,196 @@ msgid ""
 "to send and receive emails again."
 msgstr ""
 
+#: ../channels/microsoft365/hve.rst:2
+msgid "Notification Delivery via High Volume Email"
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:4
+msgid ""
+"Zammad can send its system notifications, such as ticket assignments, "
+"password resets and invitations, through a High Volume Email (HVE) account "
+"of your Microsoft 365 tenant. HVE is the Microsoft 365 service for automated "
+"email to recipients inside the tenant. An HVE account is a mail user without "
+"a mailbox and without a license. Zammad delivers to it over SMTP with OAuth."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:10
+msgid ""
+"Unlike the IMAP and Graph accounts, nobody signs in. The Microsoft 365 app "
+"that is configured for the channel requests the access token with its client "
+"secret. Zammad renews the token on its own. No browser window opens and no "
+"password is needed."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:15
+msgid "**HVE reaches recipients inside your tenant only.**"
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:17
+msgid ""
+"System notifications to customers outside your organization are not "
+"delivered, for example their password reset and new device emails. Agents "
+"and other users of your tenant still receive their notifications. If your "
+"notifications have to reach customers, use another delivery method."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:23
+msgid "Prerequisites in Microsoft 365"
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:25
+msgid ""
+"The Microsoft 365 app of the channel needs the application permission "
+"``Mail.Send`` of the API **Office 365 Exchange Online**, with admin consent. "
+"Only an application permission works, because Zammad requests the token with "
+"the client secret of the app. The delegated permission of the same name and "
+"the ``Mail.Send`` permission of Microsoft Graph do not grant access to the "
+"HVE account. The app is registered in Zammad with the **Connect Microsoft "
+"365 App** dialog, see :doc:`/channels/microsoft365/accounts/register-app`. "
+"Microsoft describes the permission under `Use OAuth authentication for high "
+"volume emails for Microsoft 365 <https://learn.microsoft.com/en-us/exchange/"
+"mail-flow-best-practices/oauth-high-volume-mails-m365>`_."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:37
+msgid ""
+"The HVE account needs a billing policy. High Volume Email is billed per "
+"delivered recipient. An HVE account without a billing policy cannot send "
+"email. The policy is assigned in the Exchange admin center or with Exchange "
+"Online PowerShell, see `Manage High Volume Email for Microsoft 365 <https://"
+"learn.microsoft.com/en-us/exchange/mail-flow-best-practices/high-volume-"
+"mails-m365>`_."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:44
+msgid ""
+"If the HVE account allows only certain applications, add the app of Zammad "
+"in Exchange Online PowerShell with ``Add-HVEAppAccess -Identity <HVE "
+"account> -AppIds <object ID>``. Use the object ID of the enterprise "
+"application, not the one of the app registration. Without a list of allowed "
+"applications, the HVE account accepts every application with the required "
+"permission, so nothing has to be added there."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:53
+msgid "Connect Zammad to the HVE Account"
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:55
+msgid ""
+"Go to *Channels > Microsoft 365 IMAP Email*. In the **Email Notification** "
+"panel, select ``Add HVE notifications``. Zammad opens the **Add HVE "
+"notifications** dialog."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:61
+msgid "HVE account"
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:60
+msgid ""
+"The address of the HVE account. Zammad uses it as the user name for the SMTP "
+"login."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:66
+msgid "Custom verification email"
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:64
+msgid ""
+"The recipient of the test email. HVE delivers to recipients inside the "
+"tenant only, so use an address of your organization. The field is pre-filled "
+"with your own email address."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:68
+msgid ""
+"Select ``Connect``. Zammad requests an access token and sends a test email "
+"through the HVE account to the verification address. The connection is saved "
+"only if the HVE server accepts the test email. Your current notification "
+"delivery stays in place until the connection has succeeded."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:73
+msgid ""
+"Zammad then asks for the **Notification Sender** address and suggests the "
+"address of the HVE account. Keep it, because Microsoft may reject "
+"notifications from another address than the address of the HVE account. The "
+"**Email Notification** panel afterwards lists the HVE account under "
+"**Outbound**, with **Authentication** set to OAuth and **Internal email "
+"server** set to **yes**."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:80
+msgid ""
+"When HVE notifications are already connected, the button reads "
+"``Reauthenticate HVE notifications`` and opens the same dialog with the "
+"stored address."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:85
+msgid "Token and Client Secret"
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:87
+msgid ""
+"Zammad renews the access token on its own. When the client secret of the "
+"Microsoft 365 app expires, the token request fails and delivery stops. Enter "
+"the new secret in the **Client Secret** field of the ``Connect Microsoft 365 "
+"App`` dialog on the channel page. Zammad reads the secret on every request, "
+"so the HVE connection does not have to be established again."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:97
+msgid ""
+"If the channel has no Microsoft 365 app yet, the dialog reports **No "
+"Microsoft 365 app configured!** Connect the app first, see :doc:`/channels/"
+"microsoft365/accounts/register-app`. The same message appears when the app "
+"of the channel has no client secret, because HVE cannot request a token "
+"without it."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:103
+msgid ""
+"A refused connection keeps the dialog open and shows the reason in a red box "
+"inside it, with the reply of the HVE server, for example ``535 5.7.3 "
+"Authentication unsuccessful``. A token request that Microsoft refuses shows "
+"the error of the sign-in with its ``AADSTS`` code. A failure after the "
+"connection was saved, for example once the client secret has expired, "
+"appears in a red box below the delivery method in the panel."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:110
+msgid ""
+"If the token request succeeds and the SMTP sign-in is still refused, check "
+"the prerequisites above, especially that the app has ``Mail.Send`` as an "
+"application permission of **Office 365 Exchange Online**, not as a delegated "
+"one."
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:116
+msgid "Alternative: HVE with a Password"
+msgstr ""
+
+#: ../channels/microsoft365/hve.rst:118
+msgid ""
+"Zammad can also use the HVE account with its password as a regular SMTP "
+"notification server, as described under :ref:`internal-only email servers "
+"<email-notification-internal-only>`. This does not work in tenants with "
+"security defaults enabled, because they block the password sign-in. "
+"Microsoft announced continued support for basic authentication with HVE "
+"until September 2028, see `High Volume Email: Continued support for Basic "
+"Authentication <https://techcommunity.microsoft.com/blog/exchange/high-"
+"volume-email-continued-support-for-basic-authentication--other-important-up/"
+"4411197>`_."
+msgstr ""
+
 #: ../channels/microsoft365/index.rst:2
 msgid "Microsoft 365 IMAP Email"
 msgstr ""
 
-#: ../channels/microsoft365/index.rst:14
+#: ../channels/microsoft365/index.rst:15
 msgid ""
 "Connect a Microsoft 365 account (formerly \"Office 365\") via IMAP to Zammad."
 msgstr ""
@@ -7132,16 +7811,20 @@ msgid ""
 msgstr ""
 
 #: ../channels/sms.rst:67
-msgid "Supported providers: Massenversand, MessageBird and Twilio"
+msgid "Supported providers: Esendex, Massenversand, MessageBird and Twilio"
 msgstr ""
 
 #: ../channels/sms.rst:68
+msgid "Massenversand is deprecated and will be removed in Zammad 7.5."
+msgstr ""
+
+#: ../channels/sms.rst:69
 msgid ""
 "Please note that users must have a mobile phone number to get notified by "
 "SMS. If there is no phone number assigned, no SMS will be sent."
 msgstr ""
 
-#: ../channels/sms.rst:71
+#: ../channels/sms.rst:72
 msgid ""
 "The setup is the same as above: Select your provider, provide the details "
 "(Account SID, token) and enter a sender number or name. After that, you can "
@@ -7153,7 +7836,7 @@ msgstr ""
 msgid "Notification settings"
 msgstr ""
 
-#: ../channels/sms.rst:80
+#: ../channels/sms.rst:81
 msgid ""
 "Now it's possible to send SMS notifications via trigger or automation. The "
 "setup is done the same way as setting up :doc:`email notifications </"
@@ -7817,7 +8500,7 @@ msgid ""
 msgstr ""
 
 #: ../channels/whatsapp/setup.rst:94 ../misc/object-conditions/basics.rst:29
-#: ../misc/object-conditions/basics.rst:156
+#: ../misc/object-conditions/basics.rst:164
 #: ../system/integrations/checkmk/admin-settings.rst:14
 msgid "Group"
 msgstr ""
@@ -8298,12 +8981,12 @@ msgstr ""
 msgid "AI"
 msgstr ""
 
-#: ../index.rst:86 ../misc/object-conditions/basics.rst:201
+#: ../index.rst:87 ../misc/object-conditions/basics.rst:259
 #: ../settings/system/index.rst:2
 msgid "System"
 msgstr ""
 
-#: ../index.rst:107 ../manage/roles/permissions.rst:303
+#: ../index.rst:108 ../manage/roles/permissions.rst:306
 #: ../system/objects/types.rst:282
 msgid "Misc"
 msgstr ""
@@ -8930,17 +9613,18 @@ msgid ""
 msgstr ""
 
 #: ../manage/groups/settings.rst:50 ../manage/groups/settings.rst:71
-#: ../misc/object-conditions/basics.rst:139
-#: ../misc/object-conditions/basics.rst:154
-#: ../misc/object-conditions/basics.rst:176
-#: ../misc/object-conditions/basics.rst:546
-#: ../misc/object-conditions/basics.rst:549
-#: ../misc/object-conditions/basics.rst:580
-#: ../misc/object-conditions/basics.rst:586
-#: ../misc/object-conditions/basics.rst:623
-#: ../misc/object-conditions/basics.rst:626
-#: ../misc/object-conditions/basics.rst:655
+#: ../misc/object-conditions/basics.rst:138
+#: ../misc/object-conditions/basics.rst:153
+#: ../misc/object-conditions/basics.rst:162
+#: ../misc/object-conditions/basics.rst:184
+#: ../misc/object-conditions/basics.rst:618
+#: ../misc/object-conditions/basics.rst:621
+#: ../misc/object-conditions/basics.rst:652
 #: ../misc/object-conditions/basics.rst:658
+#: ../misc/object-conditions/basics.rst:695
+#: ../misc/object-conditions/basics.rst:698
+#: ../misc/object-conditions/basics.rst:727
+#: ../misc/object-conditions/basics.rst:730
 #: ../system/core-workflows/condition-operators.rst:184
 #: ../system/core-workflows/condition-operators.rst:187
 #: ../system/core-workflows/condition-operators.rst:190
@@ -9008,17 +9692,18 @@ msgid ""
 "value."
 msgstr ""
 
-#: ../manage/groups/settings.rst:74 ../misc/object-conditions/basics.rst:140
-#: ../misc/object-conditions/basics.rst:155
-#: ../misc/object-conditions/basics.rst:177
-#: ../misc/object-conditions/basics.rst:552
-#: ../misc/object-conditions/basics.rst:555
-#: ../misc/object-conditions/basics.rst:583
-#: ../misc/object-conditions/basics.rst:589
-#: ../misc/object-conditions/basics.rst:617
-#: ../misc/object-conditions/basics.rst:620
-#: ../misc/object-conditions/basics.rst:649
-#: ../misc/object-conditions/basics.rst:652
+#: ../manage/groups/settings.rst:74 ../misc/object-conditions/basics.rst:139
+#: ../misc/object-conditions/basics.rst:154
+#: ../misc/object-conditions/basics.rst:163
+#: ../misc/object-conditions/basics.rst:185
+#: ../misc/object-conditions/basics.rst:624
+#: ../misc/object-conditions/basics.rst:627
+#: ../misc/object-conditions/basics.rst:655
+#: ../misc/object-conditions/basics.rst:661
+#: ../misc/object-conditions/basics.rst:689
+#: ../misc/object-conditions/basics.rst:692
+#: ../misc/object-conditions/basics.rst:721
+#: ../misc/object-conditions/basics.rst:724
 #: ../system/core-workflows/condition-operators.rst:199
 #: ../system/core-workflows/condition-operators.rst:230
 #: ../system/core-workflows/condition-operators.rst:239
@@ -10443,7 +11128,7 @@ msgstr ""
 msgid "Use this to describe the link. This value is optional."
 msgstr ""
 
-#: ../manage/public-links.rst:79 ../misc/object-conditions/basics.rst:62
+#: ../manage/public-links.rst:79 ../misc/object-conditions/basics.rst:61
 #: ../system/core-workflows/how-do-they-work.rst:14
 #: ../system/core-workflows/learn-by-example.rst:43
 #: ../system/core-workflows/learn-by-example.rst:98
@@ -10508,10 +11193,10 @@ msgid ""
 "a new tab or within the existing tab."
 msgstr ""
 
-#: ../manage/public-links.rst:85 ../misc/composer.rst:65
-#: ../settings/security/base.rst:13 ../settings/security/base.rst:39
-#: ../settings/security/base.rst:66 ../settings/security/password.rst:51
-#: ../settings/security/password.rst:66
+#: ../manage/public-links.rst:85 ../settings/security/base.rst:13
+#: ../settings/security/base.rst:39 ../settings/security/base.rst:66
+#: ../settings/security/password.rst:51 ../settings/security/password.rst:66
+#: ../settings/ticket.rst:338
 msgid "Default: ``yes``"
 msgstr ""
 
@@ -10861,17 +11546,17 @@ msgid ""
 "permissions."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:11 ../misc/object-conditions/basics.rst:202
+#: ../manage/roles/permissions.rst:11 ../misc/object-conditions/basics.rst:260
 msgid "Agent"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:19 ../manage/roles/permissions.rst:47
-#: ../manage/roles/permissions.rst:239 ../manage/roles/permissions.rst:309
+#: ../manage/roles/permissions.rst:242 ../manage/roles/permissions.rst:312
 msgid "Permission"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:20 ../manage/roles/permissions.rst:48
-#: ../manage/roles/permissions.rst:240 ../manage/roles/permissions.rst:310
+#: ../manage/roles/permissions.rst:243 ../manage/roles/permissions.rst:313
 msgid "Access To"
 msgstr ""
 
@@ -10964,74 +11649,82 @@ msgid ":doc:`AI > Ticket Summary </ai/summary>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:59
-msgid "``admin.ai_feedback_logs``"
+msgid "``admin.ai_assistance_translation``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:60
-msgid ":doc:`AI > Feedback & Logs </ai/feedback-and-logs>`"
+msgid ":doc:`AI > Article Translation </ai/article-translation>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:62
-msgid "``admin.ai_knowledge_base``"
+msgid "``admin.ai_feedback_logs``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:63
-msgid ":doc:`AI > Knowledge Base Assistant </ai/knowledge-base-assistant>`"
+msgid ":doc:`AI > Feedback & Logs </ai/feedback-and-logs>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:65
-msgid "``admin.ai_provider``"
+msgid "``admin.ai_knowledge_base``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:66
-msgid ":doc:`AI > Provider </ai/provider>`"
+msgid ":doc:`AI > Knowledge Base Assistant </ai/knowledge-base-assistant>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:68
-msgid "``admin.api``"
+msgid "``admin.ai_provider``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:69
-msgid ":doc:`System > API </system/api>`"
+msgid ":doc:`AI > Provider </ai/provider>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:71
-msgid "``admin.audit_log``"
+msgid "``admin.api``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:72
-msgid ":doc:`System > Audit Logs </system/audit-logs>`"
-msgstr ""
-
-#: ../manage/roles/permissions.rst:73
-msgid "Read-only access to security-relevant audit entries."
+msgid ":doc:`System > API </system/api>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:74
-msgid "``admin.branding``"
+msgid "``admin.audit_log``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:75
-msgid ":doc:`Settings > Branding </settings/branding>`"
+msgid ":doc:`System > Audit Logs </system/audit-logs>`"
+msgstr ""
+
+#: ../manage/roles/permissions.rst:76
+msgid "Read-only access to security-relevant audit entries."
 msgstr ""
 
 #: ../manage/roles/permissions.rst:77
-msgid "``admin.calendar``"
+msgid "``admin.branding``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:78
-msgid ":doc:`Manage > Calendars </manage/calendars>`"
-msgstr ""
-
-#: ../manage/roles/permissions.rst:79
-msgid "Required for :doc:`/manage/slas`."
+msgid ":doc:`Settings > Branding </settings/branding>`"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:80
-msgid "``admin.channel_chat``"
+msgid "``admin.calendar``"
 msgstr ""
 
 #: ../manage/roles/permissions.rst:81
+msgid ":doc:`Manage > Calendars </manage/calendars>`"
+msgstr ""
+
+#: ../manage/roles/permissions.rst:82
+msgid "Required for :doc:`/manage/slas`."
+msgstr ""
+
+#: ../manage/roles/permissions.rst:83
+msgid "``admin.channel_chat``"
+msgstr ""
+
+#: ../manage/roles/permissions.rst:84
 msgid ":doc:`Channels > Chat </channels/chat>`"
 msgstr ""
 
@@ -11044,118 +11737,118 @@ msgstr "Configuración"
 msgid "Access for agents: ``chat.agent``."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:84
+#: ../manage/roles/permissions.rst:87
 msgid "``admin.channel_email``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:85
+#: ../manage/roles/permissions.rst:88
 msgid ":doc:`Channels > Email </channels/email/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:87
+#: ../manage/roles/permissions.rst:90
 msgid "``admin.channel_facebook``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:88
+#: ../manage/roles/permissions.rst:91
 msgid ":doc:`Channels > Facebook </channels/facebook>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:90
+#: ../manage/roles/permissions.rst:93
 msgid "``admin.channel_formular``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:91
+#: ../manage/roles/permissions.rst:94
 msgid ":doc:`Channels > Form </channels/form>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:93
+#: ../manage/roles/permissions.rst:96
 msgid "``admin.channel_google``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:94
+#: ../manage/roles/permissions.rst:97
 msgid ":doc:`Channels > Google </channels/google/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:96
+#: ../manage/roles/permissions.rst:99
 msgid "``admin.channel_microsoft_graph``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:97
+#: ../manage/roles/permissions.rst:100
 msgid ""
 ":doc:`Channels > Microsoft 365 Graph Email </channels/microsoft365-graph/"
 "index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:99
+#: ../manage/roles/permissions.rst:102
 msgid "``admin.channel_microsoft365``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:100
+#: ../manage/roles/permissions.rst:103
 msgid ""
 ":doc:`Channels > Microsoft 365 IMAP Email </channels/microsoft365/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:102
+#: ../manage/roles/permissions.rst:105
 msgid "``admin.channel_sms``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:103
+#: ../manage/roles/permissions.rst:106
 msgid ":doc:`Channels > SMS </channels/sms>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:105
+#: ../manage/roles/permissions.rst:108
 msgid "``admin.channel_telegram``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:106
+#: ../manage/roles/permissions.rst:109
 msgid ":doc:`Channels > Telegram </channels/telegram>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:108
+#: ../manage/roles/permissions.rst:111
 msgid "``admin.channel_web``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:109
+#: ../manage/roles/permissions.rst:112
 msgid ":doc:`Channels > Web </channels/web>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:111
+#: ../manage/roles/permissions.rst:114
 msgid "``admin.channel_whatsapp``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:112
+#: ../manage/roles/permissions.rst:115
 msgid ":doc:`Channels > Whatsapp </channels/whatsapp/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:114
+#: ../manage/roles/permissions.rst:117
 msgid "``admin.checklist``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:115
+#: ../manage/roles/permissions.rst:118
 msgid ":doc:`Manage > Checklist </manage/checklist>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:117
+#: ../manage/roles/permissions.rst:120
 msgid "``admin.core_workflow``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:118
+#: ../manage/roles/permissions.rst:121
 msgid ":doc:`System > Core Workflows </system/core-workflows>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:120
+#: ../manage/roles/permissions.rst:123
 msgid "``admin.dashboard``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:121
+#: ../manage/roles/permissions.rst:124
 msgid ":doc:`Settings > Dashboard </settings/dashboard>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:123
+#: ../manage/roles/permissions.rst:126
 msgid "``admin.data_privacy``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:124
+#: ../manage/roles/permissions.rst:127
 msgid ":doc:`System > Data Privacy </system/data-privacy>`"
 msgstr ""
 
@@ -11167,27 +11860,27 @@ msgstr ""
 msgid "delete data on the system."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:127
+#: ../manage/roles/permissions.rst:130
 msgid "``admin.group``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:128
+#: ../manage/roles/permissions.rst:131
 msgid ":doc:`Manage > Groups </manage/groups/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:130
+#: ../manage/roles/permissions.rst:133
 msgid "``admin.integration``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:131
+#: ../manage/roles/permissions.rst:134
 msgid ":doc:`System > Integrations </system/integrations/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:133
+#: ../manage/roles/permissions.rst:136
 msgid "``admin.knowledge_base``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:134
+#: ../manage/roles/permissions.rst:137
 msgid ":doc:`Manage > Knowledge Base </manage/knowledge-base>`"
 msgstr ""
 
@@ -11203,47 +11896,47 @@ msgstr ""
 msgid "``knowledge_base.editor`` are required."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:138
+#: ../manage/roles/permissions.rst:141
 msgid "``admin.macro``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:139
+#: ../manage/roles/permissions.rst:142
 msgid ":doc:`Manage > Macros </manage/macros>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:140
+#: ../manage/roles/permissions.rst:143
 msgid "In some cases, macros may also require ``admin.tag``."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:141
+#: ../manage/roles/permissions.rst:144
 msgid "``admin.maintenance``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:142
+#: ../manage/roles/permissions.rst:145
 msgid ":doc:`System > Maintenance </system/maintenance>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:144
+#: ../manage/roles/permissions.rst:147
 msgid "``admin.monitoring``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:145
+#: ../manage/roles/permissions.rst:148
 msgid ":doc:`System > Monitoring </system/monitoring>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:147
+#: ../manage/roles/permissions.rst:150
 msgid "``admin.object``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:148
+#: ../manage/roles/permissions.rst:151
 msgid ":doc:`System > Objects </system/objects>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:150
+#: ../manage/roles/permissions.rst:153
 msgid "``admin.organization``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:151
+#: ../manage/roles/permissions.rst:154
 msgid ":doc:`Manage > Organizations </manage/organizations/index>`"
 msgstr ""
 
@@ -11259,131 +11952,131 @@ msgstr ""
 msgid "edit an organization's name, domain, and notes!"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:155
+#: ../manage/roles/permissions.rst:158
 msgid "``admin.overview``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:156
+#: ../manage/roles/permissions.rst:159
 msgid ":doc:`Manage > Overviews</manage/overviews>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:158
+#: ../manage/roles/permissions.rst:161
 msgid "``admin.package``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:159
+#: ../manage/roles/permissions.rst:162
 msgid ":doc:`System > Packages </system/packages>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:161
+#: ../manage/roles/permissions.rst:164
 msgid "``admin.public_links``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:162
+#: ../manage/roles/permissions.rst:165
 msgid ":doc:`Manage > Public Links </manage/public-links>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:164
+#: ../manage/roles/permissions.rst:167
 msgid "``admin.report_profile``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:165
+#: ../manage/roles/permissions.rst:168
 msgid ":doc:`Manage > Report Profiles </manage/report-profiles>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:166
+#: ../manage/roles/permissions.rst:169
 msgid "Access to view reports: ``report``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:167
+#: ../manage/roles/permissions.rst:170
 msgid "``admin.role``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:168
+#: ../manage/roles/permissions.rst:171
 msgid ":doc:`Manage > Roles </manage/roles/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:170
+#: ../manage/roles/permissions.rst:173
 msgid "``admin.scheduler``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:171
+#: ../manage/roles/permissions.rst:174
 msgid ":doc:`Manage > Scheduler </manage/scheduler>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:173
+#: ../manage/roles/permissions.rst:176
 msgid "``admin.security``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:174
+#: ../manage/roles/permissions.rst:177
 msgid ":doc:`Settings > Security </settings/security>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:175
+#: ../manage/roles/permissions.rst:178
 msgid "This also includes third party authentications."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:176
+#: ../manage/roles/permissions.rst:179
 msgid "``admin.session``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:177
+#: ../manage/roles/permissions.rst:180
 msgid ":doc:`System > Sessions </system/sessions>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:179
+#: ../manage/roles/permissions.rst:182
 msgid "``admin.sla``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:180
+#: ../manage/roles/permissions.rst:183
 msgid ":doc:`Manage > SLAs </manage/slas>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:182
+#: ../manage/roles/permissions.rst:185
 msgid "``admin.system``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:183
+#: ../manage/roles/permissions.rst:186
 msgid ":doc:`Settings > System </settings/system/index>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:185
+#: ../manage/roles/permissions.rst:188
 msgid "``admin.system_report``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:186
+#: ../manage/roles/permissions.rst:189
 msgid ":doc:`System > System Report </system/system-report>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:188
+#: ../manage/roles/permissions.rst:191
 msgid "``admin.tag``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:189
+#: ../manage/roles/permissions.rst:192
 msgid ":doc:`Manage > Tags </manage/tags>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:191
+#: ../manage/roles/permissions.rst:194
 msgid "``admin.template``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:192
+#: ../manage/roles/permissions.rst:195
 msgid ":doc:`Manage > Templates </manage/templates>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:194
+#: ../manage/roles/permissions.rst:197
 msgid "``admin.text_module``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:195
+#: ../manage/roles/permissions.rst:198
 msgid ":doc:`Manage > Text Modules </manage/text-modules>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:197
+#: ../manage/roles/permissions.rst:200
 msgid "``admin.ticket``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:198
+#: ../manage/roles/permissions.rst:201
 msgid ":doc:`Settings > Tickets </settings/ticket>`"
 msgstr ""
 
@@ -11395,75 +12088,75 @@ msgstr ""
 msgid "``ticket.agent`` is required."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:201
+#: ../manage/roles/permissions.rst:204
 msgid "``admin.ticket_auto_assignment``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:202
+#: ../manage/roles/permissions.rst:205
 msgid ":ref:`Settings > Ticket > Auto Assignment <auto_assignment>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:204
+#: ../manage/roles/permissions.rst:207
 msgid "``admin.ticket_duplicate_detection``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:205
+#: ../manage/roles/permissions.rst:208
 msgid ":ref:`Settings > Ticket > Duplicate Detection <duplicate_detection>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:207
+#: ../manage/roles/permissions.rst:210
 msgid "``admin.ticket_priority``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:208
+#: ../manage/roles/permissions.rst:211
 msgid ":ref:`System > Objects >Ticket Priority <ticket-priority-reference>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:210
+#: ../manage/roles/permissions.rst:213
 msgid "``admin.ticket_state``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:211
+#: ../manage/roles/permissions.rst:214
 msgid ":ref:`System > Objects >Ticket State <ticket-state-reference>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:213
+#: ../manage/roles/permissions.rst:216
 msgid "``admin.time_accounting``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:214
+#: ../manage/roles/permissions.rst:217
 msgid ":doc:`Manage > Time Accounting </manage/time-accounting>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:215
+#: ../manage/roles/permissions.rst:218
 msgid "Also allows the export of accounted time records."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:216
+#: ../manage/roles/permissions.rst:219
 msgid "``admin.translation``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:217
+#: ../manage/roles/permissions.rst:220
 msgid ":doc:`System > Translations </system/translations>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:218
+#: ../manage/roles/permissions.rst:221
 msgid "Also enables inline translation."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:219
+#: ../manage/roles/permissions.rst:222
 msgid "``admin.trigger``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:220
+#: ../manage/roles/permissions.rst:223
 msgid ":doc:`Manage > Triggers </manage/trigger>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:222
+#: ../manage/roles/permissions.rst:225
 msgid "``admin.user``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:223
+#: ../manage/roles/permissions.rst:226
 msgid ":doc:`Manage > Users </manage/users/index>`"
 msgstr ""
 
@@ -11483,20 +12176,20 @@ msgstr ""
 msgid ":ref:`hijack other user sessions <view-from-users-perspective>`."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:228
+#: ../manage/roles/permissions.rst:231
 msgid "``admin.webhook``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:229
+#: ../manage/roles/permissions.rst:232
 msgid ":doc:`Manage > Webhook </manage/webhook>`"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:233
+#: ../manage/roles/permissions.rst:236
 #, fuzzy
 msgid "User Preferences"
 msgstr "Malas experiencias"
 
-#: ../manage/roles/permissions.rst:242
+#: ../manage/roles/permissions.rst:245
 msgid "``user_preferences.access_token``"
 msgstr ""
 
@@ -11516,11 +12209,11 @@ msgstr ""
 msgid "than the user that generated them."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:247
+#: ../manage/roles/permissions.rst:250
 msgid "``user_preferences.appearance``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:248
+#: ../manage/roles/permissions.rst:251
 msgid "Appearance configuration"
 msgstr ""
 
@@ -11532,31 +12225,31 @@ msgstr ""
 msgid "automatic mode."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:251
+#: ../manage/roles/permissions.rst:254
 msgid "``user_preferences.avatar``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:252
+#: ../manage/roles/permissions.rst:255
 msgid "Avatar settings"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:253
+#: ../manage/roles/permissions.rst:256
 msgid "Allows users to add a custom avatar image."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:254
+#: ../manage/roles/permissions.rst:257
 msgid "``user_preferences.calendar``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:255
+#: ../manage/roles/permissions.rst:258
 msgid "Configure the calendar feed"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:257
+#: ../manage/roles/permissions.rst:260
 msgid "``user_preferences.device``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:258
+#: ../manage/roles/permissions.rst:261
 msgid "Manage device login sessions"
 msgstr ""
 
@@ -11572,23 +12265,23 @@ msgstr ""
 msgid "To learn more, see :doc:`/misc/system-notifications`."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:262
+#: ../manage/roles/permissions.rst:265
 msgid "``user_preferences.language``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:263
+#: ../manage/roles/permissions.rst:266
 msgid "Configure the UI locale/language"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:264
+#: ../manage/roles/permissions.rst:267
 msgid "Allows users to set their preferred language."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:265
+#: ../manage/roles/permissions.rst:268
 msgid "``user_preferences.linked_accounts``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:266
+#: ../manage/roles/permissions.rst:269
 msgid "Account linking"
 msgstr ""
 
@@ -11611,7 +12304,7 @@ msgstr ""
 msgid "is the only way users can utilize third-party logins."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:271
+#: ../manage/roles/permissions.rst:274
 msgid "``user_preferences.notifications``"
 msgstr ""
 
@@ -11636,7 +12329,7 @@ msgstr ""
 msgid "Customers can't receive ticket notifications at all."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:277
+#: ../manage/roles/permissions.rst:280
 msgid "``user_preferences.out_of_office``"
 msgstr ""
 
@@ -11661,7 +12354,7 @@ msgstr ""
 msgid "they're replacing."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:283
+#: ../manage/roles/permissions.rst:286
 msgid "``user_preferences.overview_sorting``"
 msgstr ""
 
@@ -11689,11 +12382,11 @@ msgstr ""
 msgid "overviews has no effect on custom orders."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:290
+#: ../manage/roles/permissions.rst:293
 msgid "``user_preferences.password``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:291
+#: ../manage/roles/permissions.rst:294
 msgid "Change account password"
 msgstr ""
 
@@ -11735,7 +12428,7 @@ msgstr ""
 msgid "that users can setup and configure it."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:312
+#: ../manage/roles/permissions.rst:315
 msgid "``knowledge_base.editor``"
 msgstr ""
 
@@ -11747,11 +12440,11 @@ msgstr ""
 msgid "for knowledge base articles"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:315
+#: ../manage/roles/permissions.rst:318
 msgid "The editor permission always includes the reader permission."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:316
+#: ../manage/roles/permissions.rst:319
 msgid "``knowledge_base.reader``"
 msgstr ""
 
@@ -11781,11 +12474,11 @@ msgstr ""
 msgid "as reader permission provides access to internal answers!"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:324
+#: ../manage/roles/permissions.rst:327
 msgid "``report``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:325
+#: ../manage/roles/permissions.rst:328
 msgid ":user-docs:`Reporting (user docs)</extras/reporting.html>`"
 msgstr ""
 
@@ -11806,11 +12499,11 @@ msgid ""
 "supervisors and limit the access via :doc:`/manage/report-profiles` first."
 msgstr ""
 
-#: ../manage/roles/permissions.rst:330 ../settings/security/base.rst:142
+#: ../manage/roles/permissions.rst:333 ../settings/security/base.rst:142
 msgid "``ticket.customer``"
 msgstr ""
 
-#: ../manage/roles/permissions.rst:331
+#: ../manage/roles/permissions.rst:334
 msgid "Allows a user to be set as customer of a ticket"
 msgstr ""
 
@@ -12133,7 +12826,7 @@ msgid ""
 msgstr ""
 
 #: ../manage/slas.rst:24 ../manage/slas.rst:70
-#: ../misc/object-conditions/basics.rst:79
+#: ../misc/object-conditions/basics.rst:78
 msgid "Calendar"
 msgstr ""
 
@@ -12348,7 +13041,7 @@ msgid "Screenshot showing the calculated escalation stages"
 msgstr ""
 
 #: ../manage/slas.rst:158 ../settings/branding.rst:29
-#: ../settings/branding.rst:40 ../settings/ticket.rst:219
+#: ../settings/branding.rst:40 ../settings/ticket.rst:180
 msgid "Notifications"
 msgstr ""
 
@@ -12369,7 +13062,7 @@ msgid ""
 "escalated or escalating within the next 10 minutes: ``Escalated Tickets``."
 msgstr ""
 
-#: ../manage/tags.rst:2 ../misc/object-conditions/basics.rst:222
+#: ../manage/tags.rst:2 ../misc/object-conditions/basics.rst:280
 msgid "Tags"
 msgstr ""
 
@@ -12935,15 +13628,15 @@ msgid "In this list you'll see the following ticket information:"
 msgstr ""
 
 #: ../manage/time-accounting.rst:148 ../manage/time-accounting.rst:162
-#: ../settings/ticket.rst:103
+#: ../settings/ticket.rst:102
 msgid "Number"
 msgstr ""
 
 #: ../manage/time-accounting.rst:150 ../manage/time-accounting.rst:164
 #: ../manage/time-accounting.rst:181 ../manage/time-accounting.rst:179
 #: ../misc/object-conditions/basics.rst:37
-#: ../misc/object-conditions/basics.rst:89
-#: ../misc/object-conditions/basics.rst:203
+#: ../misc/object-conditions/basics.rst:88
+#: ../misc/object-conditions/basics.rst:261
 msgid "Customer"
 msgstr ""
 
@@ -12970,14 +13663,15 @@ msgid "Created at"
 msgstr ""
 
 #: ../manage/time-accounting.rst:170 ../misc/object-conditions/basics.rst:26
-#: ../misc/object-conditions/basics.rst:90
-#: ../misc/object-conditions/basics.rst:144
-#: ../misc/object-conditions/basics.rst:157
+#: ../misc/object-conditions/basics.rst:89
+#: ../misc/object-conditions/basics.rst:143
 #: ../misc/object-conditions/basics.rst:165
-#: ../misc/object-conditions/basics.rst:189
-#: ../misc/object-conditions/basics.rst:205
-#: ../misc/object-conditions/basics.rst:213
-#: ../misc/object-conditions/basics.rst:223 ../misc/variables/ticket.rst:2
+#: ../misc/object-conditions/basics.rst:173
+#: ../misc/object-conditions/basics.rst:228
+#: ../misc/object-conditions/basics.rst:239
+#: ../misc/object-conditions/basics.rst:263
+#: ../misc/object-conditions/basics.rst:271
+#: ../misc/object-conditions/basics.rst:281 ../misc/variables/ticket.rst:2
 #: ../settings/ticket.rst:2 ../system/core-workflows/learn-by-example.rst:40
 #: ../system/core-workflows/learn-by-example.rst:95
 #: ../system/core-workflows/learn-by-example.rst:143
@@ -13013,8 +13707,8 @@ msgid ""
 msgstr ""
 
 #: ../manage/time-accounting.rst:188 ../misc/object-conditions/basics.rst:28
-#: ../misc/object-conditions/basics.rst:133
-#: ../misc/object-conditions/basics.rst:178 ../settings/branding.rst:16
+#: ../misc/object-conditions/basics.rst:132
+#: ../misc/object-conditions/basics.rst:217 ../settings/branding.rst:16
 msgid "Organization"
 msgstr ""
 
@@ -15850,114 +16544,6 @@ msgid ""
 "particular service. See :doc:`/manage/webhook/examples` for more information."
 msgstr ""
 
-#: ../misc/composer.rst:2
-msgid "Composer Settings"
-msgstr ""
-
-#: ../misc/composer.rst:4
-msgid ""
-"In the composer settings, you can adjust different settings regarding "
-"handling of text and articles. Open the settings by clicking the cogwheel in "
-"the top right corner of the ticket detail view."
-msgstr ""
-
-#: ../misc/composer.rst:10
-msgid ""
-"These settings **apply to all tickets and all users across the entire "
-"system**."
-msgstr ""
-
-#: ../misc/composer.rst:12
-msgid ""
-"You can only see the icon and adjust the settings if you have admin "
-"permissions."
-msgstr ""
-
-#: ../misc/composer.rst:25
-msgid "Note - default visibility"
-msgstr ""
-
-#: ../misc/composer.rst:19
-msgid ""
-"This setting decides what the default visibility of note articles is. This "
-"affects **only** notes (default article on ticket answering). The visibility "
-"of phone- and email article notes is not affected."
-msgstr ""
-
-#: ../misc/composer.rst:23
-msgid "Default: ``internal``"
-msgstr ""
-
-#: ../misc/composer.rst:37
-msgid "Article - visibility confirmation dialog"
-msgstr ""
-
-#: ../misc/composer.rst:28
-msgid ""
-"This setting allows administrators to enforce a confirmation dialog to "
-"agents when they're trying to change the article visibility from internal to "
-"public."
-msgstr ""
-
-#: ../misc/composer.rst:32
-msgid ""
-"This setting affects all article types within UI, no matter if the article "
-"exists already or it's still a writing draft."
-msgstr ""
-
-#: ../misc/composer.rst:35 ../misc/composer.rst:47 ../misc/composer.rst:57
-#: ../settings/security/base.rst:109 ../settings/security/password.rst:74
-#: ../settings/ticket.rst:138
-msgid "Default: ``no``"
-msgstr ""
-
-#: ../misc/composer.rst:47
-msgid "Email - subject field"
-msgstr ""
-
-#: ../misc/composer.rst:40
-msgid ""
-"When setting this option to ``yes``, Zammad will also display the subject "
-"field when answering via email articles. It doesn't matter if you click on "
-"``reply`` or switch to email article manually. In this case, the subject can "
-"differ between title and email."
-msgstr ""
-
-#: ../misc/composer.rst:45
-msgid ""
-"If set to ``no``, Zammad will automatically use the tickets title as subject."
-msgstr ""
-
-#: ../misc/composer.rst:57
-msgid "Email - full quote"
-msgstr ""
-
-#: ../misc/composer.rst:50
-msgid ""
-"Setting this option to ``yes`` will always add the content of the answered "
-"article as quotation below your signature."
-msgstr ""
-
-#: ../misc/composer.rst:53
-msgid ""
-"This does not affect the \"mark and quote\" functionality, if you mark a "
-"text with this setting enabled, we'll use the marked text as quote instead."
-msgstr ""
-
-#: ../misc/composer.rst:65
-msgid "Email - quote header"
-msgstr ""
-
-#: ../misc/composer.rst:60
-msgid ""
-"If you don't want Zammad to add the date, time and name or the article "
-"you're quoting, set this to ``no``."
-msgstr ""
-
-#: ../misc/composer.rst:63
-msgid "Example: ``On Thursday, June 27, 2019, 3:37:11 PM, Jacob Smith wrote:``"
-msgstr ""
-
 #: ../misc/first-steps.rst:4
 msgid ""
 "After the basic setup of Zammad with the getting started wizard, you will "
@@ -16129,11 +16715,11 @@ msgid ""
 msgstr ""
 
 #: ../misc/object-conditions/basics.rst:36
-#: ../misc/object-conditions/basics.rst:101
-#: ../misc/object-conditions/basics.rst:197
-#: ../misc/object-conditions/basics.rst:233
-#: ../misc/object-conditions/basics.rst:239
-#: ../misc/object-conditions/basics.rst:247
+#: ../misc/object-conditions/basics.rst:100
+#: ../misc/object-conditions/basics.rst:255
+#: ../misc/object-conditions/basics.rst:291
+#: ../misc/object-conditions/basics.rst:297
+#: ../misc/object-conditions/basics.rst:313
 msgid "Article"
 msgstr ""
 
@@ -16167,32 +16753,52 @@ msgid ""
 "or editing a condition. Find them in the following table."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:61
+#: ../misc/object-conditions/basics.rst:60
 msgid "Field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:64
+#: ../misc/object-conditions/basics.rst:63
 msgid "Operators"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:65
+#: ../misc/object-conditions/basics.rst:64
 msgid "Offered values"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:67
+#: ../misc/object-conditions/basics.rst:66
 msgid "Article,"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:69
+#: ../misc/object-conditions/basics.rst:68
 msgid "ticket"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:70
+#: ../misc/object-conditions/basics.rst:69
 msgid "Checks performed action."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:72
+#: ../misc/object-conditions/basics.rst:71
 msgid "Only available in triggers."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:72
+#: ../misc/object-conditions/basics.rst:91
+#: ../misc/object-conditions/basics.rst:102
+#: ../misc/object-conditions/basics.rst:136
+#: ../misc/object-conditions/basics.rst:151
+#: ../misc/object-conditions/basics.rst:160
+#: ../misc/object-conditions/basics.rst:167
+#: ../misc/object-conditions/basics.rst:222
+#: ../misc/object-conditions/basics.rst:233
+#: ../misc/object-conditions/basics.rst:241
+#: ../misc/object-conditions/basics.rst:251
+#: ../misc/object-conditions/basics.rst:257
+#: ../misc/object-conditions/basics.rst:265
+#: ../misc/object-conditions/basics.rst:275
+#: ../misc/object-conditions/basics.rst:299
+#: ../misc/object-conditions/basics.rst:317
+#: ../system/core-workflows/condition-operators.rst:64
+msgid "is"
 msgstr ""
 
 #: ../misc/object-conditions/basics.rst:73
@@ -16200,339 +16806,433 @@ msgstr ""
 #: ../misc/object-conditions/basics.rst:103
 #: ../misc/object-conditions/basics.rst:137
 #: ../misc/object-conditions/basics.rst:152
-#: ../misc/object-conditions/basics.rst:159
-#: ../misc/object-conditions/basics.rst:183
-#: ../misc/object-conditions/basics.rst:191
-#: ../misc/object-conditions/basics.rst:199
-#: ../misc/object-conditions/basics.rst:207
-#: ../misc/object-conditions/basics.rst:217
-#: ../misc/object-conditions/basics.rst:241
-#: ../misc/object-conditions/basics.rst:251
-#: ../system/core-workflows/condition-operators.rst:64
-msgid "is"
-msgstr ""
-
-#: ../misc/object-conditions/basics.rst:74
-#: ../misc/object-conditions/basics.rst:93
-#: ../misc/object-conditions/basics.rst:104
-#: ../misc/object-conditions/basics.rst:138
-#: ../misc/object-conditions/basics.rst:153
-#: ../misc/object-conditions/basics.rst:160
-#: ../misc/object-conditions/basics.rst:184
-#: ../misc/object-conditions/basics.rst:192
-#: ../misc/object-conditions/basics.rst:200
-#: ../misc/object-conditions/basics.rst:208
-#: ../misc/object-conditions/basics.rst:218
+#: ../misc/object-conditions/basics.rst:161
+#: ../misc/object-conditions/basics.rst:168
+#: ../misc/object-conditions/basics.rst:223
+#: ../misc/object-conditions/basics.rst:234
 #: ../misc/object-conditions/basics.rst:242
 #: ../misc/object-conditions/basics.rst:252
+#: ../misc/object-conditions/basics.rst:258
+#: ../misc/object-conditions/basics.rst:266
+#: ../misc/object-conditions/basics.rst:276
+#: ../misc/object-conditions/basics.rst:300
+#: ../misc/object-conditions/basics.rst:318
 #: ../system/core-workflows/condition-operators.rst:86
 msgid "is not"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:75
+#: ../misc/object-conditions/basics.rst:74
 msgid "created"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:76
+#: ../misc/object-conditions/basics.rst:75
 msgid "updated"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:77
+#: ../misc/object-conditions/basics.rst:76
 msgid "merged into"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:78
+#: ../misc/object-conditions/basics.rst:77
 msgid "received merge"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:80
+#: ../misc/object-conditions/basics.rst:79
 msgid "Execution"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:82
+#: ../misc/object-conditions/basics.rst:81
 msgid "time"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:83
+#: ../misc/object-conditions/basics.rst:82
 msgid "Checks if event is in working time."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:85
+#: ../misc/object-conditions/basics.rst:84
 msgid "Only available in triggers and scheduler."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:86
+#: ../misc/object-conditions/basics.rst:85
 msgid "is in working time"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:87
+#: ../misc/object-conditions/basics.rst:86
 msgid "is not in working time"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:88
+#: ../misc/object-conditions/basics.rst:87
 msgid "Pre-defined calendars"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:91
+#: ../misc/object-conditions/basics.rst:90
 msgid "Checks ticket customer."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:94
+#: ../misc/object-conditions/basics.rst:93
 msgid "has changed"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:95
-#: ../misc/object-conditions/basics.rst:193
-#: ../misc/object-conditions/basics.rst:219
+#: ../misc/object-conditions/basics.rst:94
+#: ../misc/object-conditions/basics.rst:235
+#: ../misc/object-conditions/basics.rst:243
+#: ../misc/object-conditions/basics.rst:277
 msgid "current user"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:96
-#: ../misc/object-conditions/basics.rst:194
-#: ../misc/object-conditions/basics.rst:220
+#: ../misc/object-conditions/basics.rst:95
+#: ../misc/object-conditions/basics.rst:236
+#: ../misc/object-conditions/basics.rst:244
+#: ../misc/object-conditions/basics.rst:278
 msgid "specific user"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:97
-#: ../misc/object-conditions/basics.rst:187
-#: ../misc/object-conditions/basics.rst:236
+#: ../misc/object-conditions/basics.rst:96
+#: ../misc/object-conditions/basics.rst:226
+#: ../misc/object-conditions/basics.rst:294
 #: ../system/core-workflows/condition-operators.rst:100
 msgid "not set"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:98
+#: ../misc/object-conditions/basics.rst:97
 msgid "Detected"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:100
+#: ../misc/object-conditions/basics.rst:99
 msgid "Language"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:102
+#: ../misc/object-conditions/basics.rst:101
 msgid "Checks the language of the article."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:105
+#: ../misc/object-conditions/basics.rst:104
 msgid "All languages which"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:107
+#: ../misc/object-conditions/basics.rst:106
 msgid "are supported by the"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:109
+#: ../misc/object-conditions/basics.rst:108
 msgid "language detection"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:111
+#: ../misc/object-conditions/basics.rst:110
 msgid "service."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:114
+#: ../misc/object-conditions/basics.rst:113
 msgid "urgency"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:116
+#: ../misc/object-conditions/basics.rst:115
 msgid "Checks the urgency the sender"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:118
+#: ../misc/object-conditions/basics.rst:117
 msgid "stated in the message headers."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:120
+#: ../misc/object-conditions/basics.rst:119
 msgid "Only available in postmaster"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:122
+#: ../misc/object-conditions/basics.rst:121
 msgid "filters."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:124
+#: ../misc/object-conditions/basics.rst:123
 msgid "See :ref:`Email Urgency <email-urgency>` below."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:125
+#: ../misc/object-conditions/basics.rst:124
 #: ../system/core-workflows/condition-operators.rst:66
 msgid "is any of"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:126
+#: ../misc/object-conditions/basics.rst:125
 #: ../system/core-workflows/condition-operators.rst:84
 msgid "is none of"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:127
+#: ../misc/object-conditions/basics.rst:126
 msgid "High urgency"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:128
+#: ../misc/object-conditions/basics.rst:127
 msgid "Normal urgency"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:129
+#: ../misc/object-conditions/basics.rst:128
 msgid "Low urgency"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:130
-#: ../misc/object-conditions/basics.rst:141
+#: ../misc/object-conditions/basics.rst:129
+#: ../misc/object-conditions/basics.rst:140
 msgid "Existing"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:132
+#: ../misc/object-conditions/basics.rst:131
 msgid "members"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:134
+#: ../misc/object-conditions/basics.rst:133
 msgid "Checks if organization"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:136
+#: ../misc/object-conditions/basics.rst:135
 msgid "has members."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:143
+#: ../misc/object-conditions/basics.rst:142
 msgid "tickets"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:146
+#: ../misc/object-conditions/basics.rst:145
 msgid "customer/"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:148
+#: ../misc/object-conditions/basics.rst:147
 #: ../system/integrations/checkmk/api-reference.rst:138
 #: ../system/integrations/checkmk/api-reference.rst:173
 msgid "owner"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:149
+#: ../misc/object-conditions/basics.rst:148
 msgid "Checks if tickets are assigned."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:151
+#: ../misc/object-conditions/basics.rst:150
+#: ../misc/object-conditions/basics.rst:159
+#: ../misc/object-conditions/basics.rst:191
+#: ../misc/object-conditions/basics.rst:199
+#: ../misc/object-conditions/basics.rst:207
+#: ../misc/object-conditions/basics.rst:214
+#: ../misc/object-conditions/basics.rst:250
+#: ../misc/object-conditions/basics.rst:309
 msgid "Only available in scheduler."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:158
-msgid "Checks affected group."
+#: ../misc/object-conditions/basics.rst:155
+msgid "Existing tickets (open)"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:161
-msgid "All configured and"
+#: ../misc/object-conditions/basics.rst:156
+msgid "Ticket customer/owner"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:163
-msgid "active groups."
-msgstr ""
-
-#: ../misc/object-conditions/basics.rst:164
-msgid "Has checklist"
+#: ../misc/object-conditions/basics.rst:157
+msgid "Checks if open tickets are assigned."
 msgstr ""
 
 #: ../misc/object-conditions/basics.rst:166
-msgid "Checks if the ticket"
+msgid "Checks affected group."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:168
-msgid "has a checklist with"
+#: ../misc/object-conditions/basics.rst:169
+msgid "All configured and"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:170
-msgid "at least one item."
+#: ../misc/object-conditions/basics.rst:171
+msgid "active groups."
 msgstr ""
 
 #: ../misc/object-conditions/basics.rst:172
-msgid "Only available in triggers"
+msgid "Has checklist"
 msgstr ""
 
 #: ../misc/object-conditions/basics.rst:174
+msgid "Checks if the ticket"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:176
+msgid "has a checklist with"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:178
+msgid "at least one item."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:180
+msgid "Only available in triggers"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:182
 msgid "and scheduler."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:175
-#: ../misc/object-conditions/basics.rst:237
+#: ../misc/object-conditions/basics.rst:183
+#: ../misc/object-conditions/basics.rst:295
 msgid "`-`"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:179
+#: ../misc/object-conditions/basics.rst:186
+msgid "Last contact"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:187
+#: ../misc/object-conditions/basics.rst:195
+#: ../misc/object-conditions/basics.rst:203
+#: ../misc/object-conditions/basics.rst:305
+msgid "Ticket customer"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:188
+msgid "Checks the last contact in tickets where the user is the customer."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:192
+#: ../misc/object-conditions/basics.rst:200
+#: ../misc/object-conditions/basics.rst:208
+#: ../misc/object-conditions/basics.rst:215
+#: ../misc/object-conditions/basics.rst:310
+msgid "See :ref:`Date & Time Field <date-time-field>` below."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:193
+#: ../misc/object-conditions/basics.rst:201
+#: ../misc/object-conditions/basics.rst:209
+#: ../misc/object-conditions/basics.rst:216
+#: ../misc/object-conditions/basics.rst:311
+msgid "Date and time"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:194
+msgid "Last contact (agent)"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:196
+msgid ""
+"Checks the last contact by an agent in tickets where the user is the "
+"customer."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:202
+msgid "Last contact (customer)"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:204
+msgid ""
+"Checks the last contact by the customer in tickets where the user is the "
+"customer."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:210
+msgid "Last login"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:212
+msgid "Checks the last login of the user."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:218
 msgid "Ticket,"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:181
+#: ../misc/object-conditions/basics.rst:220
 #: ../system/integrations/checkmk/api-reference.rst:150
 msgid "customer"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:182
+#: ../misc/object-conditions/basics.rst:221
 msgid "Checks affected organization."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:185
+#: ../misc/object-conditions/basics.rst:224
 msgid "current user organization"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:186
+#: ../misc/object-conditions/basics.rst:225
 msgid "specific organization"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:188
-msgid "Owner"
+#: ../misc/object-conditions/basics.rst:227
+msgid "Out of office replacement"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:190
-msgid "Checks the owner."
+#: ../misc/object-conditions/basics.rst:229
+msgid ""
+"Checks if the ticket owner is out of office and replaced by the selected "
+"user."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:195
-#: ../misc/object-conditions/basics.rst:221
+#: ../misc/object-conditions/basics.rst:232
+msgid "Only available in overviews."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:237
+#: ../misc/object-conditions/basics.rst:245
+#: ../misc/object-conditions/basics.rst:279
 msgid "not set (not defined)"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:196
+#: ../misc/object-conditions/basics.rst:238
+msgid "Owner"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:240
+msgid "Checks the owner."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:246
+msgid "Role"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:248
+msgid "Checks the roles of the user."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:253
+#, fuzzy
+msgid "All configured roles."
+msgstr "Configuración"
+
+#: ../misc/object-conditions/basics.rst:254
 msgid "Sender"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:198
+#: ../misc/object-conditions/basics.rst:256
 msgid "Checks the type of sender."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:204
+#: ../misc/object-conditions/basics.rst:262
 msgid "State"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:206
+#: ../misc/object-conditions/basics.rst:264
 msgid "Checks ticket state."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:209
+#: ../misc/object-conditions/basics.rst:267
 msgid "All configured"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:211
+#: ../misc/object-conditions/basics.rst:269
 msgid "ticket states."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:212
+#: ../misc/object-conditions/basics.rst:270
 msgid "Subscribe"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:214
+#: ../misc/object-conditions/basics.rst:272
 msgid "Checks if user is a"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:216
+#: ../misc/object-conditions/basics.rst:274
 msgid "ticket subscriber"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:224
+#: ../misc/object-conditions/basics.rst:282
 msgid "Checks tags of a ticket."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:225
-#: ../misc/object-conditions/basics.rst:548
-#: ../misc/object-conditions/basics.rst:582
-#: ../misc/object-conditions/basics.rst:619
-#: ../misc/object-conditions/basics.rst:651
+#: ../misc/object-conditions/basics.rst:283
+#: ../misc/object-conditions/basics.rst:620
+#: ../misc/object-conditions/basics.rst:654
+#: ../misc/object-conditions/basics.rst:691
+#: ../misc/object-conditions/basics.rst:723
 #: ../system/core-workflows/condition-operators.rst:38
 #: ../system/core-workflows/condition-operators.rst:150
 #: ../system/core-workflows/condition-operators.rst:189
@@ -16542,11 +17242,11 @@ msgstr ""
 msgid "contains all"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:226
-#: ../misc/object-conditions/basics.rst:545
-#: ../misc/object-conditions/basics.rst:579
-#: ../misc/object-conditions/basics.rst:616
-#: ../misc/object-conditions/basics.rst:648
+#: ../misc/object-conditions/basics.rst:284
+#: ../misc/object-conditions/basics.rst:617
+#: ../misc/object-conditions/basics.rst:651
+#: ../misc/object-conditions/basics.rst:688
+#: ../misc/object-conditions/basics.rst:720
 #: ../system/core-workflows/condition-operators.rst:49
 #: ../system/core-workflows/condition-operators.rst:147
 #: ../system/core-workflows/condition-operators.rst:186
@@ -16556,11 +17256,11 @@ msgstr ""
 msgid "contains one"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:227
-#: ../misc/object-conditions/basics.rst:551
-#: ../misc/object-conditions/basics.rst:585
-#: ../misc/object-conditions/basics.rst:622
-#: ../misc/object-conditions/basics.rst:654
+#: ../misc/object-conditions/basics.rst:285
+#: ../misc/object-conditions/basics.rst:623
+#: ../misc/object-conditions/basics.rst:657
+#: ../misc/object-conditions/basics.rst:694
+#: ../misc/object-conditions/basics.rst:726
 #: ../system/core-workflows/condition-operators.rst:41
 #: ../system/core-workflows/condition-operators.rst:160
 #: ../system/core-workflows/condition-operators.rst:198
@@ -16570,11 +17270,11 @@ msgstr ""
 msgid "contains all not"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:228
-#: ../misc/object-conditions/basics.rst:554
-#: ../misc/object-conditions/basics.rst:588
-#: ../misc/object-conditions/basics.rst:625
-#: ../misc/object-conditions/basics.rst:657
+#: ../misc/object-conditions/basics.rst:286
+#: ../misc/object-conditions/basics.rst:626
+#: ../misc/object-conditions/basics.rst:660
+#: ../misc/object-conditions/basics.rst:697
+#: ../misc/object-conditions/basics.rst:729
 #: ../system/core-workflows/condition-operators.rst:52
 #: ../system/core-workflows/condition-operators.rst:157
 #: ../system/core-workflows/condition-operators.rst:195
@@ -16584,79 +17284,87 @@ msgstr ""
 msgid "contains one not"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:229
+#: ../misc/object-conditions/basics.rst:287
 msgid "Text input field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:230
+#: ../misc/object-conditions/basics.rst:288
 msgid "Time"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:232
+#: ../misc/object-conditions/basics.rst:290
 msgid "Accounting"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:234
+#: ../misc/object-conditions/basics.rst:292
 msgid "Checks if time is accounted."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:235
+#: ../misc/object-conditions/basics.rst:293
 #: ../system/core-workflows/condition-operators.rst:88
 msgid "is set"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:240
+#: ../misc/object-conditions/basics.rst:298
 msgid "Checks the type of the article."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:243
+#: ../misc/object-conditions/basics.rst:301
 msgid "All available"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:245
+#: ../misc/object-conditions/basics.rst:303
 msgid "article types."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:246
+#: ../misc/object-conditions/basics.rst:304
+msgid "Updated at"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:306
+msgid "Checks the last update of tickets where the user is the customer."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:312
 msgid "Visibility"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:248
+#: ../misc/object-conditions/basics.rst:314
 msgid "Checks the visibility"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:250
+#: ../misc/object-conditions/basics.rst:316
 msgid "of the article."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:253
+#: ../misc/object-conditions/basics.rst:319
 msgid "internal"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:254
+#: ../misc/object-conditions/basics.rst:320
 msgid "public"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:257 ../system/objects/types.rst:116
+#: ../misc/object-conditions/basics.rst:323 ../system/objects/types.rst:116
 msgid "Text Field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:259
+#: ../misc/object-conditions/basics.rst:325
 msgid ""
 "Checks if any field of type text contains a specific string. The configured "
 "\"Type\" of input fields has no impact on the available options."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:262
-#: ../misc/object-conditions/basics.rst:286
-#: ../misc/object-conditions/basics.rst:297
-#: ../misc/object-conditions/basics.rst:308
-#: ../misc/object-conditions/basics.rst:325
-#: ../misc/object-conditions/basics.rst:366
-#: ../misc/object-conditions/basics.rst:413
-#: ../misc/object-conditions/basics.rst:424
-#: ../misc/object-conditions/basics.rst:453
-#: ../misc/object-conditions/basics.rst:464
+#: ../misc/object-conditions/basics.rst:328
+#: ../misc/object-conditions/basics.rst:352
+#: ../misc/object-conditions/basics.rst:363
+#: ../misc/object-conditions/basics.rst:374
+#: ../misc/object-conditions/basics.rst:391
+#: ../misc/object-conditions/basics.rst:436
+#: ../misc/object-conditions/basics.rst:485
+#: ../misc/object-conditions/basics.rst:496
+#: ../misc/object-conditions/basics.rst:525
+#: ../misc/object-conditions/basics.rst:536
 msgid "Available operators for matching:"
 msgstr ""
 
@@ -16722,85 +17430,93 @@ msgstr ""
 msgid "Evaluates if text does not match provided regular expression."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:282 ../system/objects/types.rst:102
+#: ../misc/object-conditions/basics.rst:348 ../system/objects/types.rst:102
 msgid "Textarea Field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:284
+#: ../misc/object-conditions/basics.rst:350
 msgid "Checks if any field of type textarea contains a specific string."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:288
+#: ../misc/object-conditions/basics.rst:354
 msgid "**contains**"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:289
+#: ../misc/object-conditions/basics.rst:355
 msgid "**contains not**"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:290
-#: ../misc/object-conditions/basics.rst:301
-#: ../misc/object-conditions/basics.rst:316
-#: ../misc/object-conditions/basics.rst:417
-#: ../misc/object-conditions/basics.rst:457
+#: ../misc/object-conditions/basics.rst:356
+#: ../misc/object-conditions/basics.rst:367
+#: ../misc/object-conditions/basics.rst:382
+#: ../misc/object-conditions/basics.rst:489
+#: ../misc/object-conditions/basics.rst:529
 msgid "**has changed**"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:293 ../system/objects/types.rst:14
+#: ../misc/object-conditions/basics.rst:359 ../system/objects/types.rst:14
 msgid "Boolean Field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:295
+#: ../misc/object-conditions/basics.rst:361
 msgid "Checks if any field of type boolean is true."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:299
-#: ../misc/object-conditions/basics.rst:310
-#: ../misc/object-conditions/basics.rst:415
-#: ../misc/object-conditions/basics.rst:455
+#: ../misc/object-conditions/basics.rst:365
+#: ../misc/object-conditions/basics.rst:376
+#: ../misc/object-conditions/basics.rst:487
+#: ../misc/object-conditions/basics.rst:527
 msgid "**is**"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:300
-#: ../misc/object-conditions/basics.rst:311
-#: ../misc/object-conditions/basics.rst:416
-#: ../misc/object-conditions/basics.rst:456
+#: ../misc/object-conditions/basics.rst:366
+#: ../misc/object-conditions/basics.rst:377
+#: ../misc/object-conditions/basics.rst:488
+#: ../misc/object-conditions/basics.rst:528
 msgid "**is not**"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:304 ../system/objects/types.rst:52
+#: ../misc/object-conditions/basics.rst:370 ../system/objects/types.rst:52
 msgid "Integer Field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:306
+#: ../misc/object-conditions/basics.rst:372
 msgid "Checks if any field of type integer has a specific value."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:312
+#: ../misc/object-conditions/basics.rst:378
 msgid "**is less than**"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:313
+#: ../misc/object-conditions/basics.rst:379
 msgid "**is less than or equal to**"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:314
+#: ../misc/object-conditions/basics.rst:380
 msgid "**is greater than**"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:315
+#: ../misc/object-conditions/basics.rst:381
 msgid "**is greater than or equal to**"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:319 ../system/objects/types.rst:23
+#: ../misc/object-conditions/basics.rst:385 ../system/objects/types.rst:23
 msgid "Date Field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:321
+#: ../misc/object-conditions/basics.rst:387
 msgid ""
 "Checks if a date is before or past (both absolute or relative) a specific "
 "point in time or time period. Relative operators allow you to define a time "
 "period in seconds, minutes, hours, days, weeks, months or years."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:0
+msgid "**today**:"
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:0
+msgid "Matches if the date field's value is today."
 msgstr ""
 
 #: ../misc/object-conditions/basics.rst:0
@@ -16891,22 +17607,26 @@ msgstr ""
 msgid "The field has been changed during a ticket update."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:354
+#: ../misc/object-conditions/basics.rst:422
 msgid ""
 "To help you understand the time conditions of Zammad better, below diagram "
 "might also be helpful to you."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:360 ../system/objects/types.rst:36
+#: ../misc/object-conditions/basics.rst:430 ../system/objects/types.rst:36
 msgid "Date & Time Field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:362
+#: ../misc/object-conditions/basics.rst:432
 msgid ""
 "Checks if a date and time is before or past (both absolute or relative) a "
 "specific point in time or time period. Relative operators allow you to "
 "define a time period in seconds, minutes, hours, days, weeks, months or "
 "years."
+msgstr ""
+
+#: ../misc/object-conditions/basics.rst:0
+msgid "Matches if the date and time field's value is today."
 msgstr ""
 
 #: ../misc/object-conditions/basics.rst:0
@@ -16982,28 +17702,28 @@ msgstr ""
 msgid "Only available for Ticket's Escalation time in Trigger conditions."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:403
+#: ../misc/object-conditions/basics.rst:475
 msgid ""
 "Have a look at the diagram above. It applies also for date & time but you "
 "additionally have hours and minutes on top to use."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:407 ../system/objects/types.rst:83
+#: ../misc/object-conditions/basics.rst:479 ../system/objects/types.rst:83
 msgid "Single Selection Field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:409
+#: ../misc/object-conditions/basics.rst:481
 msgid ""
 "Checks if selected field values match the attribute value. It allows you to "
 "select one or more values of the attribute in question. Selecting more than "
 "one value in the condition will act like an \"OR\" clause."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:420 ../system/objects/types.rst:64
+#: ../misc/object-conditions/basics.rst:492 ../system/objects/types.rst:64
 msgid "Multiple Selection Field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:422
+#: ../misc/object-conditions/basics.rst:494
 msgid "Checks if selected field values match the attribute value(s)."
 msgstr ""
 
@@ -17044,7 +17764,7 @@ msgid ""
 "\"none of\", not \"not all of\"."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:440
+#: ../misc/object-conditions/basics.rst:512
 msgid ""
 "In :doc:`core workflows </system/core-workflows>`, these operators have "
 "different semantics. See :ref:`core workflow condition operators <core-"
@@ -17053,21 +17773,21 @@ msgid ""
 "examples` below."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:448 ../system/objects/types.rst:135
+#: ../misc/object-conditions/basics.rst:520 ../system/objects/types.rst:135
 msgid "Single Tree Selection Field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:450
+#: ../misc/object-conditions/basics.rst:522
 msgid ""
 "Checks if a selected field value match the attribute value. Selecting more "
 "than one value in the condition will act like an \"OR\" clause."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:460 ../system/objects/types.rst:149
+#: ../misc/object-conditions/basics.rst:532 ../system/objects/types.rst:149
 msgid "Multiple Tree Selection Field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:462
+#: ../misc/object-conditions/basics.rst:534
 msgid "Checks if selected field value(s) match the attribute value(s)."
 msgstr ""
 
@@ -17087,64 +17807,64 @@ msgstr ""
 msgid "**contains one not**"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:479
+#: ../misc/object-conditions/basics.rst:551
 msgid "Additional Information and Remarks"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:488
+#: ../misc/object-conditions/basics.rst:560
 msgid "Ticket context conditions do not support:"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:485
+#: ../misc/object-conditions/basics.rst:557
 msgid "regular expressions"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:486
+#: ../misc/object-conditions/basics.rst:558
 msgid "case sensitive string conditions"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:487
+#: ../misc/object-conditions/basics.rst:559
 msgid ""
 "Basic conditions do not support the same attribute to be selected more than "
 "once"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:496
+#: ../misc/object-conditions/basics.rst:568
 msgid "**has changed** conditions:"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:491
+#: ../misc/object-conditions/basics.rst:563
 msgid "Are only available for ticket attributes and don't affect:"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:493
+#: ../misc/object-conditions/basics.rst:565
 msgid "Ticket articles attributes"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:494
+#: ../misc/object-conditions/basics.rst:566
 msgid "Organization attributes"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:495
+#: ../misc/object-conditions/basics.rst:567
 msgid "User attributes"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:496
+#: ../misc/object-conditions/basics.rst:568
 msgid "Group attributes"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:509
+#: ../misc/object-conditions/basics.rst:581
 msgid "Differences in input fields:"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:499
+#: ../misc/object-conditions/basics.rst:571
 msgid ""
 "Please note that the input field for tokens doesn't support the comma as "
 "separator (as in the input field for tags). If you use the comma in the "
 "token input field, the comma is included in you token."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:503
+#: ../misc/object-conditions/basics.rst:575
 msgid "**Example**:"
 msgstr ""
 
@@ -17152,17 +17872,17 @@ msgstr ""
 msgid "Example of comma usage in token input field"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:508
+#: ../misc/object-conditions/basics.rst:580
 msgid ""
 "``A`` added with enter/tab, ``B`` and ``C`` separated with comma (resulting "
 "in one token)."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:514
+#: ../misc/object-conditions/basics.rst:586
 msgid "Multi-Select Operator Examples"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:516
+#: ../misc/object-conditions/basics.rst:588
 msgid ""
 "The ``contains`` family of operators for multi-select fields compares two "
 "sets of values: the values currently in the field and the values specified "
@@ -17170,41 +17890,41 @@ msgid ""
 "circle and the field values as a blue circle."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:521
+#: ../misc/object-conditions/basics.rst:593
 msgid ""
 "Be aware that these operators behave **differently** in :doc:`core workflows "
 "</system/core-workflows>`. See :ref:`core workflow condition operators <core-"
 "workflow-condition-examples>` for a side by side comparison."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:527
+#: ../misc/object-conditions/basics.rst:599
 #: ../system/core-workflows/condition-operators.rst:165
 msgid "Example 1: Condition A, B - Field A, B, C"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:529
+#: ../misc/object-conditions/basics.rst:601
 #: ../system/core-workflows/condition-operators.rst:167
 msgid ""
 "In this scenario, the field holds the values A, B and C, while the condition "
 "asks for the values A and B."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:535
+#: ../misc/object-conditions/basics.rst:607
 #: ../system/core-workflows/condition-operators.rst:173
 msgid ""
 "Venn diagram of condition values A, B and field values A, B, C. A and B are "
 "in both circles, C only in the field circle."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:535
+#: ../misc/object-conditions/basics.rst:607
 #: ../system/core-workflows/condition-operators.rst:173
 msgid "Condition values ``A, B`` overlap with field values ``A, B, C``."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:542
-#: ../misc/object-conditions/basics.rst:576
-#: ../misc/object-conditions/basics.rst:613
-#: ../misc/object-conditions/basics.rst:645
+#: ../misc/object-conditions/basics.rst:614
+#: ../misc/object-conditions/basics.rst:648
+#: ../misc/object-conditions/basics.rst:685
+#: ../misc/object-conditions/basics.rst:717
 #: ../system/core-workflows/condition-operators.rst:21
 #: ../system/core-workflows/condition-operators.rst:141
 #: ../system/core-workflows/condition-operators.rst:180
@@ -17214,10 +17934,10 @@ msgstr ""
 msgid "Operator"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:543
-#: ../misc/object-conditions/basics.rst:577
-#: ../misc/object-conditions/basics.rst:614
-#: ../misc/object-conditions/basics.rst:646
+#: ../misc/object-conditions/basics.rst:615
+#: ../misc/object-conditions/basics.rst:649
+#: ../misc/object-conditions/basics.rst:686
+#: ../misc/object-conditions/basics.rst:718
 #: ../system/core-workflows/condition-operators.rst:181
 #: ../system/core-workflows/condition-operators.rst:221
 #: ../system/core-workflows/condition-operators.rst:264
@@ -17225,10 +17945,10 @@ msgstr ""
 msgid "Matches?"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:544
-#: ../misc/object-conditions/basics.rst:578
-#: ../misc/object-conditions/basics.rst:615
-#: ../misc/object-conditions/basics.rst:647
+#: ../misc/object-conditions/basics.rst:616
+#: ../misc/object-conditions/basics.rst:650
+#: ../misc/object-conditions/basics.rst:687
+#: ../misc/object-conditions/basics.rst:719
 #: ../system/core-workflows/condition-operators.rst:182
 #: ../system/core-workflows/condition-operators.rst:222
 #: ../system/core-workflows/condition-operators.rst:265
@@ -17236,69 +17956,69 @@ msgstr ""
 msgid "Why"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:547
+#: ../misc/object-conditions/basics.rst:619
 #: ../system/core-workflows/condition-operators.rst:185
 msgid "``A`` and ``B`` are in both sets (OR logic)."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:550
+#: ../misc/object-conditions/basics.rst:622
 #: ../system/core-workflows/condition-operators.rst:191
 msgid "Both ``A`` and ``B`` are present (AND logic)."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:553
+#: ../misc/object-conditions/basics.rst:625
 msgid "All condition values are present in the field."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:556
+#: ../misc/object-conditions/basics.rst:628
 msgid "The field has values in common with the condition."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:559
+#: ../misc/object-conditions/basics.rst:631
 #: ../system/core-workflows/condition-operators.rst:203
 msgid "Example 2: Condition A, B, C - Field C, D"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:561
+#: ../misc/object-conditions/basics.rst:633
 #: ../system/core-workflows/condition-operators.rst:205
 msgid ""
 "In this scenario, the field holds the values C and D. The condition value C "
 "is present in the field, while A and B are not."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:568
+#: ../misc/object-conditions/basics.rst:640
 #: ../system/core-workflows/condition-operators.rst:212
 msgid ""
 "Venn diagram of condition values A, B, C and field values C, D.\n"
 "Only C is in both circles."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:568
+#: ../misc/object-conditions/basics.rst:640
 #: ../system/core-workflows/condition-operators.rst:212
 msgid ""
 "Condition values ``A, B, C`` partially overlap with field values ``C, D``."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:581
+#: ../misc/object-conditions/basics.rst:653
 #: ../system/core-workflows/condition-operators.rst:225
 msgid "``C`` is in both sets (OR logic)."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:584
+#: ../misc/object-conditions/basics.rst:656
 #: ../system/core-workflows/condition-operators.rst:231
 msgid "Only ``C`` of the three condition values is present."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:587
-#: ../misc/object-conditions/basics.rst:624
+#: ../misc/object-conditions/basics.rst:659
+#: ../misc/object-conditions/basics.rst:696
 msgid "``A`` and ``B`` are missing from the field."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:590
+#: ../misc/object-conditions/basics.rst:662
 msgid "``C`` is in both the field and the condition."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:592
+#: ../misc/object-conditions/basics.rst:664
 msgid ""
 "This partial overlap is where the two \"not\" operators part ways: "
 "``contains all not`` matches because a single condition value is missing, "
@@ -17306,103 +18026,103 @@ msgid ""
 "enough to block it."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:598
+#: ../misc/object-conditions/basics.rst:670
 #: ../system/core-workflows/condition-operators.rst:248
 msgid "Example 3: Condition A, B - Field C, D"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:600
+#: ../misc/object-conditions/basics.rst:672
 #: ../system/core-workflows/condition-operators.rst:250
 msgid ""
 "In this scenario, the field holds the values C and D, which have nothing in "
 "common with the condition values A and B."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:606
+#: ../misc/object-conditions/basics.rst:678
 #: ../system/core-workflows/condition-operators.rst:256
 msgid ""
 "Venn diagram of condition values A, B and field values C, D. The two circles "
 "do not overlap."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:606
+#: ../misc/object-conditions/basics.rst:678
 #: ../system/core-workflows/condition-operators.rst:256
 msgid "Condition values ``A, B`` have no overlap with field values ``C, D``."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:618
+#: ../misc/object-conditions/basics.rst:690
 #: ../system/core-workflows/condition-operators.rst:268
 msgid "No value is in both sets."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:621
+#: ../misc/object-conditions/basics.rst:693
 #: ../system/core-workflows/condition-operators.rst:274
 msgid "Neither ``A`` nor ``B`` is present."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:627
-#: ../misc/object-conditions/basics.rst:659
+#: ../misc/object-conditions/basics.rst:699
+#: ../misc/object-conditions/basics.rst:731
 #: ../system/core-workflows/condition-operators.rst:159
 #: ../system/core-workflows/condition-operators.rst:161
 #: ../system/core-workflows/condition-operators.rst:283
 msgid "The field has no value in common with the condition."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:630
+#: ../misc/object-conditions/basics.rst:702
 #: ../system/core-workflows/condition-operators.rst:288
 msgid "Example 4: Condition A, B - Field is empty"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:632
+#: ../misc/object-conditions/basics.rst:704
 #: ../system/core-workflows/condition-operators.rst:290
 msgid ""
 "In this scenario, the field holds no values at all, while the condition asks "
 "for the values A and B."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:638
+#: ../misc/object-conditions/basics.rst:710
 #: ../system/core-workflows/condition-operators.rst:296
 msgid ""
 "Venn diagram of condition values A, B and an empty field. The two circles do "
 "not overlap."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:638
+#: ../misc/object-conditions/basics.rst:710
 #: ../system/core-workflows/condition-operators.rst:296
 msgid "The field holds no values at all."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:650
-#: ../misc/object-conditions/basics.rst:653
+#: ../misc/object-conditions/basics.rst:722
+#: ../misc/object-conditions/basics.rst:725
 #: ../system/core-workflows/condition-operators.rst:308
 #: ../system/core-workflows/condition-operators.rst:314
 msgid "No value is present."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:656
+#: ../misc/object-conditions/basics.rst:728
 msgid "No condition value is present in the field."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:664
+#: ../misc/object-conditions/basics.rst:736
 msgid "Regex"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:669
+#: ../misc/object-conditions/basics.rst:741
 msgid "Regex support"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:667
+#: ../misc/object-conditions/basics.rst:739
 msgid ""
 "**matches regex** and **does not match regex** are supported only in "
 "Triggers, Time Accounting selector, Postmaster Filters, Automatic ticket "
 "assignment and Core Workflow."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:675
+#: ../misc/object-conditions/basics.rst:747
 msgid "\"Old\" style ``regex:...`` conditions"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:672
+#: ../misc/object-conditions/basics.rst:744
 msgid ""
 "If you update your Zammad from 6.0 or prior and you have already conditions "
 "with **contains** or **contains not** including a regex filter (i.e. "
@@ -17410,95 +18130,95 @@ msgid ""
 "regex** and **does not match regex** operators."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:680
+#: ../misc/object-conditions/basics.rst:752
 msgid "Email Urgency"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:682
+#: ../misc/object-conditions/basics.rst:754
 msgid ""
 "Zammad derives the **Email urgency** from several message headers. The table "
 "shows what each of them has to state. Header values are checked case-"
 "insensitively, so ``High`` and ``high`` are both recognized:"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:690
+#: ../misc/object-conditions/basics.rst:762
 msgid "Header"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:691
+#: ../misc/object-conditions/basics.rst:763
 msgid "high"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:692
+#: ../misc/object-conditions/basics.rst:764
 msgid "normal"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:693
+#: ../misc/object-conditions/basics.rst:765
 msgid "low"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:694
+#: ../misc/object-conditions/basics.rst:766
 msgid "``Importance``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:695
+#: ../misc/object-conditions/basics.rst:767
 msgid "``high``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:696
-#: ../misc/object-conditions/basics.rst:700
+#: ../misc/object-conditions/basics.rst:768
+#: ../misc/object-conditions/basics.rst:772
 msgid "``normal``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:697
+#: ../misc/object-conditions/basics.rst:769
 msgid "``low``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:698
+#: ../misc/object-conditions/basics.rst:770
 msgid "``Priority``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:699
+#: ../misc/object-conditions/basics.rst:771
 msgid "``urgent``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:701
+#: ../misc/object-conditions/basics.rst:773
 msgid "``non-urgent``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:702
+#: ../misc/object-conditions/basics.rst:774
 msgid "``X-Priority``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:703
+#: ../misc/object-conditions/basics.rst:775
 msgid "``1``, ``2``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:704
+#: ../misc/object-conditions/basics.rst:776
 msgid "``3``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:705
+#: ../misc/object-conditions/basics.rst:777
 msgid "``4``, ``5``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:706
+#: ../misc/object-conditions/basics.rst:778
 msgid "``X-MSMail-Priority``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:707
+#: ../misc/object-conditions/basics.rst:779
 msgid "``High``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:708
+#: ../misc/object-conditions/basics.rst:780
 msgid "``Normal``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:709
+#: ../misc/object-conditions/basics.rst:781
 msgid "``Low``"
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:711
+#: ../misc/object-conditions/basics.rst:783
 msgid ""
 "The headers are checked in the order of the table. ``Priority``, ``X-"
 "Priority`` and ``X-MSMail-Priority`` only count when they state a value "
@@ -17507,13 +18227,13 @@ msgid ""
 "not recognize the value, the message has no urgency."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:717
+#: ../misc/object-conditions/basics.rst:789
 msgid ""
 "For ``X-Priority``, only the leading digit counts, so ``1 (Highest)`` still "
 "reads as high."
 msgstr ""
 
-#: ../misc/object-conditions/basics.rst:720
+#: ../misc/object-conditions/basics.rst:792
 msgid ""
 "A message that states no urgency has none. The **is none of** operator also "
 "matches such messages."
@@ -17704,11 +18424,6 @@ msgstr ""
 msgid ""
 "Learn how Zammad's expert mode for conditions allows you to create even more "
 "powerful conditions with AND/OR relations."
-msgstr ""
-
-#: ../misc/system-notifications.rst:2 ../system/integrations/pgp.rst:93
-#: ../system/integrations/smime.rst:117
-msgid "System Notifications"
 msgstr ""
 
 #: ../misc/system-notifications.rst:4
@@ -18285,7 +19000,7 @@ msgid ""
 "<https://apidock.com/ruby/DateTime/strftime>`_."
 msgstr ""
 
-#: ../misc/variables/article.rst:2
+#: ../misc/variables/article.rst:2 ../settings/ticket.rst:263
 msgid "Articles"
 msgstr ""
 
@@ -20557,7 +21272,7 @@ msgid ""
 msgstr ""
 
 #: ../settings/security/base.rst:2 ../settings/system/base.rst:2
-#: ../settings/ticket.rst:9
+#: ../settings/ticket.rst:8
 msgid "Base"
 msgstr ""
 
@@ -20661,6 +21376,12 @@ msgid ""
 "next visit of the login page after that redirects again. With the redirect "
 "in place, the administrator fallback under :ref:`Password Login "
 "<security_password_login>` stays available."
+msgstr ""
+
+#: ../settings/security/base.rst:109 ../settings/security/password.rst:74
+#: ../settings/ticket.rst:137 ../settings/ticket.rst:285
+#: ../settings/ticket.rst:320 ../settings/ticket.rst:329
+msgid "Default: ``no``"
 msgstr ""
 
 #: ../settings/security/base.rst:113
@@ -20818,7 +21539,7 @@ msgid ""
 "unlock their account."
 msgstr ""
 
-#: ../settings/security/password.rst:31 ../settings/ticket.rst:154
+#: ../settings/security/password.rst:31 ../settings/ticket.rst:153
 msgid "Default: ``5``"
 msgstr ""
 
@@ -21034,14 +21755,19 @@ msgid ""
 "authentication providers to their account manually, and may see errors that "
 "their email address is already used for another user. If you want your users "
 "to be able to log in with their existing accounts, enable **Automatic "
-"account link on initial logon** by setting it to ``yes``."
+"account link on initial logon** by setting it to ``yes``. Zammad trusts the "
+"email address the provider sends as is, so enable this only if all "
+"configured providers verify email addresses. For OpenID Connect, Zammad "
+"skips this email address match when the provider reports the address as "
+"unverified. If the provider sends no verification claim, Zammad still "
+"matches the account by email address."
 msgstr ""
 
-#: ../settings/security/third-party.rst:36
+#: ../settings/security/third-party.rst:41
 msgid "Automatic Account Linking Notification"
 msgstr ""
 
-#: ../settings/security/third-party.rst:38
+#: ../settings/security/third-party.rst:43
 msgid ""
 "Enable this setting to notify users when a new third-party application has "
 "been linked to their account. The notification is sent once per application "
@@ -21051,21 +21777,21 @@ msgid ""
 "account. It therefore only applies to:"
 msgstr ""
 
-#: ../settings/security/third-party.rst:45
+#: ../settings/security/third-party.rst:50
 msgid "manual account linking in the third-party page of the user's profile"
 msgstr ""
 
-#: ../settings/security/third-party.rst:46
+#: ../settings/security/third-party.rst:51
 msgid ""
 "logging into an existing local account via **automatic account link on "
 "initial logon**"
 msgstr ""
 
-#: ../settings/security/third-party.rst:50
+#: ../settings/security/third-party.rst:55
 msgid "Skip User Creation on Logon"
 msgstr ""
 
-#: ../settings/security/third-party.rst:52
+#: ../settings/security/third-party.rst:57
 msgid ""
 "By default, Zammad creates a new user account when a user logs in via a "
 "third-party application for the first time and no matching account exists. "
@@ -21077,11 +21803,11 @@ msgid ""
 "matches an existing account."
 msgstr ""
 
-#: ../settings/security/third-party.rst:62
+#: ../settings/security/third-party.rst:67
 msgid "Login Providers"
 msgstr ""
 
-#: ../settings/security/third-party.rst:64
+#: ../settings/security/third-party.rst:69
 msgid ""
 "Check your provider's documentation first. The configuration examples we "
 "provide for some providers are partially outdated."
@@ -22129,7 +22855,9 @@ msgstr ""
 #: ../settings/security/third-party/openid-connect.rst:92
 msgid ""
 "See :ref:`automatic account linking <automatic-account-linking>` for details "
-"on how to link existing Zammad accounts to OP accounts."
+"on how to link existing Zammad accounts to OP accounts. Zammad skips the "
+"email address match when your OP reports the address as unverified. If your "
+"OP sends no verification claim, Zammad still matches by email address."
 msgstr ""
 
 #: ../settings/security/third-party/saml.rst:2
@@ -23650,182 +24378,181 @@ msgstr ""
 #: ../settings/ticket.rst:4
 msgid ""
 "To configure general ticket settings under *Settings > Ticket*, the "
-"permission ``admin.ticket`` is required. Additional settings for the ticket "
-"composer interface can be found in the :doc:`/misc/composer`."
-msgstr ""
-
-#: ../settings/ticket.rst:17
-msgid "Ticket Hook"
-msgstr ""
-
-#: ../settings/ticket.rst:12
-msgid "The identifier for a ticket, e.g. Ticket#, Call#, MyTicket#."
-msgstr ""
-
-#: ../settings/ticket.rst:14
-msgid "Default: ``Ticket#``"
+"permission ``admin.ticket`` is required."
 msgstr ""
 
 #: ../settings/ticket.rst:16
+msgid "Ticket Hook"
+msgstr ""
+
+#: ../settings/ticket.rst:11
+msgid "The identifier for a ticket, e.g. Ticket#, Call#, MyTicket#."
+msgstr ""
+
+#: ../settings/ticket.rst:13
+msgid "Default: ``Ticket#``"
+msgstr ""
+
+#: ../settings/ticket.rst:15
 msgid ""
 "If you change the ticket hook on a system with production data, you have "
 "to :docs:`rebuild the Elasticsearch index </install/elasticsearch.html#es-"
 "rebuild-searchindex>`."
 msgstr ""
 
-#: ../settings/ticket.rst:47
+#: ../settings/ticket.rst:46
 msgid "Ticket Hook Position"
 msgstr ""
 
-#: ../settings/ticket.rst:20
+#: ../settings/ticket.rst:19
 msgid ""
 "With this setting, you can decide if the ticket hook/number should be "
 "included in the title and on which side it is inserted."
 msgstr ""
 
-#: ../settings/ticket.rst:27
+#: ../settings/ticket.rst:26
 msgid "Right"
 msgstr ""
 
-#: ../settings/ticket.rst:24
+#: ../settings/ticket.rst:23
 msgid ""
 "This setting will add the ticket reference on the right site of the subject."
 msgstr ""
 
-#: ../settings/ticket.rst:27
+#: ../settings/ticket.rst:26
 msgid "Example: ``Some Subject [Ticket#12345]``"
 msgstr ""
 
-#: ../settings/ticket.rst:33
+#: ../settings/ticket.rst:32
 msgid "Left"
 msgstr ""
 
-#: ../settings/ticket.rst:30
+#: ../settings/ticket.rst:29
 msgid ""
 "This setting will add the ticket reference on the left site of the subject."
 msgstr ""
 
-#: ../settings/ticket.rst:33
+#: ../settings/ticket.rst:32
 msgid "Example: ``[Ticket#12345] Some Subject``"
 msgstr ""
 
-#: ../settings/ticket.rst:36
+#: ../settings/ticket.rst:35
 msgid "None"
 msgstr ""
 
-#: ../settings/ticket.rst:36
+#: ../settings/ticket.rst:35
 msgid "This will completely remove ticket references from the subject."
 msgstr ""
 
-#: ../settings/ticket.rst:40
+#: ../settings/ticket.rst:39
 msgid ""
 "Please ensure to take a look at your channel settings when using email-based "
 "channels to ensure you have at least one reference that helps Zammad to "
 "assign follow-ups correctly."
 msgstr ""
 
-#: ../settings/ticket.rst:44
+#: ../settings/ticket.rst:43
 msgid ""
 "Disabling this and not setting up any further follow up detection will lead "
 "to unexpected results!"
 msgstr ""
 
-#: ../settings/ticket.rst:47
+#: ../settings/ticket.rst:46
 msgid "Default: ``right``"
 msgstr ""
 
-#: ../settings/ticket.rst:76
+#: ../settings/ticket.rst:75
 msgid "Ticket Last Contact Behaviour"
 msgstr ""
 
-#: ../settings/ticket.rst:50
+#: ../settings/ticket.rst:49
 msgid ""
 "This setting changes the way Zammad updates the ``Last Contact`` value of a "
 "ticket. This is fairly important for overviews and what you expect upon "
 "ticket updates of a customer."
 msgstr ""
 
-#: ../settings/ticket.rst:61
+#: ../settings/ticket.rst:60
 msgid ""
 "Use the start time of the last customer thread (which may consist of "
 "multiple articles)."
 msgstr ""
 
-#: ../settings/ticket.rst:55
+#: ../settings/ticket.rst:54
 msgid ""
 "If this option is chosen, Zammad will update the last updated value just "
 "once if a customer replies. After that, Zammad will wait for an agent to "
 "react."
 msgstr ""
 
-#: ../settings/ticket.rst:59
+#: ../settings/ticket.rst:58
 msgid ""
 "This comes in handy if you want to work tickets in the order of their first "
 "update. This will not change ticket orders if customers decide to \"bump\" "
 "the ticket affected."
 msgstr ""
 
-#: ../settings/ticket.rst:66
+#: ../settings/ticket.rst:65
 msgid "Use the time of the very last customer article."
 msgstr ""
 
-#: ../settings/ticket.rst:64
+#: ../settings/ticket.rst:63
 msgid ""
 "When setting this option, Zammad will always update the last updated value. "
 "This means that if ordering by ``Last Update``, ticket orders will change if "
 "customers \"bump\" the ticket."
 msgstr ""
 
-#: ../settings/ticket.rst:73
+#: ../settings/ticket.rst:72
 msgid "Last contact value used on :doc:`/manage/overviews`"
 msgstr ""
 
-#: ../settings/ticket.rst:74
+#: ../settings/ticket.rst:73
 msgid "Last contact value used on :doc:`/manage/trigger`"
 msgstr ""
 
-#: ../settings/ticket.rst:76
+#: ../settings/ticket.rst:75
 msgid ""
 "Default: ``Use the start time of the last customer thread (which may consist "
 "of multiple articles).``"
 msgstr ""
 
-#: ../settings/ticket.rst:100
+#: ../settings/ticket.rst:99
 msgid "Ticket Organization Reassignment"
 msgstr ""
 
-#: ../settings/ticket.rst:79
+#: ../settings/ticket.rst:78
 msgid ""
 "This setting changes the way Zammad updates the organization field of the "
 "tickets whenever the primary organization of a user is changed."
 msgstr ""
 
-#: ../settings/ticket.rst:85
+#: ../settings/ticket.rst:84
 msgid "Update the most recent tickets."
 msgstr ""
 
-#: ../settings/ticket.rst:83
+#: ../settings/ticket.rst:82
 msgid ""
 "If this option is chosen, Zammad will update the 100 most recent tickets "
 "where the user is the ticket customer. The ticket organization field will be "
 "automatically set to the new primary organization of the user."
 msgstr ""
 
-#: ../settings/ticket.rst:98
+#: ../settings/ticket.rst:97
 msgid "Do not update any tickets."
 msgstr ""
 
-#: ../settings/ticket.rst:88
+#: ../settings/ticket.rst:87
 msgid ""
 "When choosing this option, Zammad will not update any tickets when the "
 "user's primary organization is changed."
 msgstr ""
 
-#: ../settings/ticket.rst:91
+#: ../settings/ticket.rst:90
 msgid "**Use with care!**"
 msgstr ""
 
-#: ../settings/ticket.rst:93
+#: ../settings/ticket.rst:92
 msgid ""
 "Using this option may lead to inconsistencies in the system as the ticket "
 "organization may become decoupled from the ticket customer. However, you may "
@@ -23834,40 +24561,40 @@ msgid ""
 "of the original organization of the customer."
 msgstr ""
 
-#: ../settings/ticket.rst:100
+#: ../settings/ticket.rst:99
 msgid "Default: ``Update the most recent tickets.``"
 msgstr ""
 
-#: ../settings/ticket.rst:124
+#: ../settings/ticket.rst:123
 msgid "Ticket Number Format"
 msgstr ""
 
-#: ../settings/ticket.rst:106
+#: ../settings/ticket.rst:105
 msgid ""
 "This setting defines the way Zammad's ticket number will look. Changing this "
 "setting in production will cause follow up detection to fail."
 msgstr ""
 
-#: ../settings/ticket.rst:114
+#: ../settings/ticket.rst:113
 msgid "Increment (SystemID.Counter)"
 msgstr ""
 
-#: ../settings/ticket.rst:110
+#: ../settings/ticket.rst:109
 msgid ""
 "The increment value contains the SystemID (automatically generated during "
 "installation) and a increment which counts up with every new Ticket. The "
 "increment will automatically get another digit if needed."
 msgstr ""
 
-#: ../settings/ticket.rst:114
+#: ../settings/ticket.rst:113
 msgid "Examples: ``1010138``, ``1010139``"
 msgstr ""
 
-#: ../settings/ticket.rst:122
+#: ../settings/ticket.rst:121
 msgid "Date (Year.Month.Day.SystemID.Counter)"
 msgstr ""
 
-#: ../settings/ticket.rst:117
+#: ../settings/ticket.rst:116
 msgid ""
 "This version of the ticket number is fairly long. However, because it "
 "contains the date of ticket creation, it also allows you to see when the "
@@ -23875,52 +24602,52 @@ msgid ""
 "you've worked with OTRS already."
 msgstr ""
 
-#: ../settings/ticket.rst:122
+#: ../settings/ticket.rst:121
 msgid "Examples: ``201206231010138``, ``201206231010139``"
 msgstr ""
 
-#: ../settings/ticket.rst:124
+#: ../settings/ticket.rst:123
 msgid "Default: ``Increment (SystemID.Counter)``"
 msgstr ""
 
-#: ../settings/ticket.rst:154
+#: ../settings/ticket.rst:153
 msgid "OPTIONS"
 msgstr ""
 
-#: ../settings/ticket.rst:127
+#: ../settings/ticket.rst:126
 msgid ""
 "The below options allow you to further customize your ticket number. The "
 "availability of options differ depending of the chosen ticket number format "
 "above."
 msgstr ""
 
-#: ../settings/ticket.rst:138
+#: ../settings/ticket.rst:137
 msgid "Checksum"
 msgstr ""
 
-#: ../settings/ticket.rst:132
+#: ../settings/ticket.rst:131
 msgid ""
 "If set to yes, we'll built a checksum to further \"unique\" the ticket "
 "number of your system. If you're dealing with many other ticket systems this "
 "might help to prevent false positive follow up detection on tickets."
 msgstr ""
 
-#: ../settings/ticket.rst:136
+#: ../settings/ticket.rst:135
 msgid "This will also add another digit to the ticket number."
 msgstr ""
 
-#: ../settings/ticket.rst:154
+#: ../settings/ticket.rst:153
 msgid "Min. size of Number"
 msgstr ""
 
-#: ../settings/ticket.rst:141
+#: ../settings/ticket.rst:140
 msgid ""
 "This setting defines the minimum length of your ticket number. If your "
 "counter is not yet high enough, Zammad will fill the number with zeros to "
 "ensure the wanted length."
 msgstr ""
 
-#: ../settings/ticket.rst:145
+#: ../settings/ticket.rst:144
 msgid ""
 "Please note that the minimum length is ``3`` (SystemID + at least one digit "
 "if below 10). Also, if the length is no longer long enough, the number will "
@@ -23928,17 +24655,17 @@ msgid ""
 "it's save to keep it at 5 or set it lower if wanted."
 msgstr ""
 
-#: ../settings/ticket.rst:151
+#: ../settings/ticket.rst:150
 msgid ""
 "This option is only available if ticket number format is set to "
 "``Increment``!"
 msgstr ""
 
-#: ../settings/ticket.rst:159
+#: ../settings/ticket.rst:158
 msgid "Auto-Assignment"
 msgstr ""
 
-#: ../settings/ticket.rst:161
+#: ../settings/ticket.rst:160
 msgid ""
 "In a larger Zammad environment, it happens that several agents open the same "
 "ticket at the same time. Although collision detection is then effective, the "
@@ -23946,20 +24673,20 @@ msgid ""
 "assignment of tickets when a ticket is opened."
 msgstr ""
 
-#: ../settings/ticket.rst:166
+#: ../settings/ticket.rst:165
 msgid ""
 "The auto assignment only works if the ticket has no owner yet. By default, "
 "the agent can always reset the ticket owner to ``-`` if needed."
 msgstr ""
 
-#: ../settings/ticket.rst:169
+#: ../settings/ticket.rst:168
 msgid ""
 "If you want to use this function for only specific tickets, you can "
 "configure the conditions accordingly to meet your requirement. By default, "
 "the condition affects all tickets with the state ``open``."
 msgstr ""
 
-#: ../settings/ticket.rst:175
+#: ../settings/ticket.rst:174
 msgid ""
 "If you need to exclude users (e.g. a team leader), you can search and select "
 "the desired agents in the **Excepted Users** list. The search function in "
@@ -23967,81 +24694,11 @@ msgid ""
 "to help you with the configuration."
 msgstr ""
 
-#: ../settings/ticket.rst:181
-msgid "Language Detection"
-msgstr ""
-
-#: ../settings/ticket.rst:183
-msgid ""
-"Zammad offers a built in language detection for articles. By default, it is "
-"turned off. Turn it on by selecting a backend service and confirm by "
-"clicking ``Submit``."
-msgstr ""
-
-#: ../settings/ticket.rst:187
-msgid ""
-"After enabling it, Zammad tries to detect the language of each **new** "
-"article. The language is not detected for existing articles."
-msgstr ""
-
-#: ../settings/ticket.rst:191
-msgid ""
-"Currently, there is only one backend service available: `Compact Language "
-"Detection <https://github.com/jtoy/cld>`_."
-msgstr ""
-
-#: ../settings/ticket.rst:193
-msgid ""
-"Be aware that this feature is in its early stages. Enhancements may come in "
-"very soon."
-msgstr ""
-
-#: ../settings/ticket.rst:195
-msgid "While we noticed it works pretty well, it may fail for some edge cases."
-msgstr ""
-
-#: ../settings/ticket.rst:196
-msgid ""
-"The language selection in conditions and the output in the article detail "
-"view is always in English. The language names are not translated into user's "
-"current language."
-msgstr ""
-
-#: ../settings/ticket.rst:200
-msgid ""
-"You can see the name of the detected language in the detail view of an "
-"article. You can display additional information by clicking on an article, "
-"which expands more details:"
-msgstr ""
-
-#: ../settings/ticket.rst:None
-msgid "Screenshot showing detected language in article detail view"
-msgstr ""
-
-#: ../settings/ticket.rst:208
-msgid "If you are wondering what this feature is useful for, some ideas:"
-msgstr ""
-
-#: ../settings/ticket.rst:210
-msgid ""
-"Use the detected language as a condition attribute in triggers and "
-"schedulers. Examples are: to send auto replies in different languages "
-"(see :doc:`trigger examples </manage/trigger>`) and to move tickets in a "
-"specific language into a specific group."
-msgstr ""
-
-#: ../settings/ticket.rst:214
-msgid ""
-"Search by the new article attribute in the advanced search (both via "
-"language code and language name). Examples: "
-"``article.detected_language:en``, ``article.detected_language_name:english``"
-msgstr ""
-
-#: ../settings/ticket.rst:243
+#: ../settings/ticket.rst:204
 msgid "Default Notifications"
 msgstr ""
 
-#: ../settings/ticket.rst:222
+#: ../settings/ticket.rst:183
 msgid ""
 "This setting allows you to configure the default ticket notifications that "
 "will be applied to all new agent users (incl. users who were just assigned "
@@ -24049,21 +24706,21 @@ msgid ""
 "click on ``Save``."
 msgstr ""
 
-#: ../settings/ticket.rst:227
+#: ../settings/ticket.rst:188
 msgid ""
 "In case an agent already exists, their ticket notification preferences will "
 "be preserved. Optionally, you can also ``Apply current defaults to all "
 "agents``."
 msgstr ""
 
-#: ../settings/ticket.rst:233
+#: ../settings/ticket.rst:194
 msgid ""
 "**Potential time-consuming action:** Applying default ticket notifications "
 "to all agent users may take some time to complete, be patient! The exact "
 "time will depend on the size of your system and the number of agents."
 msgstr ""
 
-#: ../settings/ticket.rst:237
+#: ../settings/ticket.rst:198
 msgid ""
 "**Active agents only!** When current default ticket notifications are "
 "applied, only active agent users are considered. In case an agent is re-"
@@ -24071,13 +24728,13 @@ msgid ""
 "configuration."
 msgstr ""
 
-#: ../settings/ticket.rst:242
+#: ../settings/ticket.rst:203
 msgid ""
 "In case you want to go back to the initial state of ticket notifications, "
 "just use the ``Reset to default`` button."
 msgstr ""
 
-#: ../settings/ticket.rst:245
+#: ../settings/ticket.rst:206
 msgid ""
 "Push notifications on the mobile devices of your agents follow the same "
 "notification settings and can't be configured separately. Zammad does not "
@@ -24086,26 +24743,26 @@ msgid ""
 "the :user-docs:`mobile view documentation </extras/mobile-view.html>`."
 msgstr ""
 
-#: ../settings/ticket.rst:254
+#: ../settings/ticket.rst:215
 msgid "Duplicate Detection"
 msgstr ""
 
-#: ../settings/ticket.rst:296
+#: ../settings/ticket.rst:258
 msgid "Detect Duplicate Ticket Creation"
 msgstr ""
 
-#: ../settings/ticket.rst:257
+#: ../settings/ticket.rst:218
 msgid ""
 "This setting turns on the duplicate ticket detection mechanism during ticket "
 "creation. If similar tickets are found in the system, a suitable warning "
 "will be shown to the user trying to create a ticket."
 msgstr ""
 
-#: ../settings/ticket.rst:264
+#: ../settings/ticket.rst:225
 msgid "A Sample Duplicate Ticket Warning"
 msgstr ""
 
-#: ../settings/ticket.rst:266
+#: ../settings/ticket.rst:227
 msgid ""
 "You can choose which ticket attributes will be matched by selecting them in "
 "**Attributes to compare** field. Only if the ticket attribute value provided "
@@ -24113,23 +24770,23 @@ msgid ""
 "existing ticket, the warning will be shown."
 msgstr ""
 
-#: ../settings/ticket.rst:271
+#: ../settings/ticket.rst:232
 msgid "**Warning title** and **Warning message** are configurable as well."
 msgstr ""
 
-#: ../settings/ticket.rst:273
+#: ../settings/ticket.rst:234
 msgid ""
 "You can limit the detection only to certain user roles. By default, only "
 "agents will see the warning."
 msgstr ""
 
-#: ../settings/ticket.rst:276
+#: ../settings/ticket.rst:237
 msgid ""
 "If you don't want to show the matched tickets as part of the warning, you "
 "can set **Show matching ticket(s) in the warning** setting to *no*."
 msgstr ""
 
-#: ../settings/ticket.rst:279
+#: ../settings/ticket.rst:240
 msgid ""
 "By default, **Permission level for looking up ticket** is set to *User*, "
 "which  means user permissions will be honored during search. The user will "
@@ -24139,28 +24796,153 @@ msgid ""
 "permissions."
 msgstr ""
 
-#: ../settings/ticket.rst:285
+#: ../settings/ticket.rst:246
 msgid "**🦺 Safety first!**"
 msgstr ""
 
-#: ../settings/ticket.rst:287
+#: ../settings/ticket.rst:248
 msgid ""
 "Even if the permission level is set to *System*, the user will not be shown "
 "the tickets they don't have access to in the warning, even if they match."
 msgstr ""
 
-#: ../settings/ticket.rst:291
+#: ../settings/ticket.rst:252
 msgid ""
 "However, just the confirmation about the existence of the tickets in the "
 "system may be considered an unwanted information disclosure. Use this option "
 "carefully!"
 msgstr ""
 
-#: ../settings/ticket.rst:295
+#: ../settings/ticket.rst:256
 msgid ""
 "Finally, you can configure between matching within **All tickets** or **Open "
 "tickets** only by setting **Match tickets in following states**. Depending "
 "on the current ticket state, a ticket may or not be matched."
+msgstr ""
+
+#: ../settings/ticket.rst:265
+msgid ""
+"The **Articles** tab, the last one in *Settings > Ticket*, holds the "
+"composer settings and the article language detection. They apply to all "
+"tickets and all users. The cogwheel button in the ticket detail view opens "
+"the same settings and is only shown to users with the ``admin.ticket`` "
+"permission."
+msgstr ""
+
+#: ../settings/ticket.rst:275
+msgid "Note - default visibility"
+msgstr ""
+
+#: ../settings/ticket.rst:271
+msgid ""
+"This setting decides the default visibility of note articles. This affects "
+"only notes, the article type Zammad offers by default for a new article. The "
+"visibility of phone or email articles is not affected."
+msgstr ""
+
+#: ../settings/ticket.rst:275
+msgid "Default: ``internal``"
+msgstr ""
+
+#: ../settings/ticket.rst:285
+msgid "Article - visibility confirmation dialog"
+msgstr ""
+
+#: ../settings/ticket.rst:278
+msgid ""
+"This setting allows administrators to enforce a confirmation dialog for "
+"agents when they try to change the article visibility from internal to "
+"public."
+msgstr ""
+
+#: ../settings/ticket.rst:282
+msgid ""
+"This setting affects all article types in the UI, whether the article "
+"already exists or is still a draft."
+msgstr ""
+
+#: ../settings/ticket.rst:310
+msgid "Article - language detection service"
+msgstr ""
+
+#: ../settings/ticket.rst:288
+msgid ""
+"Zammad offers a built-in language detection for articles. By default, it is "
+"turned off. Turn it on by selecting a backend service and confirm by "
+"clicking ``Submit``. Currently, `Compact Language Detection <https://"
+"github.com/jtoy/cld>`_ is the only available backend service. After enabling "
+"it, Zammad tries to detect the language of each **new** article. The "
+"language is not detected for existing articles. The detail view of an "
+"article shows the detected language. Clicking the article shows additional "
+"details:"
+msgstr ""
+
+#: ../settings/ticket.rst:0
+msgid "Screenshot showing detected language in article detail view"
+msgstr ""
+
+#: ../settings/ticket.rst:301
+msgid ""
+"The detected language is available as a condition attribute in triggers and "
+"schedulers, for example to send auto replies in different languages "
+"(see :doc:`trigger examples </manage/trigger>`) or to move tickets in a "
+"specific language into a specific group. The advanced search also accepts "
+"it, both via language code and language name: "
+"``article.detected_language:en``, ``article.detected_language_name:english``."
+msgstr ""
+
+#: ../settings/ticket.rst:308
+msgid ""
+"The language selection in conditions and the output in the article detail "
+"view are always in English. The language names are not translated into the "
+"user's current language."
+msgstr ""
+
+#: ../settings/ticket.rst:320
+msgid "Email - subject field"
+msgstr ""
+
+#: ../settings/ticket.rst:313
+msgid ""
+"When setting this option to ``yes``, Zammad also displays the subject field "
+"when answering via email articles. This works whether you click ``reply`` or "
+"switch to the email article type manually. The subject can then differ from "
+"the ticket title."
+msgstr ""
+
+#: ../settings/ticket.rst:318
+msgid "If set to ``no``, Zammad uses the ticket's title as subject."
+msgstr ""
+
+#: ../settings/ticket.rst:329
+msgid "Email - full quote"
+msgstr ""
+
+#: ../settings/ticket.rst:323
+msgid ""
+"Setting this option to ``yes`` always adds the content of the answered "
+"article as a quotation below your signature."
+msgstr ""
+
+#: ../settings/ticket.rst:326
+msgid ""
+"This does not affect the \"mark and quote\" functionality. If you mark text "
+"with this setting enabled, Zammad uses the marked text as a quote instead."
+msgstr ""
+
+#: ../settings/ticket.rst:337
+msgid "Email - quote header"
+msgstr ""
+
+#: ../settings/ticket.rst:332
+msgid ""
+"If you don't want Zammad to insert a header with the date, time and name of "
+"the article you're quoting in front of the quoted message, set this to "
+"``no``."
+msgstr ""
+
+#: ../settings/ticket.rst:336
+msgid "Example: ``On Thursday, June 27, 2019, 3:37:11 PM, Jacob Smith wrote:``"
 msgstr ""
 
 #: ../system/api.rst:2
@@ -27703,6 +28485,72 @@ msgstr ""
 msgid "Users with several devices also have several SIP-IDs."
 msgstr ""
 
+#: ../system/integrations/deepl.rst:2
+msgid "DeepL"
+msgstr ""
+
+#: ../system/integrations/deepl.rst:4
+msgid ""
+"DeepL is a machine translation service that Zammad can use to translate the "
+"articles of a ticket. The integration is configured under *System > "
+"Integrations > DeepL* and requires the ``admin.integration`` permission. "
+"Activate it with the switch next to the page title. Only one translation "
+"service is active at a time, and the switch asks for confirmation while "
+"another one is on."
+msgstr ""
+
+#: ../system/integrations/deepl.rst:12
+#: ../system/integrations/libre_translate.rst:13
+msgid "Provider Settings"
+msgstr ""
+
+#: ../system/integrations/deepl.rst:17
+msgid "API plan"
+msgstr ""
+
+#: ../system/integrations/deepl.rst:15
+msgid ""
+"The plan of your DeepL account. **Developer API (api-free.deepl.com)** "
+"belongs to the free plan, **Growth/Enterprise API (api.deepl.com)** to a "
+"paid one. The plan decides which DeepL host Zammad sends your key to."
+msgstr ""
+
+#: ../system/integrations/deepl.rst:20
+#: ../system/integrations/libre_translate.rst:21
+msgid "API key"
+msgstr ""
+
+#: ../system/integrations/deepl.rst:20
+msgid "The authentication key of your DeepL account."
+msgstr ""
+
+#: ../system/integrations/deepl.rst:22
+msgid ""
+"Press ``Save`` to store the configuration. Zammad tests the credentials with "
+"a short translation request right away. A key DeepL refuses or a host it "
+"cannot reach is reported, and the configuration is not stored. Zammad offers "
+"only the target languages DeepL supports, so articles cannot be translated "
+"into every language that is active in your instance. Below the credentials, "
+"the tab holds the article settings that all translation services share, "
+"see :ref:`Article Settings <article-translation-settings>`."
+msgstr ""
+
+#: ../system/integrations/deepl.rst:33
+msgid ""
+"The **Recent Logs** tab lists the latest requests to DeepL. Click a row to "
+"see the URL, the method, the status and the request and response payload. "
+"This helps when a translation fails or DeepL rejects a request."
+msgstr ""
+
+#: ../system/integrations/deepl.rst:40
+#: ../system/integrations/libre_translate.rst:42
+msgid ""
+"Agents can rate translations of this service as well. The **Feedback** tab "
+"downloads the feedback agents left on translations of this service and is "
+"only visible to admins who additionally hold the ``admin.ai_feedback_logs`` "
+"permission."
+msgstr ""
+
 #: ../system/integrations/elasticsearch.rst:2
 msgid "Elasticsearch (SaaS)"
 msgstr ""
@@ -28427,10 +29275,14 @@ msgid "Integrations for Issue Trackers"
 msgstr ""
 
 #: ../system/integrations/index.rst:70
+msgid "Integrations for Translation"
+msgstr ""
+
+#: ../system/integrations/index.rst:80
 msgid "Other Integrations"
 msgstr ""
 
-#: ../system/integrations/index.rst:72
+#: ../system/integrations/index.rst:82
 msgid ""
 "This section will hold any other integration that can't be grouped up (yet)."
 msgstr ""
@@ -28690,6 +29542,53 @@ msgid ""
 "Especially a LDAP synchronization can cause many log entries. The web "
 "interface will always limit the number of shown entries to the last 50 "
 "entries."
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:2
+msgid "LibreTranslate"
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:4
+msgid ""
+"LibreTranslate is a machine translation service that you can run yourself or "
+"use as a hosted service. Zammad uses it to translate the articles of a "
+"ticket. The integration is configured under *System > Integrations > "
+"LibreTranslate* and requires the ``admin.integration`` permission. Activate "
+"it with the switch next to the page title. Only one translation service is "
+"active at a time, and the switch asks for confirmation while another one is "
+"on."
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:16
+msgid ""
+"The address of your LibreTranslate instance, for example ``https://"
+"libretranslate.com``."
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:20
+msgid ""
+"The key your instance asks for. Leave the field empty for an instance that "
+"requires no authentication."
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:23
+msgid ""
+"Press ``Save`` to store the configuration. Zammad fetches the language list "
+"of the instance and translates a short text to test the settings. An "
+"instance that cannot be reached or a key it refuses is reported, and the "
+"configuration is not stored. Zammad offers only the target languages the "
+"instance serves, so articles cannot be translated into every language that "
+"is active in your instance. Below the credentials, the tab holds the article "
+"settings that all translation services share, see :ref:`Article Settings "
+"<article-translation-settings>`."
+msgstr ""
+
+#: ../system/integrations/libre_translate.rst:35
+msgid ""
+"The **Recent Logs** tab lists the latest requests to LibreTranslate. Click a "
+"row to see the URL, the method, the status and the request and response "
+"payload. This helps when a translation fails or the instance rejects a "
+"request."
 msgstr ""
 
 #: ../system/integrations/pgp.rst:2
