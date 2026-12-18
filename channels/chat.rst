@@ -92,9 +92,14 @@ earlier Zammad versions, ``cssUrl`` and ``background`` work as before:
 
 ``host``
    The address of your Zammad, like ``https://zammad.example.com``. If you
-   leave it empty, the chat takes it from the address of its script. The
-   websocket address of earlier code snippets, like
-   ``wss://zammad.example.com/ws``, still works.
+   leave it empty, the chat takes it from the address of its script.
+
+   Earlier code snippets named the websocket address here, like
+   ``wss://zammad.example.com/ws``. The chat no longer connects to ``/ws``.
+   Such an address still works if it has the host name of your Zammad: the
+   chat then connects to ``/cable`` of your Zammad instead. A websocket
+   address with another host name, like ``wss://chat.example.com:6042``, does
+   not work: remove ``host`` or set it to the address of your Zammad.
 
 ``target``
    The element of your page the chat is added to, ``document.body`` by default.
@@ -114,7 +119,9 @@ Websites With an Earlier Code Snippet
 Websites that embed the code snippet of an earlier Zammad version (with
 ``chat-no-jquery.min.js`` or ``chat.min.js``) keep working without any change.
 To switch to the current chat, replace the code snippet with the one from
-*Channels > Chat*. The options of your code snippet can stay as they are.
+*Channels > Chat*. The options of your code snippet can stay as they are. Only
+a ``host`` with another host name than your Zammad has to be removed or
+changed, as described under ``host`` above.
 
 Content Security Policy
 ^^^^^^^^^^^^^^^^^^^^^^^

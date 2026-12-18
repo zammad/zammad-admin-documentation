@@ -1346,103 +1346,107 @@ msgstr ""
 msgid "*Channels > Chat* lists the options of the chat in a table below the code snippets. ``host`` and ``target`` work differently than in the code snippets of earlier Zammad versions, ``cssUrl`` and ``background`` work as before:"
 msgstr ""
 
-#: ../channels/chat.rst:97
+#: ../channels/chat.rst:102
 msgid "``host``"
 msgstr ""
 
 #: ../channels/chat.rst:94
-msgid "The address of your Zammad, like ``https://zammad.example.com``. If you leave it empty, the chat takes it from the address of its script. The websocket address of earlier code snippets, like ``wss://zammad.example.com/ws``, still works."
+msgid "The address of your Zammad, like ``https://zammad.example.com``. If you leave it empty, the chat takes it from the address of its script."
 msgstr ""
 
-#: ../channels/chat.rst:101
+#: ../channels/chat.rst:97
+msgid "Earlier code snippets named the websocket address here, like ``wss://zammad.example.com/ws``. The chat no longer connects to ``/ws``. Such an address still works if it has the host name of your Zammad: the chat then connects to ``/cable`` of your Zammad instead. A websocket address with another host name, like ``wss://chat.example.com:6042``, does not work: remove ``host`` or set it to the address of your Zammad."
+msgstr ""
+
+#: ../channels/chat.rst:106
 msgid "``target``"
 msgstr ""
 
-#: ../channels/chat.rst:100
+#: ../channels/chat.rst:105
 msgid "The element of your page the chat is added to, ``document.body`` by default. A jQuery object still works."
 msgstr ""
 
-#: ../channels/chat.rst:105
+#: ../channels/chat.rst:110
 msgid "``cssUrl``"
 msgstr ""
 
-#: ../channels/chat.rst:104
+#: ../channels/chat.rst:109
 msgid "The address of your own ``chat.css`` file. If you leave it empty, the chat loads the ``chat.css`` file of your Zammad. ``cssAutoload`` works as before."
 msgstr ""
 
-#: ../channels/chat.rst:109
+#: ../channels/chat.rst:114
 msgid "``background``"
 msgstr ""
 
-#: ../channels/chat.rst:108
+#: ../channels/chat.rst:113
 msgid "The color of the chat header, the buttons and the visitor's messages, which you choose in the designer."
 msgstr ""
 
-#: ../channels/chat.rst:112
+#: ../channels/chat.rst:117
 msgid "Websites With an Earlier Code Snippet"
 msgstr ""
 
-#: ../channels/chat.rst:114
-msgid "Websites that embed the code snippet of an earlier Zammad version (with ``chat-no-jquery.min.js`` or ``chat.min.js``) keep working without any change. To switch to the current chat, replace the code snippet with the one from *Channels > Chat*. The options of your code snippet can stay as they are."
+#: ../channels/chat.rst:119
+msgid "Websites that embed the code snippet of an earlier Zammad version (with ``chat-no-jquery.min.js`` or ``chat.min.js``) keep working without any change. To switch to the current chat, replace the code snippet with the one from *Channels > Chat*. The options of your code snippet can stay as they are. Only a ``host`` with another host name than your Zammad has to be removed or changed, as described under ``host`` above."
 msgstr ""
 
-#: ../channels/chat.rst:120
+#: ../channels/chat.rst:127
 msgid "Content Security Policy"
 msgstr ""
 
-#: ../channels/chat.rst:122
+#: ../channels/chat.rst:129
 msgid "If your website sends a Content Security Policy, it has to allow the chat:"
 msgstr ""
 
-#: ../channels/chat.rst:124
+#: ../channels/chat.rst:131
 msgid "``script-src``: the address of your Zammad, for the script of the chat and its translations."
 msgstr ""
 
-#: ../channels/chat.rst:126
+#: ../channels/chat.rst:133
 msgid "``connect-src``: the websocket address of your Zammad, like ``wss://zammad.example.com``. The chat connects to ``/cable`` instead of ``/ws`` as earlier code snippets did."
 msgstr ""
 
-#: ../channels/chat.rst:129
+#: ../channels/chat.rst:136
 msgid "``style-src``: the address of your Zammad, for the stylesheet of the chat. Earlier code snippets loaded it through a ``data:`` address, which the chat no longer needs."
 msgstr ""
 
-#: ../channels/chat.rst:132
+#: ../channels/chat.rst:139
 msgid "``img-src``: the address of your Zammad, for the avatars of your agents, and ``data:``, for the images sent in a chat."
 msgstr ""
 
-#: ../channels/chat.rst:135
+#: ../channels/chat.rst:142
 msgid "The ``new ZammadChat`` call of the code snippet is an inline script. It only runs if ``script-src`` allows it with a nonce or a hash. Otherwise, move the call into a script file of your website."
 msgstr ""
 
-#: ../channels/chat.rst:139
+#: ../channels/chat.rst:146
 msgid "The ``background`` and ``fontSize`` options only take effect if ``style-src`` allows inline styles."
 msgstr ""
 
-#: ../channels/chat.rst:143
+#: ../channels/chat.rst:150
 msgid "Reverse Proxy"
 msgstr ""
 
-#: ../channels/chat.rst:145
+#: ../channels/chat.rst:152
 msgid "The nginx and Apache configurations that come with Zammad need no change. If a proxy of your own stands in front of Zammad, or one that lets only chosen addresses through to the internet, the visitors of your website have to reach:"
 msgstr ""
 
-#: ../channels/chat.rst:149
+#: ../channels/chat.rst:156
 msgid "``/chat/widget.js``, which Zammad answers with a redirect to the current script. A cache must not keep this redirect longer than its ``Cache-Control`` header allows."
 msgstr ""
 
-#: ../channels/chat.rst:152
+#: ../channels/chat.rst:159
 msgid "``/assets/chat/widget/``, the script, stylesheet and translations of the chat. Their names change with their content, so they can be cached without limit."
 msgstr ""
 
-#: ../channels/chat.rst:155
+#: ../channels/chat.rst:162
 msgid "``/cable`` as a websocket connection."
 msgstr ""
 
-#: ../channels/chat.rst:156
+#: ../channels/chat.rst:163
 msgid "``/api/v1/users/image/``, the avatars of your agents."
 msgstr ""
 
-#: ../channels/chat.rst:158
+#: ../channels/chat.rst:165
 msgid "Websites with an earlier code snippet keep connecting to ``/ws``."
 msgstr ""
 
