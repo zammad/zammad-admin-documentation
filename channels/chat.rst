@@ -128,5 +128,20 @@ If your website sends a Content Security Policy, it has to allow the chat:
   ``/ws`` as earlier code snippets did.
 - The stylesheet and the images of the chat come from your Zammad as before.
 
-Nothing changes for a reverse proxy in front of Zammad: the nginx and Apache
-configurations that come with Zammad already forward ``/cable``.
+Reverse Proxy
+^^^^^^^^^^^^^
+
+The nginx and Apache configurations that come with Zammad need no change. If
+a proxy of your own stands in front of Zammad, or one that lets only chosen
+addresses through to the internet, the visitors of your website have to reach:
+
+- ``/chat/widget.js``, which Zammad answers with a redirect to the current
+  script. A cache must not keep this redirect longer than its
+  ``Cache-Control`` header allows.
+- ``/assets/chat/widget/``, the script, stylesheet and translations of the
+  chat. Their names change with their content, so they can be cached without
+  limit.
+- ``/cable`` as a websocket connection.
+- ``/api/v1/users/image/``, the avatars of your agents.
+
+Websites with an earlier code snippet keep connecting to ``/ws``.
