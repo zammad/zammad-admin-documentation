@@ -74,7 +74,7 @@ needs no further library like jQuery:
 
 .. code-block:: html
 
-   <script src="https://zammad.example.com/assets/chat/widget.js"></script>
+   <script src="https://zammad.example.com/chat/widget.js"></script>
    <script>
    (function() {
      new ZammadChat({
