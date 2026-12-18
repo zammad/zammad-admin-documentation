@@ -126,7 +126,14 @@ If your website sends a Content Security Policy, it has to allow the chat:
 - ``connect-src``: the websocket address of your Zammad, like
   ``wss://zammad.example.com``. The chat connects to ``/cable`` instead of
   ``/ws`` as earlier code snippets did.
-- The stylesheet and the images of the chat come from your Zammad as before.
+- ``style-src``: the address of your Zammad, for the stylesheet of the chat.
+  Earlier code snippets loaded it through a ``data:`` address, which the chat
+  no longer needs.
+- ``img-src``: the address of your Zammad, for the avatars of your agents,
+  and ``data:``, for the images sent in a chat.
+
+The ``background`` and ``fontSize`` options only take effect if ``style-src``
+allows inline styles.
 
 Reverse Proxy
 ^^^^^^^^^^^^^
