@@ -132,6 +132,10 @@ If your website sends a Content Security Policy, it has to allow the chat:
 - ``img-src``: the address of your Zammad, for the avatars of your agents,
   and ``data:``, for the images sent in a chat.
 
+The ``new ZammadChat`` call of the code snippet is an inline script. It only
+runs if ``script-src`` allows it with a nonce or a hash. Otherwise, move the
+call into a script file of your website.
+
 The ``background`` and ``fontSize`` options only take effect if ``style-src``
 allows inline styles.
 
