@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Zammad\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-08-31 15:40+0200\n"
-"PO-Revision-Date: 2026-12-13 09:12+0000\n"
+"PO-Revision-Date: 2026-12-19 22:12+0000\n"
 "Last-Translator: albanobattistella <albanobattistella@gmail.com>\n"
 "Language-Team: Italian <https://translations.zammad.org/projects/"
 "documentations/admin-documentation-pre-release/it/>\n"
@@ -3363,16 +3363,12 @@ msgstr ""
 "critici di sistema, come modifiche all'account o violazioni SLA."
 
 #: ../channels/email/accounts/email-notification.rst:13
-#, fuzzy
-#| msgid ""
-#| "Use the **Email Notification** panel to configure how Zammad dispatches "
-#| "these notifications."
 msgid ""
 "Use the **Email Notification** panel to configure how Zammad dispatches "
 "these notifications. Exactly one delivery method is active at a time."
 msgstr ""
 "Usa il pannello **Notifica E-mail** per configurare come Zammad invia queste "
-"notifiche."
+"notifiche. È attivo esattamente un solo metodo di recapito alla volta."
 
 #: ../channels/email/accounts/email-notification.rst:None
 msgid "Screenshots shows email notification channel editing"
@@ -3383,6 +3379,9 @@ msgid ""
 "A delivery through a Google or Microsoft 365 account is added on the page of "
 "the matching channel, see :ref:`email-notification-provider` below."
 msgstr ""
+"Un recapito tramite un account Google o Microsoft 365 viene aggiunto nella "
+"pagina del canale corrispondente, vedi :ref:`email-notification-provider` "
+"più sotto."
 
 #: ../channels/email/accounts/email-notification.rst:34
 msgid ""
@@ -3393,10 +3392,8 @@ msgstr ""
 "in :doc:`Canali > E-mail > Impostazioni > Mittente notifiche <../settings>`."
 
 #: ../channels/email/accounts/email-notification.rst:48
-#, fuzzy
-#| msgid "Mail Server Settings"
 msgid "Mail Provider Sign-In"
-msgstr "Impostazioni Server di Posta"
+msgstr "Accesso al provider di posta"
 
 #: ../channels/email/accounts/email-notification.rst:50
 msgid ""
@@ -3405,30 +3402,26 @@ msgid ""
 "signs in at the provider with OAuth and is set up on the page of the "
 "matching channel:"
 msgstr ""
+"Oltre a SMTP e all'MTA locale, Zammad può recapitare le sue notifiche di "
+"sistema tramite una casella di posta Google Workspace o Microsoft 365. Un "
+"metodo di recapito di questo tipo effettua l'accesso presso il provider con "
+"OAuth e si configura nella pagina del canale corrispondente:"
 
 #: ../channels/email/accounts/email-notification.rst:55
 msgid ":ref:`Google <google-system-notifications>`"
-msgstr ""
+msgstr ":ref:`Google <google-system-notifications>`"
 
 #: ../channels/email/accounts/email-notification.rst:56
-#, fuzzy
-#| msgid ":doc:`Channels → Microsoft 365 IMAP </channels/microsoft365/index>`"
 msgid ":ref:`Microsoft 365 IMAP <microsoft365-system-notifications>`"
-msgstr ":doc:`Canali → Microsoft 365 IMAP </channels/microsoft365/index>`"
+msgstr ":ref:`Microsoft 365 IMAP <microsoft365-system-notifications>`"
 
 #: ../channels/email/accounts/email-notification.rst:57
-#, fuzzy
-#| msgid ""
-#| ":doc:`Channels → Microsoft 365 Graph </channels/microsoft365-graph/index>`"
 msgid ":ref:`Microsoft 365 Graph <microsoft365-graph-system-notifications>`"
-msgstr ""
-":doc:`Canali → Microsoft 365 Graph </channels/microsoft365-graph/index>`"
+msgstr ":ref:`Microsoft 365 Graph <microsoft365-graph-system-notifications>`"
 
 #: ../channels/email/accounts/email-notification.rst:58
-#, fuzzy
-#| msgid ":doc:`M365 IMAP </channels/microsoft365/index>`"
 msgid ":doc:`High Volume Email (HVE) </channels/microsoft365/hve>`"
-msgstr ":doc:`M365 IMAP </channels/microsoft365/index>`"
+msgstr ":doc:`High Volume Email (HVE) </channels/microsoft365/hve>`"
 
 #: ../channels/email/accounts/email-notification.rst:60
 msgid ""
@@ -3439,6 +3432,13 @@ msgid ""
 "are saved for it and keeps them while a provider delivers the notifications. "
 "To use a provider again, sign in again on the page of its channel."
 msgstr ""
+"Il pannello mostra il metodo di recapito attualmente attivo, sia nella "
+"pagina E-mail sia nelle tre pagine dei provider. Viene elencato solo il "
+"metodo attivo, quindi la pagina E-mail è la via per tornare a SMTP e all'MTA "
+"locale: fai clic su ``Edit``, seleziona il protocollo e conferma. Zammad "
+"compila le impostazioni salvate per quel metodo e le conserva mentre un "
+"provider recapita le notifiche. Per usare di nuovo un provider, accedi di "
+"nuovo nella pagina del suo canale."
 
 #: ../channels/email/accounts/email-notification.rst:67
 msgid ""
@@ -3449,10 +3449,17 @@ msgid ""
 "an admin who may open a provider page also sees a delivery method that "
 "another channel set up."
 msgstr ""
+"Ogni pagina richiede il permesso del proprio canale. La pagina E-mail "
+"richiede ``admin.channel_email``, le tre pagine dei provider richiedono "
+"``admin.channel_google``, ``admin.channel_microsoft365`` o "
+"``admin.channel_microsoft_graph``. Il pannello non richiede ulteriori "
+"permessi, quindi un amministratore che può aprire la pagina di un provider "
+"vede anche un metodo di recapito configurato da un altro canale."
 
 #: ../channels/email/accounts/email-notification.rst:74
 msgid "On SaaS instances, notifications always come from the system address."
 msgstr ""
+"Sulle istanze SaaS, le notifiche provengono sempre dall'indirizzo di sistema."
 
 #: ../channels/email/accounts/email-notification.rst:79
 msgid ""
@@ -3475,12 +3482,6 @@ msgid "Internal-Only Email Servers"
 msgstr "Server e-mail solo interni"
 
 #: ../channels/email/accounts/email-notification.rst:90
-#, fuzzy
-#| msgid ""
-#| "Some email servers only deliver to recipients inside your organization, "
-#| "for example Microsoft 365 High Volume Email (HVE) accounts or a relay "
-#| "which is restricted to your own domains. Such a server refuses the test "
-#| "email to the external address, although host, port and login are correct."
 msgid ""
 "Some email servers only deliver to recipients inside your organization, for "
 "example Microsoft 365 High Volume Email (HVE) accounts or a relay which is "
@@ -3493,7 +3494,9 @@ msgstr ""
 "organizzazione, ad esempio gli account Microsoft 365 High Volume Email (HVE) "
 "o un relay limitato ai tuoi domini. Un server di questo tipo rifiuta l'e-"
 "mail di test all'indirizzo esterno, anche se host, porta e credenziali di "
-"accesso sono corretti."
+"accesso sono corretti. Gli account High Volume Email possono essere "
+"collegati anche con OAuth, vedi :doc:`Recapito delle notifiche tramite High "
+"Volume Email </channels/microsoft365/hve>`."
 
 #: ../channels/email/accounts/email-notification.rst:98
 msgid ""
@@ -5541,6 +5544,10 @@ msgid ""
 "note below the setting names what that provider needs for another sender "
 "address, see :ref:`Mail Provider Sign-In <email-notification-provider>`."
 msgstr ""
+"Mentre un account Google o Microsoft 365 recapita le notifiche di sistema, "
+"una nota sotto l'impostazione indica di cosa ha bisogno quel provider per "
+"usare un altro indirizzo del mittente, vedi :ref:`Accesso al provider di "
+"posta <email-notification-provider>`."
 
 #: ../channels/email/settings.rst:57
 msgid "Additional follow-up detection: Default value ``Subject & References``"
@@ -7351,6 +7358,11 @@ msgid ""
 "creates a delivery method of its own. Zammad neither reads nor changes the "
 "mailboxes of the Google channel with it."
 msgstr ""
+"Sulle installazioni self-hosted, anche una casella di posta Google Workspace "
+"può recapitare le notifiche di sistema di Zammad, come assegnazioni di "
+"ticket, reimpostazioni della password e inviti. L'accesso utilizza l'app "
+"OAuth del canale Google e crea un metodo di recapito a sé stante. Zammad non "
+"legge né modifica con esso le caselle di posta del canale Google."
 
 #: ../channels/google/basic-setup.rst:183
 msgid ""
@@ -7358,18 +7370,21 @@ msgid ""
 "because Google accepts the SMTP sign-in only with the full mail scope "
 "``https://mail.google.com/``."
 msgstr ""
+"La schermata di consenso richiede gli stessi permessi dell'accesso "
+"all'account, perché Google accetta l'accesso SMTP solo con l'ambito completo "
+"della posta ``https://mail.google.com/``."
 
 #: ../channels/google/basic-setup.rst:187
 msgid ""
 "Go to *Channels > Google Email* and find the **Email Notification** panel "
 "below the account list."
 msgstr ""
+"Vai su *Canali > Email Google* e trova il pannello **Notifica E-mail** sotto "
+"l'elenco degli account."
 
 #: ../channels/google/basic-setup.rst:189
-#, fuzzy
-#| msgid "Disable notifications"
 msgid "Click ``Add Google notifications``."
-msgstr "Disabilita notifiche"
+msgstr "Fai clic su ``Add Google notifications``."
 
 #: ../channels/google/basic-setup.rst:190
 msgid ""
@@ -7377,12 +7392,15 @@ msgid ""
 "permissions. Your current delivery method stays in place until the sign-in "
 "has succeeded."
 msgstr ""
+"Conferma con ``Sign in with Google``. Google chiede l'account e i permessi. "
+"Il tuo attuale metodo di recapito resta attivo finché l'accesso non è "
+"riuscito."
 
 #: ../channels/google/basic-setup.rst:193
 #: ../channels/microsoft365-graph/accounts.rst:227
 #: ../channels/microsoft365/accounts.rst:62
 msgid "After the sign-in, Zammad asks for the sender address, see below."
-msgstr ""
+msgstr "Dopo l'accesso, Zammad chiede l'indirizzo del mittente, vedi sotto."
 
 #: ../channels/google/basic-setup.rst:195
 msgid ""
@@ -7392,29 +7410,29 @@ msgid ""
 "its Workspace SMTP relay service instead. Notifications sent from a mailbox "
 "may also be filtered more often."
 msgstr ""
+"Una casella di posta ha limiti di invio e Google può ritardare o rifiutare "
+"le notifiche quando un sistema molto utilizzato li raggiunge. Usa una "
+"casella diversa da quella che invia le e-mail dei ticket ai tuoi clienti. "
+"Per la posta delle applicazioni, Google offre invece il servizio di relay "
+"SMTP di Workspace. Le notifiche inviate da una casella di posta possono "
+"inoltre essere filtrate più spesso."
 
 #: ../channels/google/basic-setup.rst:201
-#, fuzzy
-#| msgid ""
-#| "Now it's possible to send SMS notifications via trigger or automation. "
-#| "The setup is done the same way as setting up :doc:`email notifications </"
-#| "channels/email/accounts/email-notification>`."
 msgid ""
 "Zammad has no setup of its own for the Workspace SMTP relay service. Enter "
 "it as an SMTP server in the **Email Notification** panel on the Email page, "
 "see :doc:`email notifications </channels/email/accounts/email-notification>`."
 msgstr ""
-"Ora è possibile inviare notifiche SMS via trigger o automazione. La "
-"configurazione viene fatta allo stesso modo della configurazione "
-"delle :doc:`notifiche email </channels/email/accounts/email-notification>`."
+"Zammad non ha una configurazione propria per il servizio di relay SMTP di "
+"Workspace. Inseriscilo come server SMTP nel pannello **Notifica E-mail** "
+"nella pagina E-mail, vedi :doc:`notifiche e-mail </channels/email/accounts/"
+"email-notification>`."
 
 #: ../channels/google/basic-setup.rst:206
 #: ../channels/microsoft365-graph/accounts.rst:259
 #: ../channels/microsoft365/accounts.rst:91
-#, fuzzy
-#| msgid "Notification settings"
 msgid "Notification Sender"
-msgstr "Impostazioni notifiche"
+msgstr "Mittente notifiche"
 
 #: ../channels/google/basic-setup.rst:208
 msgid ""
@@ -7426,14 +7444,20 @@ msgid ""
 "in Google first. Otherwise Google sends the notifications from the mailbox "
 "address."
 msgstr ""
+"Dopo l'accesso, Zammad suggerisce l'indirizzo della casella di posta "
+"collegata, con il nome del prodotto come nome visualizzato. Zammad mantiene "
+"il mittente attuale finché la casella di posta può inviare da esso. Se la "
+"casella rifiuta quel mittente, Zammad passa subito all'indirizzo della "
+"casella; la finestra di dialogo permette comunque di cambiare il mittente. "
+"Per inviare da un altro indirizzo, aggiungilo prima in Google come alias "
+"send-as. In caso contrario, Google invia le notifiche dall'indirizzo della "
+"casella di posta."
 
 #: ../channels/google/basic-setup.rst:216
 #: ../channels/microsoft365-graph/accounts.rst:269
 #: ../channels/microsoft365/accounts.rst:102
-#, fuzzy
-#| msgid "Authentication"
 msgid "Reauthenticating"
-msgstr "Autenticazione"
+msgstr "Riautenticazione"
 
 #: ../channels/google/basic-setup.rst:218
 msgid ""
@@ -7443,6 +7467,12 @@ msgid ""
 "panel shows the error in a red box below the delivery method. "
 "``Reauthenticate Google notifications`` repeats the sign-in."
 msgstr ""
+"Il pannello mostra il metodo di recapito con il suo protocollo, la casella "
+"di posta e l'indirizzo del mittente. Se la connessione non riesce, ad "
+"esempio perché il consenso è stato revocato, la casella di posta è stata "
+"eliminata o Google ha limitato le notifiche, il pannello mostra l'errore in "
+"un riquadro rosso sotto il metodo di recapito. ``Reauthenticate Google "
+"notifications`` ripete l'accesso."
 
 #: ../channels/google/basic-setup.rst:224
 msgid ""
@@ -7452,6 +7482,12 @@ msgid ""
 "Google mailbox delivers the notifications. To return to the Google delivery, "
 "sign in again with ``Add Google notifications`` on this page."
 msgstr ""
+"Per tornare a SMTP o all'MTA locale, apri il pannello **Notifica E-mail** "
+"nella pagina E-mail e fai clic su ``Edit``. Seleziona il protocollo e "
+"conferma. Zammad compila le impostazioni salvate per quel metodo e le "
+"conserva mentre la casella Google recapita le notifiche. Per tornare al "
+"recapito tramite Google, accedi di nuovo con ``Add Google notifications`` in "
+"questa pagina."
 
 #: ../channels/google/basic-setup.rst:235
 msgid "My OAuth credentials stopped working"
@@ -7483,6 +7519,9 @@ msgid ""
 "Notification** panel of the Google channel, see :ref:`google-system-"
 "notifications`."
 msgstr ""
+"Sulle **istanze self-hosted**, collega la casella di posta nel pannello "
+"**Notifica E-mail** del canale Google, vedi :ref:`google-system-"
+"notifications`."
 
 #: ../channels/google/basic-setup.rst:247
 msgid "I successfully added my account, but Zammad isn't fetching new emails"
@@ -7875,6 +7914,8 @@ msgid ""
 "An app that is only used for notification delivery needs fewer permissions, "
 "see :ref:`microsoft365-graph-system-notifications`."
 msgstr ""
+"Un'app utilizzata solo per il recapito delle notifiche richiede meno "
+"permessi, vedi :ref:`microsoft365-graph-system-notifications`."
 
 #: ../channels/microsoft365-graph/accounts.rst:92
 msgid "Additional Steps for Shared Mailboxes"
@@ -8154,30 +8195,32 @@ msgid ""
 "over Microsoft Graph instead of SMTP. Zammad neither reads nor changes the "
 "mailboxes of the channel with it."
 msgstr ""
+"Sulle installazioni self-hosted, anche una casella di posta Microsoft 365 "
+"può recapitare le notifiche di sistema di Zammad, come assegnazioni di "
+"ticket, reimpostazioni della password e inviti. L'accesso utilizza l'app "
+"configurata per il canale Microsoft 365 Graph, crea un metodo di recapito a "
+"sé stante e invia tramite Microsoft Graph anziché SMTP. Zammad non legge né "
+"modifica con esso le caselle di posta del canale."
 
 #: ../channels/microsoft365-graph/accounts.rst:216
 msgid ""
 "For a shared mailbox, the account you sign in with needs the Send As "
 "permission for it."
 msgstr ""
+"Per una casella di posta condivisa, l'account con cui accedi deve avere il "
+"permesso Send As per essa."
 
 #: ../channels/microsoft365-graph/accounts.rst:219
-#, fuzzy
-#| msgid ""
-#| "Go to *Channels > Microsoft 365 Graph Email* and click on ``Connect "
-#| "Microsoft 365 App``. Copy the provided callback URL."
 msgid ""
 "Go to *Channels > Microsoft 365 Graph Email* and find the **Email "
 "Notification** panel below the account list."
 msgstr ""
-"Vai su *Canali > Email Microsoft 365 Graph* e clicca su ``Connetti app "
-"Microsoft 365``. Copia l'URL di callback fornito."
+"Vai su *Canali > Email Microsoft 365 Graph* e trova il pannello **Notifica E-"
+"mail** sotto l'elenco degli account."
 
 #: ../channels/microsoft365-graph/accounts.rst:221
-#, fuzzy
-#| msgid "Send a notification"
 msgid "Click ``Add Graph notifications``."
-msgstr "Inviare una notifica"
+msgstr "Fai clic su ``Add Graph notifications``."
 
 #: ../channels/microsoft365-graph/accounts.rst:222
 #: ../channels/microsoft365/accounts.rst:57
@@ -8185,6 +8228,8 @@ msgid ""
 "Choose **User mailbox** or **Shared mailbox**. For a shared mailbox, enter "
 "its address."
 msgstr ""
+"Scegli **User mailbox** o **Shared mailbox**. Per una casella di posta "
+"condivisa, inserisci il suo indirizzo."
 
 #: ../channels/microsoft365-graph/accounts.rst:224
 #: ../channels/microsoft365/accounts.rst:59
@@ -8193,6 +8238,9 @@ msgid ""
 "the permissions. Your current delivery method stays in place until the sign-"
 "in has succeeded."
 msgstr ""
+"Conferma con ``Sign in with Microsoft``. Microsoft chiede l'account e i "
+"permessi. Il tuo attuale metodo di recapito resta attivo finché l'accesso "
+"non è riuscito."
 
 #: ../channels/microsoft365-graph/accounts.rst:229
 #: ../channels/microsoft365/accounts.rst:64
@@ -8204,41 +8252,46 @@ msgid ""
 "offers High Volume Email and Azure Communication Services Email. High Volume "
 "Email delivers to recipients inside your tenant only."
 msgstr ""
+"Una casella di posta ha limiti di invio e Microsoft può ritardare o "
+"rifiutare le notifiche quando un sistema molto utilizzato li raggiunge. Usa "
+"una casella diversa da quella che invia le e-mail dei ticket ai tuoi "
+"clienti. Le notifiche inviate da una casella di posta possono inoltre essere "
+"filtrate più spesso. Per la posta delle applicazioni, Microsoft offre High "
+"Volume Email e Azure Communication Services Email. High Volume Email "
+"recapita solo ai destinatari all'interno del tuo tenant."
 
 #: ../channels/microsoft365-graph/accounts.rst:236
 #: ../channels/microsoft365/accounts.rst:71
-#, fuzzy
-#| msgid ""
-#| "Now it's possible to send SMS notifications via trigger or automation. "
-#| "The setup is done the same way as setting up :doc:`email notifications </"
-#| "channels/email/accounts/email-notification>`."
 msgid ""
 "Zammad has no setup of its own for Azure Communication Services Email. Enter "
 "it as an SMTP server in the **Email Notification** panel on the Email page, "
 "see :doc:`email notifications </channels/email/accounts/email-notification>`."
 msgstr ""
-"Ora è possibile inviare notifiche SMS via trigger o automazione. La "
-"configurazione viene fatta allo stesso modo della configurazione "
-"delle :doc:`notifiche email </channels/email/accounts/email-notification>`."
+"Zammad non ha una configurazione propria per Azure Communication Services "
+"Email. Inseriscilo come server SMTP nel pannello **Notifica E-mail** nella "
+"pagina E-mail, vedi :doc:`notifiche e-mail </channels/email/accounts/email-"
+"notification>`."
 
 #: ../channels/microsoft365-graph/accounts.rst:240
 msgid ""
 "High Volume Email is available on the Microsoft 365 IMAP channel only, see "
 "the :doc:`HVE page </channels/microsoft365/hve>`."
 msgstr ""
+"High Volume Email è disponibile solo sul canale Microsoft 365 IMAP, vedi la "
+":doc:`pagina HVE </channels/microsoft365/hve>`."
 
 #: ../channels/microsoft365-graph/accounts.rst:244
 #: ../channels/microsoft365/accounts.rst:76
-#, fuzzy
-#| msgid "Notification settings"
 msgid "Notification-Only Permissions"
-msgstr "Impostazioni notifiche"
+msgstr "Permessi solo per le notifiche"
 
 #: ../channels/microsoft365-graph/accounts.rst:246
 msgid ""
 "An app that is only used for notification delivery needs these delegated "
 "permissions of Microsoft Graph:"
 msgstr ""
+"Un'app utilizzata solo per il recapito delle notifiche richiede questi "
+"permessi delegati di Microsoft Graph:"
 
 #: ../channels/microsoft365-graph/accounts.rst:255
 msgid ""
@@ -8246,6 +8299,9 @@ msgid ""
 "tenant that already consented to the full set sees no additional consent "
 "request."
 msgstr ""
+"Un'app che serve anche un canale di account e-mail mantiene il set completo. "
+"Un tenant che ha già dato il consenso al set completo non vede alcuna "
+"ulteriore richiesta di consenso."
 
 #: ../channels/microsoft365-graph/accounts.rst:261
 msgid ""
@@ -8256,6 +8312,13 @@ msgid ""
 "change the sender. To send from another address, configure it as an alias of "
 "the mailbox on the Microsoft 365 side first."
 msgstr ""
+"Dopo l'accesso, Zammad suggerisce l'indirizzo della casella di posta "
+"collegata, con il nome del prodotto come nome visualizzato. Zammad mantiene "
+"il mittente attuale finché la casella di posta può inviare da esso. Se la "
+"casella rifiuta quel mittente, Zammad passa subito all'indirizzo della "
+"casella; la finestra di dialogo permette comunque di cambiare il mittente. "
+"Per inviare da un altro indirizzo, configuralo prima come alias della "
+"casella di posta in Microsoft 365."
 
 #: ../channels/microsoft365-graph/accounts.rst:271
 msgid ""
@@ -8266,6 +8329,12 @@ msgid ""
 "box below the delivery method. ``Reauthenticate Graph notifications`` "
 "repeats the sign-in."
 msgstr ""
+"Il pannello mostra il metodo di recapito con il suo protocollo, l'utente e "
+"la casella di posta condivisa, se ne è impostata una, e l'indirizzo del "
+"mittente. Se la connessione non riesce, ad esempio perché il consenso è "
+"scaduto, la casella di posta è stata eliminata o Microsoft ha limitato le "
+"notifiche, il pannello mostra l'errore in un riquadro rosso sotto il metodo "
+"di recapito. ``Reauthenticate Graph notifications`` ripete l'accesso."
 
 #: ../channels/microsoft365-graph/accounts.rst:277
 msgid ""
@@ -8275,6 +8344,12 @@ msgid ""
 "Microsoft 365 mailbox delivers the notifications. To return to the Graph "
 "delivery, sign in again with ``Add Graph notifications`` on this page."
 msgstr ""
+"Per tornare a SMTP o all'MTA locale, apri il pannello **Notifica E-mail** "
+"nella pagina E-mail e fai clic su ``Edit``. Seleziona il protocollo e "
+"conferma. Zammad compila le impostazioni salvate per quel metodo e le "
+"conserva mentre la casella Microsoft 365 recapita le notifiche. Per tornare "
+"al recapito tramite Graph, accedi di nuovo con ``Add Graph notifications`` "
+"in questa pagina."
 
 #: ../channels/microsoft365-graph/common-errors.rst:2
 #: ../channels/microsoft365/common-errors.rst:2
@@ -8591,6 +8666,12 @@ msgid ""
 "Microsoft 365 IMAP channel and creates a delivery method of its own. Zammad "
 "neither reads nor changes the mailboxes of the channel with it."
 msgstr ""
+"Sulle installazioni self-hosted, anche una casella di posta Microsoft 365 "
+"può recapitare le notifiche di sistema di Zammad, come assegnazioni di "
+"ticket, reimpostazioni della password e inviti. L'accesso utilizza l'app "
+"configurata per il canale Microsoft 365 IMAP e crea un metodo di recapito a "
+"sé stante. Zammad non legge né modifica con esso le caselle di posta del "
+"canale."
 
 #: ../channels/microsoft365/accounts.rst:50
 msgid ""
@@ -8598,30 +8679,29 @@ msgid ""
 "shared mailbox, the account you sign in with needs the Send As permission "
 "for it."
 msgstr ""
+"L'SMTP autenticato deve essere abilitato per la casella di posta in "
+"Microsoft 365. Per una casella di posta condivisa, l'account con cui accedi "
+"deve avere il permesso Send As per essa."
 
 #: ../channels/microsoft365/accounts.rst:54
-#, fuzzy
-#| msgid ""
-#| "Go to *Channels > Microsoft 365 IMAP Email* and click on ``Connect "
-#| "Microsoft 365 App``. Copy the provided callback URL."
 msgid ""
 "Go to *Channels > Microsoft 365 IMAP Email* and find the **Email "
 "Notification** panel below the account list."
 msgstr ""
-"Vai su *Canali > Email IMAP Microsoft 365* e fai clic su ``Connect Microsoft "
-"365 App``. Copia l'URL di callback fornito."
+"Vai su *Canali > Email IMAP Microsoft 365* e trova il pannello **Notifica E-"
+"mail** sotto l'elenco degli account."
 
 #: ../channels/microsoft365/accounts.rst:56
-#, fuzzy
-#| msgid "Block Notifications"
 msgid "Click ``Add IMAP notifications``."
-msgstr "Blocca Notifiche"
+msgstr "Fai clic su ``Add IMAP notifications``."
 
 #: ../channels/microsoft365/accounts.rst:78
 msgid ""
 "An app that is only used for notification delivery needs these delegated "
 "permissions instead of the full set of an email account channel:"
 msgstr ""
+"Un'app utilizzata solo per il recapito delle notifiche richiede questi "
+"permessi delegati, invece del set completo di un canale di account e-mail:"
 
 #: ../channels/microsoft365/accounts.rst:81
 #: ../channels/microsoft365/accounts/register-app.rst:87
@@ -8634,6 +8714,10 @@ msgid ""
 "permission list in :doc:`accounts/register-app`. A tenant that already "
 "consented to the full set sees no additional consent request."
 msgstr ""
+"Un'app che serve anche un canale di account e-mail mantiene il set completo, "
+"vedi l'elenco dei permessi in :doc:`accounts/register-app`. Un tenant che ha "
+"già dato il consenso al set completo non vede alcuna ulteriore richiesta di "
+"consenso."
 
 #: ../channels/microsoft365/accounts.rst:93
 msgid ""
@@ -8645,6 +8729,14 @@ msgid ""
 "As permission for it in Microsoft 365 first. Otherwise Microsoft rejects the "
 "notifications."
 msgstr ""
+"Dopo l'accesso, Zammad suggerisce l'indirizzo della casella di posta "
+"collegata, con il nome del prodotto come nome visualizzato. Zammad mantiene "
+"il mittente attuale finché la casella di posta può inviare da esso. Se la "
+"casella rifiuta quel mittente, Zammad passa subito all'indirizzo della "
+"casella; la finestra di dialogo permette comunque di cambiare il mittente. "
+"Per inviare da un altro indirizzo, assegna prima alla casella di posta il "
+"permesso Send As per esso in Microsoft 365. In caso contrario, Microsoft "
+"rifiuta le notifiche."
 
 #: ../channels/microsoft365/accounts.rst:104
 msgid ""
@@ -8655,6 +8747,12 @@ msgid ""
 "box below the delivery method. ``Reauthenticate IMAP notifications`` repeats "
 "the sign-in."
 msgstr ""
+"Il pannello mostra il metodo di recapito con il suo protocollo, l'utente e "
+"la casella di posta condivisa, se ne è impostata una, e l'indirizzo del "
+"mittente. Se la connessione non riesce, ad esempio perché il consenso è "
+"scaduto, la casella di posta è stata eliminata o Microsoft ha limitato le "
+"notifiche, il pannello mostra l'errore in un riquadro rosso sotto il metodo "
+"di recapito. ``Reauthenticate IMAP notifications`` ripete l'accesso."
 
 #: ../channels/microsoft365/accounts.rst:110
 msgid ""
@@ -8664,6 +8762,12 @@ msgid ""
 "Microsoft 365 mailbox delivers the notifications. To return to the IMAP "
 "delivery, sign in again with ``Add IMAP notifications`` on this page."
 msgstr ""
+"Per tornare a SMTP o all'MTA locale, apri il pannello **Notifica E-mail** "
+"nella pagina E-mail e fai clic su ``Edit``. Seleziona il protocollo e "
+"conferma. Zammad compila le impostazioni salvate per quel metodo e le "
+"conserva mentre la casella Microsoft 365 recapita le notifiche. Per tornare "
+"al recapito tramite IMAP, accedi di nuovo con ``Add IMAP notifications`` in "
+"questa pagina."
 
 #: ../channels/microsoft365/accounts.rst:116
 msgid ""
@@ -8672,6 +8776,10 @@ msgid ""
 "organization only. It uses the app that is registered for this channel, see "
 "the :doc:`HVE page <hve>`."
 msgstr ""
+"Il pannello offre anche ``Add HVE notifications`` per un account High Volume "
+"Email del tuo tenant, che recapita solo ai destinatari all'interno della tua "
+"organizzazione. Utilizza l'app registrata per questo canale, vedi la "
+":doc:`pagina HVE <hve>`."
 
 #: ../channels/microsoft365/accounts/account-setup.rst:4
 msgid ""
@@ -9150,6 +9258,8 @@ msgid ""
 "An app that is only used for notification delivery needs fewer permissions, "
 "see :ref:`microsoft365-system-notifications`."
 msgstr ""
+"Un'app utilizzata solo per il recapito delle notifiche richiede meno "
+"permessi, vedi :ref:`microsoft365-system-notifications`."
 
 #: ../channels/microsoft365/accounts/register-app.rst:95
 msgid "Admin Consent (optional)"
@@ -9627,7 +9737,7 @@ msgstr ""
 
 #: ../channels/microsoft365/hve.rst:2
 msgid "Notification Delivery via High Volume Email"
-msgstr ""
+msgstr "Recapito delle notifiche tramite High Volume Email"
 
 #: ../channels/microsoft365/hve.rst:4
 msgid ""
@@ -9637,6 +9747,12 @@ msgid ""
 "email to recipients inside the tenant. An HVE account is a mail user without "
 "a mailbox and without a license. Zammad delivers to it over SMTP with OAuth."
 msgstr ""
+"Zammad può inviare le sue notifiche di sistema, come assegnazioni di ticket, "
+"reimpostazioni della password e inviti, tramite un account High Volume Email "
+"(HVE) del tuo tenant Microsoft 365. HVE è il servizio di Microsoft 365 per "
+"le e-mail automatiche destinate ai destinatari all'interno del tenant. Un "
+"account HVE è un utente di posta senza casella di posta e senza licenza. "
+"Zammad recapita ad esso tramite SMTP con OAuth."
 
 #: ../channels/microsoft365/hve.rst:10
 msgid ""
@@ -9645,10 +9761,14 @@ msgid ""
 "secret. Zammad renews the token on its own. No browser window opens and no "
 "password is needed."
 msgstr ""
+"A differenza degli account IMAP e Graph, nessuno effettua l'accesso. L'app "
+"Microsoft 365 configurata per il canale richiede il token di accesso con il "
+"proprio segreto client. Zammad rinnova il token in autonomia. Non si apre "
+"alcuna finestra del browser e non serve alcuna password."
 
 #: ../channels/microsoft365/hve.rst:15
 msgid "**HVE reaches recipients inside your tenant only.**"
-msgstr ""
+msgstr "**HVE raggiunge solo i destinatari all'interno del tuo tenant.**"
 
 #: ../channels/microsoft365/hve.rst:17
 msgid ""
@@ -9657,12 +9777,15 @@ msgid ""
 "and other users of your tenant still receive their notifications. If your "
 "notifications have to reach customers, use another delivery method."
 msgstr ""
+"Le notifiche di sistema ai clienti esterni alla tua organizzazione non "
+"vengono recapitate, ad esempio le e-mail di reimpostazione della password e "
+"di nuovo dispositivo. Gli agenti e gli altri utenti del tuo tenant ricevono "
+"comunque le loro notifiche. Se le tue notifiche devono raggiungere i "
+"clienti, usa un altro metodo di recapito."
 
 #: ../channels/microsoft365/hve.rst:23
-#, fuzzy
-#| msgid "**Using Microsoft 365?**"
 msgid "Prerequisites in Microsoft 365"
-msgstr "**Usi Microsoft 365?**"
+msgstr "Prerequisiti in Microsoft 365"
 
 #: ../channels/microsoft365/hve.rst:25
 msgid ""
@@ -9677,6 +9800,17 @@ msgid ""
 "volume emails for Microsoft 365 <https://learn.microsoft.com/en-us/exchange/"
 "mail-flow-best-practices/oauth-high-volume-mails-m365>`_."
 msgstr ""
+"L'app Microsoft 365 del canale richiede il permesso dell'applicazione "
+"``Mail.Send`` dell'API **Office 365 Exchange Online**, con consenso "
+"dell'amministratore. Funziona solo un permesso dell'applicazione, perché "
+"Zammad richiede il token con il segreto client dell'app. Il permesso "
+"delegato con lo stesso nome e il permesso ``Mail.Send`` di Microsoft Graph "
+"non concedono l'accesso all'account HVE. L'app viene registrata in Zammad "
+"con la finestra di dialogo **Connetti app Microsoft 365**, vedi :doc:`/"
+"channels/microsoft365/accounts/register-app`. Microsoft descrive il permesso "
+"in `Use OAuth authentication for high volume emails for Microsoft 365 "
+"<https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/oauth-"
+"high-volume-mails-m365>`_."
 
 #: ../channels/microsoft365/hve.rst:37
 msgid ""
@@ -9687,6 +9821,13 @@ msgid ""
 "learn.microsoft.com/en-us/exchange/mail-flow-best-practices/high-volume-"
 "mails-m365>`_."
 msgstr ""
+"L'account HVE richiede un criterio di fatturazione (billing policy). High "
+"Volume Email viene fatturato per destinatario a cui viene recapitato. Un "
+"account HVE senza criterio di fatturazione non può inviare e-mail. Il "
+"criterio viene assegnato nell'interfaccia di amministrazione di Exchange o "
+"con Exchange Online PowerShell, vedi `Manage High Volume Email for Microsoft "
+"365 <https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/"
+"high-volume-mails-m365>`_."
 
 #: ../channels/microsoft365/hve.rst:44
 msgid ""
@@ -9697,10 +9838,16 @@ msgid ""
 "applications, the HVE account accepts every application with the required "
 "permission, so nothing has to be added there."
 msgstr ""
+"Se l'account HVE consente solo determinate applicazioni, aggiungi l'app di "
+"Zammad in Exchange Online PowerShell con ``Add-HVEAppAccess -Identity <HVE "
+"account> -AppIds <object ID>``. Usa l'object ID dell'applicazione aziendale "
+"(enterprise application), non quello della registrazione dell'app. Senza un "
+"elenco di applicazioni consentite, l'account HVE accetta ogni applicazione "
+"con il permesso richiesto, quindi non occorre aggiungere nulla."
 
 #: ../channels/microsoft365/hve.rst:53
 msgid "Connect Zammad to the HVE Account"
-msgstr ""
+msgstr "Collegare Zammad all'account HVE"
 
 #: ../channels/microsoft365/hve.rst:55
 msgid ""
@@ -9708,24 +9855,25 @@ msgid ""
 "panel, select ``Add HVE notifications``. Zammad opens the **Add HVE "
 "notifications** dialog."
 msgstr ""
+"Vai su *Canali > Email IMAP Microsoft 365*. Nel pannello **Notifica E-"
+"mail**, seleziona ``Add HVE notifications``. Zammad apre la finestra di "
+"dialogo **Add HVE notifications**."
 
 #: ../channels/microsoft365/hve.rst:61
-#, fuzzy
-#| msgid "Add Account"
 msgid "HVE account"
-msgstr "Aggiungi account"
+msgstr "Account HVE"
 
 #: ../channels/microsoft365/hve.rst:60
 msgid ""
 "The address of the HVE account. Zammad uses it as the user name for the SMTP "
 "login."
 msgstr ""
+"L'indirizzo dell'account HVE. Zammad lo usa come nome utente per l'accesso "
+"SMTP."
 
 #: ../channels/microsoft365/hve.rst:66
-#, fuzzy
-#| msgid "SSL verification"
 msgid "Custom verification email"
-msgstr "Verifica SSL"
+msgstr "E-mail di verifica personalizzata"
 
 #: ../channels/microsoft365/hve.rst:64
 msgid ""
@@ -9733,6 +9881,9 @@ msgid ""
 "tenant only, so use an address of your organization. The field is pre-filled "
 "with your own email address."
 msgstr ""
+"Il destinatario dell'e-mail di test. HVE recapita solo ai destinatari "
+"all'interno del tenant, quindi usa un indirizzo della tua organizzazione. Il "
+"campo è precompilato con il tuo indirizzo e-mail."
 
 #: ../channels/microsoft365/hve.rst:68
 msgid ""
@@ -9741,6 +9892,10 @@ msgid ""
 "only if the HVE server accepts the test email. Your current notification "
 "delivery stays in place until the connection has succeeded."
 msgstr ""
+"Seleziona ``Connect``. Zammad richiede un token di accesso e invia un'e-mail "
+"di test tramite l'account HVE all'indirizzo di verifica. La connessione "
+"viene salvata solo se il server HVE accetta l'e-mail di test. Il tuo attuale "
+"recapito delle notifiche resta attivo finché la connessione non è riuscita."
 
 #: ../channels/microsoft365/hve.rst:73
 msgid ""
@@ -9751,6 +9906,12 @@ msgid ""
 "**Outbound**, with **Authentication** set to OAuth and **Internal email "
 "server** set to **yes**."
 msgstr ""
+"Zammad chiede quindi l'indirizzo del **Mittente notifiche** e suggerisce "
+"l'indirizzo dell'account HVE. Mantienilo, perché Microsoft può rifiutare le "
+"notifiche provenienti da un indirizzo diverso da quello dell'account HVE. Il "
+"pannello **Notifica E-mail** elenca poi l'account HVE sotto **In uscita**, "
+"con **Autenticazione** impostata su OAuth e **Server e-mail interno** "
+"impostato su **sì**."
 
 #: ../channels/microsoft365/hve.rst:80
 msgid ""
@@ -9758,12 +9919,13 @@ msgid ""
 "``Reauthenticate HVE notifications`` and opens the same dialog with the "
 "stored address."
 msgstr ""
+"Quando le notifiche HVE sono già collegate, il pulsante riporta "
+"``Reauthenticate HVE notifications`` e apre la stessa finestra di dialogo "
+"con l'indirizzo memorizzato."
 
 #: ../channels/microsoft365/hve.rst:85
-#, fuzzy
-#| msgid "Wrong or Expired Client Secret"
 msgid "Token and Client Secret"
-msgstr "Segreto Client Errato o Scaduto"
+msgstr "Token e segreto client"
 
 #: ../channels/microsoft365/hve.rst:87
 msgid ""
@@ -9773,6 +9935,12 @@ msgid ""
 "App`` dialog on the channel page. Zammad reads the secret on every request, "
 "so the HVE connection does not have to be established again."
 msgstr ""
+"Zammad rinnova il token di accesso in autonomia. Quando il segreto client "
+"dell'app Microsoft 365 scade, la richiesta del token non riesce e il "
+"recapito si interrompe. Inserisci il nuovo segreto nel campo **Segreto "
+"client** della finestra di dialogo ``Connetti app Microsoft 365`` nella "
+"pagina del canale. Zammad legge il segreto a ogni richiesta, quindi non è "
+"necessario stabilire di nuovo la connessione HVE."
 
 #: ../channels/microsoft365/hve.rst:97
 msgid ""
@@ -9782,6 +9950,11 @@ msgid ""
 "of the channel has no client secret, because HVE cannot request a token "
 "without it."
 msgstr ""
+"Se il canale non ha ancora un'app Microsoft 365, la finestra di dialogo "
+"segnala **No Microsoft 365 app configured!** Collega prima l'app, vedi "
+":doc:`/channels/microsoft365/accounts/register-app`. Lo stesso messaggio "
+"compare quando l'app del canale non ha un segreto client, perché HVE non può "
+"richiedere un token senza di esso."
 
 #: ../channels/microsoft365/hve.rst:103
 msgid ""
@@ -9792,6 +9965,13 @@ msgid ""
 "connection was saved, for example once the client secret has expired, "
 "appears in a red box below the delivery method in the panel."
 msgstr ""
+"Una connessione rifiutata mantiene aperta la finestra di dialogo e mostra il "
+"motivo in un riquadro rosso al suo interno, con la risposta del server HVE, "
+"ad esempio ``535 5.7.3 Authentication unsuccessful``. Una richiesta di token "
+"rifiutata da Microsoft mostra l'errore di accesso con il relativo codice "
+"``AADSTS``. Un errore successivo al salvataggio della connessione, ad "
+"esempio dopo la scadenza del segreto client, compare in un riquadro rosso "
+"sotto il metodo di recapito nel pannello."
 
 #: ../channels/microsoft365/hve.rst:110
 msgid ""
@@ -9800,12 +9980,14 @@ msgid ""
 "application permission of **Office 365 Exchange Online**, not as a delegated "
 "one."
 msgstr ""
+"Se la richiesta del token riesce e l'accesso SMTP viene comunque rifiutato, "
+"controlla i prerequisiti sopra, in particolare che l'app abbia ``Mail.Send`` "
+"come permesso dell'applicazione di **Office 365 Exchange Online**, non come "
+"permesso delegato."
 
 #: ../channels/microsoft365/hve.rst:116
-#, fuzzy
-#| msgid "Username and Password"
 msgid "Alternative: HVE with a Password"
-msgstr "Nome utente e password"
+msgstr "Alternativa: HVE con una password"
 
 #: ../channels/microsoft365/hve.rst:118
 msgid ""
@@ -9819,6 +10001,15 @@ msgid ""
 "volume-email-continued-support-for-basic-authentication--other-important-up/"
 "4411197>`_."
 msgstr ""
+"Zammad può usare l'account HVE anche con la sua password come normale server "
+"SMTP per le notifiche, come descritto in :ref:`server e-mail solo interni "
+"<email-notification-internal-only>`. Questo non funziona nei tenant con i "
+"security defaults attivi, perché bloccano l'accesso con password. Microsoft "
+"ha annunciato il supporto continuato dell'autenticazione di base con HVE "
+"fino a settembre 2028, vedi `High Volume Email: Continued support for Basic "
+"Authentication <https://techcommunity.microsoft.com/blog/exchange/high-"
+"volume-email-continued-support-for-basic-authentication--other-important-up/"
+"4411197>`_."
 
 #: ../channels/microsoft365/index.rst:2
 msgid "Microsoft 365 IMAP Email"
@@ -9978,14 +10169,12 @@ msgstr ""
 "clic sul pulsante ``Nuovo`` nella sezione **Notifiche SMS**."
 
 #: ../channels/sms.rst:67
-#, fuzzy
-#| msgid "Supported providers: Massenversand, MessageBird and Twilio"
 msgid "Supported providers: Esendex, Massenversand, MessageBird and Twilio"
-msgstr "Provider supportati: Massenversand, MessageBird e Twilio"
+msgstr "Provider supportati: Esendex, Massenversand, MessageBird e Twilio"
 
 #: ../channels/sms.rst:68
 msgid "Massenversand is deprecated and will be removed in Zammad 7.5."
-msgstr ""
+msgstr "Massenversand è deprecato e verrà rimosso in Zammad 7.5."
 
 #: ../channels/sms.rst:69
 msgid ""
@@ -21564,19 +21753,15 @@ msgstr "Disponibile solo nello scheduler."
 
 #: ../misc/object-conditions/basics.rst:155
 msgid "Existing tickets (open)"
-msgstr ""
+msgstr "Ticket esistenti (aperti)"
 
 #: ../misc/object-conditions/basics.rst:156
-#, fuzzy
-#| msgid "Ticket > Customer > Phone"
 msgid "Ticket customer/owner"
-msgstr "Ticket > Cliente > Telefono"
+msgstr "Cliente/proprietario del ticket"
 
 #: ../misc/object-conditions/basics.rst:157
-#, fuzzy
-#| msgid "Checks if tickets are assigned."
 msgid "Checks if open tickets are assigned."
-msgstr "Controlla se i ticket sono assegnati."
+msgstr "Controlla se i ticket aperti sono assegnati."
 
 #: ../misc/object-conditions/basics.rst:166
 msgid "Checks affected group."
@@ -21620,23 +21805,19 @@ msgid "`-`"
 msgstr "`-`"
 
 #: ../misc/object-conditions/basics.rst:186
-#, fuzzy
-#| msgid "Ticket > Last contact"
 msgid "Last contact"
-msgstr "Ticket > Ultimo contatto"
+msgstr "Ultimo contatto"
 
 #: ../misc/object-conditions/basics.rst:187
 #: ../misc/object-conditions/basics.rst:195
 #: ../misc/object-conditions/basics.rst:203
 #: ../misc/object-conditions/basics.rst:305
-#, fuzzy
-#| msgid "ticket.customer"
 msgid "Ticket customer"
-msgstr "ticket.cliente"
+msgstr "Cliente del ticket"
 
 #: ../misc/object-conditions/basics.rst:188
 msgid "Checks the last contact in tickets where the user is the customer."
-msgstr ""
+msgstr "Controlla l'ultimo contatto nei ticket in cui l'utente è il cliente."
 
 #: ../misc/object-conditions/basics.rst:192
 #: ../misc/object-conditions/basics.rst:200
@@ -21644,53 +21825,47 @@ msgstr ""
 #: ../misc/object-conditions/basics.rst:215
 #: ../misc/object-conditions/basics.rst:310
 msgid "See :ref:`Date & Time Field <date-time-field>` below."
-msgstr ""
+msgstr "Vedi :ref:`Campo Data e Ora <date-time-field>` più sotto."
 
 #: ../misc/object-conditions/basics.rst:193
 #: ../misc/object-conditions/basics.rst:201
 #: ../misc/object-conditions/basics.rst:209
 #: ../misc/object-conditions/basics.rst:216
 #: ../misc/object-conditions/basics.rst:311
-#, fuzzy
-#| msgid "Date and Time Formatting"
 msgid "Date and time"
-msgstr "Formattazione data e ora"
+msgstr "Data e ora"
 
 #: ../misc/object-conditions/basics.rst:194
-#, fuzzy
-#| msgid "Ticket > Last contact (agent)"
 msgid "Last contact (agent)"
-msgstr "Ticket > Ultimo contatto (agente)"
+msgstr "Ultimo contatto (agente)"
 
 #: ../misc/object-conditions/basics.rst:196
 msgid ""
 "Checks the last contact by an agent in tickets where the user is the "
 "customer."
 msgstr ""
+"Controlla l'ultimo contatto da parte di un agente nei ticket in cui l'utente "
+"è il cliente."
 
 #: ../misc/object-conditions/basics.rst:202
-#, fuzzy
-#| msgid "Ticket > Last contact (customer)"
 msgid "Last contact (customer)"
-msgstr "Ticket > Ultimo contatto (cliente)"
+msgstr "Ultimo contatto (cliente)"
 
 #: ../misc/object-conditions/basics.rst:204
 msgid ""
 "Checks the last contact by the customer in tickets where the user is the "
 "customer."
 msgstr ""
+"Controlla l'ultimo contatto da parte del cliente nei ticket in cui l'utente "
+"è il cliente."
 
 #: ../misc/object-conditions/basics.rst:210
-#, fuzzy
-#| msgid "``last_login``"
 msgid "Last login"
-msgstr "``last_login``"
+msgstr "Ultimo accesso"
 
 #: ../misc/object-conditions/basics.rst:212
-#, fuzzy
-#| msgid "Checks the language of the article."
 msgid "Checks the last login of the user."
-msgstr "Controlla la lingua dell'articolo."
+msgstr "Controlla l'ultimo accesso dell'utente."
 
 #: ../misc/object-conditions/basics.rst:218
 msgid "Ticket,"
@@ -21715,19 +21890,19 @@ msgstr "organizzazione specifica"
 
 #: ../misc/object-conditions/basics.rst:227
 msgid "Out of office replacement"
-msgstr ""
+msgstr "Sostituto fuori sede"
 
 #: ../misc/object-conditions/basics.rst:229
 msgid ""
 "Checks if the ticket owner is out of office and replaced by the selected "
 "user."
 msgstr ""
+"Controlla se il proprietario del ticket è fuori sede e sostituito "
+"dall'utente selezionato."
 
 #: ../misc/object-conditions/basics.rst:232
-#, fuzzy
-#| msgid "Only available in triggers."
 msgid "Only available in overviews."
-msgstr "Disponibile solo nei trigger."
+msgstr "Disponibile solo nelle panoramiche."
 
 #: ../misc/object-conditions/basics.rst:237
 #: ../misc/object-conditions/basics.rst:245
@@ -21744,22 +21919,16 @@ msgid "Checks the owner."
 msgstr "Controlla il proprietario."
 
 #: ../misc/object-conditions/basics.rst:246
-#, fuzzy
-#| msgid "Roles"
 msgid "Role"
-msgstr "Ruoli"
+msgstr "Ruolo"
 
 #: ../misc/object-conditions/basics.rst:248
-#, fuzzy
-#| msgid "Checks the type of the article."
 msgid "Checks the roles of the user."
-msgstr "Controlla il tipo dell'articolo."
+msgstr "Controlla i ruoli dell'utente."
 
 #: ../misc/object-conditions/basics.rst:253
-#, fuzzy
-#| msgid "All configured"
 msgid "All configured roles."
-msgstr "Tutti i"
+msgstr "Tutti i ruoli configurati."
 
 #: ../misc/object-conditions/basics.rst:254
 msgid "Sender"
@@ -21891,14 +22060,13 @@ msgid "article types."
 msgstr "tipi di articolo disponibili."
 
 #: ../misc/object-conditions/basics.rst:304
-#, fuzzy
-#| msgid "Updated by"
 msgid "Updated at"
-msgstr "Aggiornato da"
+msgstr "Aggiornato il"
 
 #: ../misc/object-conditions/basics.rst:306
 msgid "Checks the last update of tickets where the user is the customer."
 msgstr ""
+"Controlla l'ultimo aggiornamento dei ticket in cui l'utente è il cliente."
 
 #: ../misc/object-conditions/basics.rst:312
 msgid "Visibility"
@@ -22096,16 +22264,12 @@ msgstr ""
 "settimane, mesi o anni."
 
 #: ../misc/object-conditions/basics.rst:0
-#, fuzzy
-#| msgid "today"
 msgid "**today**:"
-msgstr "oggi"
+msgstr "**oggi**:"
 
 #: ../misc/object-conditions/basics.rst:0
-#, fuzzy
-#| msgid "Matches if date/time is today."
 msgid "Matches if the date field's value is today."
-msgstr "Corrisponde se data/ora è oggi."
+msgstr "Corrisponde se il valore del campo data è oggi."
 
 #: ../misc/object-conditions/basics.rst:0
 msgid "**before (absolute)**:"
@@ -22236,10 +22400,8 @@ msgstr ""
 "settimane, mesi o anni."
 
 #: ../misc/object-conditions/basics.rst:0
-#, fuzzy
-#| msgid "Matches if date/time is today."
 msgid "Matches if the date and time field's value is today."
-msgstr "Corrisponde se data/ora è oggi."
+msgstr "Corrisponde se il valore del campo data e ora è oggi."
 
 #: ../misc/object-conditions/basics.rst:0
 msgid ""
